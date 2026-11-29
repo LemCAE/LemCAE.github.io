@@ -22,8 +22,6 @@ main.shell{padding-block:1.4rem 2rem}.toolbar{display:flex;flex-wrap:wrap;gap:.6
 .toolbar input,.toolbar select,.fill{min-height:43px;width:100%;border:1px solid #aebecf;border-radius:6px;background:white;padding:.53rem .66rem;color:var(--ink)}
 .toolbar .check{display:flex;align-items:center;gap:.4rem;min-height:43px;white-space:nowrap;font-weight:500}
 .toolbar .check input{width:1rem;min-height:auto;accent-color:var(--blue)}
-.advanced-filters{display:contents}
-.toolbar .filter-toggle,.pane-title .list-toggle{display:none}
 .layout{display:grid;grid-template-columns:minmax(12rem,.92fr) minmax(24rem,2.12fr) minmax(15rem,1.05fr);gap:1rem;align-items:start}
 .pane{min-width:0;border:1px solid var(--line);border-radius:8px;background:white;overflow:clip}
 .pane-title{padding:.85rem 1rem;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:.4rem}
@@ -89,47 +87,8 @@ article h2{font-size:1.19rem;border-bottom:1px solid var(--line);padding-bottom:
 article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.85rem 0 .45rem;font-size:1.06rem}article p{margin-top:.46rem}.note-item{padding-left:.8rem;border-left:2px solid var(--line)}
 #storage-alert{margin-top:1rem;color:var(--red)}
 @media(max-width:1100px){.layout{grid-template-columns:minmax(12rem,.8fr) minmax(20rem,1.7fr)}.context{grid-column:2}.list{max-height:49vh}}
-@media(max-width:680px){
-  .shell{width:calc(100% - 1.25rem)}
-  header .shell{padding-block:.65rem;gap:.65rem}
-  header .outline{flex-shrink:0}
-  .brand-mark{display:none}
-  h1{font-family:inherit;font-size:clamp(1.17rem,4.8vw,1.45rem)}
-  .navigation nav{display:grid;grid-template-columns:repeat(5,auto);gap:0 .15rem}
-  .navigation button{display:block;min-width:0;min-height:2.75rem;padding:.4rem .12rem;font-size:.85rem;line-height:1.25;white-space:normal}
-  .study-count{grid-column:1/-1;margin:0;padding:.15rem 0 .4rem;text-align:right;line-height:1.2}
-  main.shell{padding-top:.75rem}
-  .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .55rem;margin-bottom:.7rem}
-  .toolbar .search,#topic-chapter{grid-column:1/-1}
-  .toolbar .filter-toggle,.pane-title .list-toggle{display:inline-flex;align-items:center;justify-content:center}
-  #random{grid-row:2;grid-column:2}
-  .advanced-filters{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem .55rem;align-items:end;padding:.2rem 0}
-  .filter-toggle[aria-expanded=false] ~ .advanced-filters{display:none}
-  .toolbar select{min-width:0;text-overflow:ellipsis}
-  .toolbar input,.toolbar select,#knowledge-search{min-height:2.75rem;font-size:1rem}
-  .toolbar .check{min-height:2.75rem}
-  .layout,.knowledge-layout{grid-template-columns:minmax(0,1fr);gap:.7rem}
-  .context{grid-column:auto}
-  .pane-title{align-items:center;padding:.35rem .65rem .35rem .85rem}
-  .list-toggle{margin-left:auto}
-  .index:has(.list-toggle[aria-expanded=false]) .list-body{display:none}
-  .index:has(.list-toggle[aria-expanded=false]) .pane-title{border-bottom:0}
-  .list{max-height:min(19rem,45vh);max-height:min(19rem,45dvh);min-height:3rem}
-  .question{min-height:0;padding:.9rem;scroll-margin-top:.5rem}
-  .question h2{margin:.55rem 0 .8rem}
-  .outline,.primary,.tag{min-height:2.75rem}
-  .option{grid-template-columns:1.5rem minmax(0,1fr);gap:.5rem;overflow-wrap:anywhere}
-  .source button,.source summary,.knowledge-practice a{display:inline-flex;align-items:center;min-height:2.75rem}
-  .knowledge-side{position:static;padding:.85rem}
-  .knowledge-nav ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.12rem .5rem}
-  .knowledge-nav a{display:flex;align-items:center;min-height:2.75rem;padding:.25rem .3rem;font-size:.87rem}
-  .knowledge-chapter{padding-block:1.15rem}
-  dialog{max-height:88dvh}
-}
-@media(max-width:680px) and (min-height:500px){
-  html{scroll-padding-top:4.5rem}
-  .navigation{position:sticky;top:0;z-index:2}
-}
+@media(max-width:680px){.shell{width:calc(100% - 1.2rem)}header .shell{padding-block:.8rem}.brand-mark{display:none}h1{font-family:inherit;font-size:1.33rem}.navigation nav{gap:0 .85rem;flex-wrap:wrap}.navigation button{font-size:.91rem}main.shell{padding-top:.8rem}.layout{display:flex;flex-direction:column;gap:.7rem}.pane{width:100%}.question{min-height:unset;order:1}.context{order:2}.index{order:3}.list{max-height:19rem;min-height:3rem}.toolbar{gap:.48rem;margin-bottom:.7rem}.toolbar label{flex:1 1 26%}.toolbar .search{flex:1 0 100%}.toolbar .check{flex:0 0 auto}.knowledge-layout{grid-template-columns:minmax(0,1fr);gap:.7rem}.knowledge-side{position:static;padding:.85rem}.knowledge-nav ul{display:flex;flex-wrap:wrap;gap:.12rem .6rem}.knowledge-nav a{padding:.18rem .12rem;font-size:.87rem}.knowledge-chapter{padding-block:1.15rem}}
+@media(max-width:430px){.navigation nav{justify-content:space-between;gap:0 .28rem}.navigation button{font-size:.86rem}.study-count{flex-basis:100%;margin:0;padding:.25rem 0 .45rem}}
 </style>
 <header><div class="shell"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>党课题库复习台</h1></div><button class="outline" id="open-notes">速背笔记</button></div></header>
 <div class="navigation"><nav class="shell" aria-label="复习方式">
@@ -143,21 +102,15 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
 <div class="toolbar">
 <label class="search"><span id="search-label">搜索题干或考点</span><input id="search" type="search" autocomplete="off" placeholder="例如 七届二中、科学发展观"></label>
 <label id="topic-chapter" hidden>专题<select id="chapter"></select></label>
-<button class="outline filter-toggle question-filter" id="filter-toggle" type="button" aria-controls="advanced-filters" aria-expanded="false">筛选与排序</button>
-<div class="advanced-filters question-filter" id="advanced-filters">
-<label>来源<select id="source"><option value="">全部文件</option></select></label>
-<label>题型<select id="kind"><option value="">全部题型</option><option>单选题</option><option>多选题</option><option>判断题</option><option>填空题</option></select></label>
-<label>排序<select id="sort"><option value="">按题库顺序</option><option value="rate">易错率从高到低</option></select></label>
-<label class="check"><input id="merge" type="checkbox" checked>合并同题</label>
-</div>
+<label class="question-filter">来源<select id="source"><option value="">全部文件</option></select></label>
+<label class="question-filter">题型<select id="kind"><option value="">全部题型</option><option>单选题</option><option>多选题</option><option>判断题</option><option>填空题</option></select></label>
+<label class="question-filter">排序<select id="sort"><option value="">按题库顺序</option><option value="rate">易错率从高到低</option></select></label>
+<label class="check question-filter"><input id="merge" type="checkbox" checked>合并同题</label>
 <button class="outline question-filter" id="random">随机抽题</button>
 </div>
 <div id="active-filter" hidden></div>
 <div class="layout">
-<section class="pane index" aria-labelledby="list-title">
-<div class="pane-title"><h2 id="list-title">题目列表</h2><span class="meta" id="result-count" aria-live="polite"></span><button class="outline list-toggle" id="list-toggle" type="button" aria-controls="list-body" aria-expanded="false">展开列表</button></div>
-<div class="list-body" id="list-body"><div id="results" class="list"></div><div id="pagination" class="pages"></div></div>
-</section>
+<section class="pane index" aria-labelledby="list-title"><div class="pane-title"><h2 id="list-title">题目列表</h2><span class="meta" id="result-count" aria-live="polite"></span></div><div id="results" class="list"></div><div id="pagination" class="pages"></div></section>
 <section id="question-pane" class="pane question" aria-label="题目或考点" tabindex="-1"></section>
 <aside id="context-pane" class="pane context" aria-label="知识点和题目出处"></aside>
 </div>
@@ -194,6 +147,10 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>入党记顺序。</strong>申请人 → 积极分子 → 发展对象 → 预备党员 → 正式党员。把数字和对象一起背。18 岁可申请，1～2 名培养联系人，2 名正式党员作介绍人，积极分子培养考察满 1 年才具备列为发展对象的时间条件，预备期 1 年。</li>
         <li class="knowledge-point"><strong>预备期从支部大会通过接收之日算。</strong>党龄从预备期满转为正式党员之日算。预备党员缺“表决、选举、被选举”三项权利。</li>
         <li class="knowledge-point">党史先抓“1921 建党、1949 建国、1956 三大改造基本完成、1978 改革开放、2012 党的十八大”。进考场前再看一遍“七大、七届二中、十一届三中、十八届三中、十八届四中”。</li>
+        <li class="knowledge-point"><strong>抗战结尾记三个日期。</strong>1945 年 8 月 15 日日本宣布无条件投降，9 月 2 日签署投降书，9 月 3 日是抗战胜利纪念日。</li>
+        <li class="knowledge-point"><strong>两个“最大”配对。</strong>党的最大政治优势是密切联系群众，党执政后的最大危险是脱离群众。中国特色社会主义制度的最大优势是中国共产党领导。</li>
+        <li class="knowledge-point"><strong>中央机构抓三个动词。</strong>中央全会闭会期间，中央政治局及其常委会行使中央委员会职权。中央书记处成员由政治局常委会提名、中央全会通过。党组成员由批准成立党组的党组织决定。</li>
+        <li class="knowledge-point"><strong>联系人和介绍人各做什么。</strong>培养联系人负责介绍基本知识、谈心培养、向支部汇报、对列为发展对象提出意见。入党介绍人负责解释纲领党章、了解汇报情况、指导填志愿书、向党员大会介绍、接收后继续教育帮助。</li>
       </ul>
     </section>
     <section class="knowledge-chapter" id="knowledge-purpose" aria-labelledby="knowledge-purpose-heading">
@@ -207,6 +164,10 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>根本宗旨与群众路线配对。</strong>宗旨答“全心全意为人民服务”。群众路线答“一切为了群众，一切依靠群众，从群众中来，到群众中去”，把党的正确主张变为群众的自觉行动。口诀是“两一切、一来一去”。</li>
         <li class="knowledge-point"><strong>初心和使命。</strong>为中国人民谋幸福，为中华民族谋复兴。问“为什么人”时，题库把它称为检验一个政党、一个政权性质的试金石。</li>
         <li class="knowledge-point"><strong>正确入党动机。</strong>用“为人民服务、为共产主义事业奋斗”回答为什么入党。生活中的落实可以从认真学习、服务同学和群众、承担集体工作、接受组织培养考察来回忆。党员是中国工人阶级的有共产主义觉悟的先锋战士，也是劳动人民的普通一员。</li>
+        <li class="knowledge-point"><strong>两个先锋队之间的关系。</strong>工人阶级先锋队说明党的阶级属性和阶级基础，中国人民和中华民族先锋队说明党同中国人民、中华民族的关系。题库多选常同时考前者的阶级属性、后者的代表性和两者的统一。</li>
+        <li class="knowledge-point"><strong>党的群众工作。</strong>党除了工人阶级和最广大人民群众的利益，没有自己特殊的利益。党的最大政治优势是密切联系群众，党执政后的最大危险是脱离群众。牢记同人民“同呼吸、共命运、心连心”。</li>
+        <li class="knowledge-point"><strong>党员标准与党性修养。</strong>党员要为共产主义奋斗终身，做到全心全意为人民服务。除法律和政策规定范围内的个人利益和工作职权外，不得谋求任何私利和特权。组织上入党之后，仍要在思想上入党，并在行动中发挥先锋模范作用。</li>
+        <li class="knowledge-point"><strong>题库中的先进性案例。</strong>提到援藏、无私奉献，联系孔繁森。提到实事求是、求真务实、带领群众克服困难，联系焦裕禄。提到在任廉洁奉公、退休后植树造林并把林场交给国家，联系杨善洲。</li>
       </ul>
     </section>
     <section class="knowledge-chapter" id="knowledge-history" aria-labelledby="knowledge-history-heading">
@@ -214,23 +175,35 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <div class="knowledge-practice"><a href="#topic=%E5%85%9A%E7%9A%84%E7%AC%AC%E4%B8%83%E6%AC%A1%E5%85%A8%E5%9B%BD%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A">练中共七大</a><a href="#topic=%E5%85%9A%E7%9A%84%E5%8D%81%E4%B8%80%E5%B1%8A%E4%B8%89%E4%B8%AD%E5%85%A8%E4%BC%9A">练改革开放</a></div>
       </div>
       <ul class="knowledge-facts">
+        <li class="knowledge-point"><strong>近代史开头。</strong>1840 年鸦片战争后，中国逐步成为半殖民地半封建社会。近代两大历史任务是争取民族独立、人民解放和实现国家富强、人民幸福。1911 年辛亥革命推翻清朝统治，结束君主专制制度，半殖民地半封建社会性质仍未改变。俄国十月革命后，马克思主义在中国进一步传播。</li>
         <li class="knowledge-point"><strong>1919 五四运动。</strong>新民主主义革命的开端。新、旧民主主义革命的主要区别看领导权。五四前的新文化运动常考“民主、科学”。</li>
         <li class="knowledge-point"><strong>1921 中共一大。</strong>上海开会，最后转到浙江嘉兴南湖，通过第一个党纲，宣告中国共产党成立。开幕日是 7 月 23 日，建党纪念日是 7 月 1 日。</li>
         <li class="knowledge-point"><strong>1922 中共二大。</strong>第一部正式党章，提出反帝反封建的民主革命纲领。1923 中共三大决定共产党员以个人身份加入国民党。1924 国民党一大标志第一次国共合作正式形成。记“三大作决定，国民党一大成合作”。</li>
         <li class="knowledge-point"><strong>1927 连记五件事。</strong>南昌起义打响武装反抗国民党反动派的第一枪 → 八七会议确定土地革命和武装反抗国民党反动派的总方针 → 秋收起义 → 三湾改编把支部建在连上 → 创建井冈山革命根据地。另记 1927 年 12 月广州起义，与南昌起义、秋收起义合为常考的三大起义。</li>
+        <li class="knowledge-point"><strong>起义、根据地和长征。</strong>秋收起义公开打出工农革命军旗帜，军队和工农武装都参加。井冈山是第一个农村革命根据地，联系农村包围城市、武装夺取政权。1934 年中央红军开始长征，湘江战役损失重大。1935 年中央红军到达陕北，1936 年甘肃会宁、宁夏将台堡先后会师，红军三大主力会师标志长征胜利结束。</li>
         <li class="knowledge-point"><strong>1935 遵义会议。</strong>党的历史上生死攸关的转折点，事实上确立了毛泽东同志在党中央和红军的领导地位。会后在行军途中成立毛泽东、周恩来、王稼祥三人军事领导小组。1936 年 10 月红军三大主力会师，长征胜利结束。</li>
-        <li class="knowledge-point"><strong>1931 九一八事变后，中国人民开始局部抗战。</strong>1936 西安事变和平解决，推动国共再次合作。1937 七七事变后进入全民族抗战，洛川会议通过《抗日救国十大纲领》，提出全面抗战路线。同年 9 月第二次国共合作正式形成。1938《论持久战》回应“亡国论”和“速胜论”。1945 抗战胜利，9 月 2 日日本签署投降书，9 月 3 日是抗战胜利纪念日。</li>
+        <li class="knowledge-point"><strong>1931 九一八事变后，中国人民开始局部抗战。</strong>1936 西安事变和平解决，推动国共再次合作。1937 七七事变后进入全民族抗战，洛川会议通过《抗日救国十大纲领》，提出全面抗战路线。同年 9 月第二次国共合作正式形成。1938《论持久战》回应“亡国论”和“速胜论”。</li>
+        <li class="knowledge-point"><strong>抗日民族统一战线。</strong>西安事变反映中华民族同日本帝国主义的矛盾上升为主要矛盾。1937 年 9 月，国民党公布中共提交的国共合作宣言，蒋介石随后发表谈话，第二次国共合作正式形成。共产党在抗日民族统一战线中的策略总方针是发展进步势力、争取中间势力、孤立顽固势力。根据地的土地政策是减租减息。</li>
+        <li class="knowledge-point"><strong>抗战难点串记。</strong>敌后根据地政权实行“三三制”，共产党员、非党的左派进步分子、中间派各约占三分之一。大生产运动为抗战提供物质保障。1940 年汪精卫在南京成立伪国民政府。《论持久战》预见战略防御、战略相持、战略反攻三个阶段，“兵民是胜利之本”强调动员和武装民众。1945 年 8 月 15 日日本宣布无条件投降，9 月 2 日签署投降书，9 月 3 日是抗战胜利纪念日。</li>
         <li class="knowledge-point"><strong>1942 年起开展延安整风。</strong>反对主观主义以整顿学风，反对宗派主义以整顿党风，反对党八股以整顿文风。1945 延安中共七大确立毛泽东思想为党的指导思想，七大政治报告概括三大优良作风。</li>
+        <li class="knowledge-point"><strong>重庆谈判到战略进攻。</strong>1945 年重庆谈判签署《双十协定》。1946 年重庆政治协商会议是旧政协。同年 6 月，国民党军进攻中原解放区，全面内战爆发。1947 年刘邓大军挺进大别山标志解放军转入战略进攻。同年《中国土地法大纲》实行耕者有其田。</li>
         <li class="knowledge-point">1947 刘邓大军挺进大别山，人民解放军转入战略进攻。1948—1949 三大战役按开始时间记“辽沈—淮海—平津”。1949 渡江战役后解放南京。1949 年 3 月七届二中全会决定工作重心由乡村转向城市，并提出“两个务必”。记“七大立指导，七届二中转重心”。</li>
         <li class="knowledge-point">1949 年 9 月第一届中国人民政治协商会议通过《共同纲领》，它起临时宪法作用。10 月 1 日中华人民共和国成立。1954 年第一届全国人大一次会议通过第一部《中华人民共和国宪法》，人民代表大会制度正式确立。</li>
+        <li class="knowledge-point"><strong>建国文件对照。</strong>1949 年第一届新政协通过《共同纲领》，确定首都为北京、国旗为五星红旗，采用公元纪年，并以《义勇军进行曲》为代国歌。1954 年宪法是新中国第一部社会主义类型的宪法，体现人民民主原则和社会主义原则。</li>
         <li class="knowledge-point">新中国成立初期的三大运动记“抗美援朝、土地改革、镇压反革命”。到 1952 年底，除部分少数民族地区外，中国大陆土改基本完成。1953 年 7 月签署朝鲜停战协定。章节自测有一道排序题把抗美援朝胜利排在土改基本完成之前，复习年代时按这两个时间点记。</li>
         <li class="knowledge-point"><strong>1953 过渡时期总路线记“一化三改”。</strong>工业化是一化，农业、手工业、资本主义工商业是三改。1956 年底三大改造基本完成，社会主义基本制度确立。农业和手工业看合作化，资本主义工商业看公私合营与和平赎买。</li>
         <li class="knowledge-point">1956 中共八大分析国内主要矛盾，强调集中力量发展社会生产力。1964 年底至 1965 年初，三届全国人大一次会议上郑重提出四个现代化的任务。记“农业、工业、国防、科学技术”。</li>
+        <li class="knowledge-point"><strong>八大、两类矛盾与两次整风。</strong>八大对国内主要矛盾的分析，记“先进工业国的要求与落后农业国的现实、经济文化需要与供给不足”。1957 年《关于正确处理人民内部矛盾的问题》区分敌我矛盾和人民内部矛盾。1957 年整风反对官僚主义、宗派主义、主观主义。对照题看到“官僚主义”想 1957 年，看到“党八股”想 1942 年。</li>
+        <li class="knowledge-point"><strong>社会主义建设的探索和成就。</strong>1958 年“三面红旗”指社会主义建设总路线、“大跃进”和人民公社化运动。国民经济调整方针记“调整、巩固、充实、提高”。常考成就有大庆油田建设、1964 年第一颗原子弹爆炸成功、1965 年人工合成牛胰岛素结晶。1976 年粉碎“四人帮”，“文化大革命”结束。1981 年十一届六中全会通过《关于建国以来党的若干历史问题的决议》。</li>
         <li class="knowledge-point"><strong>新中国外交顺序。</strong>和平共处五项原则在 1953 年首次提出。1955 年万隆会议联系“求同存异”。1971 年恢复中华人民共和国在联合国的合法席位。1972 年尼克松访华、中日邦交正常化。1979 年中美正式建交。五项原则记“尊重主权领土、互不侵犯、互不干涉、平等互利、和平共处”。</li>
         <li class="knowledge-point">1978 先是真理标准问题大讨论，再是十一届三中全会。前者对应“实践是检验真理的唯一标准”。后者转向经济建设、实行改革开放。1982 十二大提出“走自己的道路，建设有中国特色的社会主义”。1987 十三大系统阐述社会主义初级阶段理论和基本路线。1990 上海浦东开发开放。1992 十四大确立建立社会主义市场经济体制的改革目标。题库排序常把这四点连考，记“改革开放 → 初级阶段理论 → 浦东 → 市场经济目标”。</li>
+        <li class="knowledge-point"><strong>农村改革与经济特区。</strong>农村率先推进家庭联产承包责任制。家庭承包经营是我国农村基本经营制度的核心。“三农”指农业、农村、农民。十五届三中全会提出土地承包期再延长 30 年。首批经济特区是深圳、珠海、汕头、厦门，1988 年海南建省并办经济特区。1982 年邓小平首次提出“一个国家，两种制度”的概念。1997 年香港回归，1999 年澳门回归，2001 年中国加入世界贸易组织。</li>
         <li class="knowledge-point"><strong>十四大、十五大、十六大连记。</strong>十四大定市场经济体制目标，十五大提出依法治国基本方略并确立邓小平理论为指导思想，十六大提出全面建设小康社会并确立“三个代表”重要思想为指导思想。</li>
+        <li class="knowledge-point"><strong>十七大到二十大。</strong>2007 年十七大把科学发展观写入党章。2012 年十八大确立其指导思想地位，提出全面建成小康社会目标。2017 年十九大提出中国特色社会主义进入新时代。2022 年二十大部署全面建设社会主义现代化国家，明确以中国式现代化全面推进中华民族伟大复兴。</li>
         <li class="knowledge-point">十八届三中全会（2013）重点是全面深化改革，总目标记“完善和发展制度、推进治理现代化”，展开为完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。市场在资源配置中起决定性作用，更好发挥政府作用。</li>
+        <li class="knowledge-point"><strong>十八届三中全会的六项改革。</strong>经济改革抓市场决定性作用，政治改革抓党的领导、人民当家作主、依法治国有机统一。文化改革抓核心价值体系和文化强国，社会改革抓保障改善民生和社会公平正义，生态文明改革抓美丽中国，党的建设制度改革抓提高科学执政、民主执政、依法执政水平。</li>
         <li class="knowledge-point">十八届四中全会（2014）重点是全面依法治国，总目标记“法治体系、法治国家”，分别是建设中国特色社会主义法治体系、建设社会主义法治国家。题库常填“完善的党内法规体系”。</li>
+        <li class="knowledge-point"><strong>十八届四中全会的成组填空。</strong>实现总目标的五项原则，抓党的领导、人民主体、法律面前人人平等、依法治国与以德治国相结合、从中国实际出发。法治国家、法治政府、法治社会一体建设。四个环节记科学立法、严格执法、公正司法、全民守法。</li>
         <li class="knowledge-point"><strong>1925 年五卅运动标志大革命高潮到来。</strong>1927 年四一二反革命政变、七一五“分共”是大革命失败的关键节点。1935 年瓦窑堡会议制定建立抗日民族统一战线的策略。平型关大捷发生在 1937 年，百团大战发生在 1940 年。</li>
         <li class="knowledge-point">1948 年中共中央发布“五一口号”，号召召开新政协、筹建民主联合政府。1953—1957 年为第一个五年计划时期，重点发展重工业。1956 年《论十大关系》探索适合中国国情的社会主义建设道路。1962 年七千人大会总结“大跃进”以来的经验教训。</li>
       </ul>
@@ -250,6 +223,13 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>习近平新时代中国特色社会主义思想。</strong>十九大报告概括为“八个明确、十四个坚持”，基本方略题答“十四个坚持”。二十大报告将“十个明确、十四个坚持、十三个方面成就”作为主要内容的概括。记住题目指定的报告。</li>
         <li class="knowledge-point"><strong>十四个坚持先分组回忆。</strong>第一组记党对一切工作的领导、以人民为中心、全面深化改革、新发展理念。第二组记人民当家作主、全面依法治国、社会主义核心价值体系、在发展中保障和改善民生。第三组记人与自然和谐共生、总体国家安全观、党对人民军队的绝对领导、“一国两制”和推进祖国统一。最后一组记推动构建人类命运共同体、全面从严治党。做填空还要识别搭配“发展党内政治文化、净化党内政治生态”，以及“节约优先、保护优先、自然恢复为主”。</li>
         <li class="knowledge-point">“社会主义本质”“社会主义建设的根本任务”“党的最高理想”分开背。本质题抓共同富裕，根本任务题抓解放和发展生产力、逐步实现社会主义现代化，最高理想题答实现共产主义。</li>
+        <li class="knowledge-point"><strong>马克思主义的基本考法。</strong>马克思列宁主义揭示了人类社会历史发展的规律。学习重在把握精神实质，运用重在用立场、观点和方法分析实际问题。把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，是“两个结合”。</li>
+        <li class="knowledge-point"><strong>新民主主义革命的性质和经济纲领。</strong>这是无产阶级领导的、人民大众的反帝反封建反官僚资本主义革命，性质仍属资产阶级民主革命，属于世界无产阶级革命的一部分。经济纲领记两个没收、一个保护。没收封建地主土地归农民，没收官僚资本归新民主主义国家，保护民族工商业。统一战线的根本问题是领导权。</li>
+        <li class="knowledge-point"><strong>毛泽东思想的形成与确立。</strong>1943 年王稼祥提出“毛泽东思想”这一科学概念，1945 年七大确立为指导思想。党的三大法宝是统一战线、武装斗争、党的建设。</li>
+        <li class="knowledge-point"><strong>邓小平理论的形成。</strong>十一届三中全会是开始形成和发展的标志。十二大提出建设有中国特色的社会主义。十三大系统阐述初级阶段理论和基本路线。1992 年南方谈话集中回答社会主义本质、计划与市场及“三个有利于”等问题。十四大明确社会主义市场经济体制的改革目标，十五大确立邓小平理论的指导地位。</li>
+        <li class="knowledge-point"><strong>“发展”题看问法。</strong>“三个代表”重要思想强调发展是党执政兴国的第一要务。科学发展观的第一要义是发展，最鲜明的精神实质是解放思想、实事求是、与时俱进、求真务实。十九大报告说发展是解决我国一切问题的基础和关键，发展必须是科学发展。</li>
+        <li class="knowledge-point"><strong>十九大报告的“八个明确”。</strong>依次抓总任务、社会主要矛盾、总体和战略布局、全面深化改革总目标、全面依法治国总目标、强军目标、大国外交、党的领导和党的建设。强军目标记“听党指挥、能打胜仗、作风优良”，大国外交记推动构建新型国际关系和人类命运共同体。党的建设总要求突出政治建设。</li>
+        <li class="knowledge-point"><strong>十九大报告常考词组。</strong>国际关系中弘扬民主、和睦、协作、共赢精神。全面依法治国坚持依法治国同以德治国相结合、依法治国与依规治党有机统一，提高全民族法治素养和道德素质。统筹发展和安全，增强忧患意识。坚持党对人民军队的绝对领导。</li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://news.12371.cn/2018/10/31/ARTI1540950310102294.shtml" target="_blank" rel="noopener">十九大报告</a><a href="https://sfj.beijing.gov.cn/sfj/sfdt/ztzl74/xxxcgcddesdjs/hyjs/326015605/index.html" target="_blank" rel="noopener">二十大报告</a></p>
     </section>
@@ -268,6 +248,12 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>四个意识是政治意识、大局意识、核心意识、看齐意识。</strong>四个自信是道路自信、理论自信、制度自信、文化自信。</li>
         <li class="knowledge-point">三大历史任务记“现代化、统一、和平与发展”，即推进现代化建设、完成祖国统一、维护世界和平与促进共同发展。</li>
         <li class="knowledge-point"><strong>社会主义核心价值观按三层背。</strong>国家层面记富强、民主、文明、和谐。社会层面记自由、平等、公正、法治。个人层面记爱国、敬业、诚信、友善。</li>
+        <li class="knowledge-point"><strong>初级阶段起点和基本路线全文要素。</strong>1956 年生产资料所有制的社会主义改造基本完成，标志我国进入社会主义初级阶段。基本路线还要背会主体和方式，记领导和团结全国各族人民、自力更生、艰苦创业。现行党章的目标是建设富强民主文明和谐美丽的社会主义现代化强国。遇到历次党章题按题目指定版本。</li>
+        <li class="knowledge-point"><strong>基本纲领是基本路线的具体化。</strong>十五大首次明确社会主义初级阶段基本纲领，记经济、政治、文化三个方面的基本目标和政策。经济抓市场经济条件下解放和发展生产力，政治抓人民当家作主和依法治国，文化抓培育“四有”公民，即有理想、有道德、有文化、有纪律。基本纲领题和“五位一体”题按题干区分。</li>
+        <li class="knowledge-point"><strong>构建社会主义和谐社会。</strong>六个特征是民主法治、公平正义、诚信友爱、充满活力、安定有序、人与自然和谐相处。建设原则常考共同建设、共同享有，重点是解决群众最关心、最直接、最现实的利益问题。</li>
+        <li class="knowledge-point"><strong>民主政治和先进文化。</strong>社会主义民主政治要把党的领导、人民当家作主、依法治国有机统一。先进文化面向现代化、面向世界、面向未来。民族精神以爱国主义为核心，时代精神以改革创新为核心。精神文明建设为经济建设和改革开放提供思想保证、精神动力和智力支持。</li>
+        <li class="knowledge-point"><strong>生态文明和小康目标。</strong>生态文明发展道路常考生产发展、生活富裕、生态良好。节约资源和保护环境是基本国策。十六大报告的小康经济目标是 2020 年国内生产总值力争比 2000 年翻两番。十七大改为人均国内生产总值到 2020 年比 2000 年翻两番。十八大改用国内生产总值和城乡居民人均收入到 2020 年比 2010 年翻一番。</li>
+        <li class="knowledge-point"><strong>共同富裕与基本矛盾。</strong>共同富裕是中国特色社会主义的根本原则。社会主义社会的基本矛盾仍是生产关系和生产力、上层建筑和经济基础之间的矛盾。题干问新时代社会主要矛盾时，答人民美好生活需要和不平衡不充分的发展之间的矛盾。</li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://www.12371.cn/special/zggcdzc/zggcdzcqw/" target="_blank" rel="noopener">二十大党章总纲</a></p>
     </section>
@@ -285,7 +271,18 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>纪委是党内监督专责机关。</strong>职责记“监督、执纪、问责”。地方和基层纪委受同级党委、上级纪委双重领导。</li>
         <li class="knowledge-point"><strong>三大优良作风用例子记。</strong>把理论用于解决实际问题是理论联系实际。听群众意见、解决群众问题是密切联系群众。定期“打扫房子、洗脸”比喻批评和自我批评。</li>
         <li class="knowledge-point">两个务必联系七届二中全会，记“谦虚谨慎、不骄不躁”和“艰苦奋斗”。三个务必联系二十大，记“初心使命、谦虚谨慎和艰苦奋斗、敢于斗争和善于斗争”。</li>
-        <li class="knowledge-point"><strong>纪委题留意“可以”和“应当”。</strong>同级党委委员违纪需要立案检查时，应同时报告同级党委和上级纪委。涉及同级党委常委委员时，报告上级纪委，由上级纪委按规定初步核实和办理。<a href="https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml" target="_blank" rel="noopener">二十大党章第 46 条</a></li>
+        <li class="knowledge-point"><strong>纪委题留意“可以”和“应当”。</strong>同级党委委员违纪需要立案检查时，应同时报告同级党委和上级纪委。涉及同级党委常务委员时，报告上级纪委，由上级纪委按规定初步核实和办理。<a href="https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml" target="_blank" rel="noopener">二十大党章第 46 条</a></li>
+        <li class="knowledge-point"><strong>中央组织的职权和产生。</strong>中央委员会决定全国党代会代表的名额和选举办法。中央全会选举中央政治局、政治局常委会和中央委员会总书记。中央全会闭会期间由中央政治局及其常委会行使中央委员会职权。总书记召集政治局和政治局常委会会议，主持中央书记处工作。</li>
+        <li class="knowledge-point"><strong>书记处、中央军委和中央纪委。</strong>中央书记处是中央政治局及其常委会的办事机构。书记处成员由中央政治局常委会提名、中央全会通过。党的中央军事委员会组成人员由中央委员会决定，实行主席负责制。中央纪委在中央委员会领导下工作。</li>
+        <li class="knowledge-point"><strong>地方组织的细节。</strong>地方各级代表大会通常每五年举行一次。地方各级委员会的委员、候补委员名额由上一级委员会决定。党的地区委员会是省、自治区党委在若干县、自治县、市范围内派出的代表机关。</li>
+        <li class="knowledge-point"><strong>党组的产生和作用。</strong>党组可在非党组织的领导机关中成立并发挥领导作用。成员由批准成立党组的党组织决定，党组服从该党组织领导。使用二十大党章答题时写“发挥领导作用”，题库旧题可能使用“领导核心作用”。</li>
+        <li class="knowledge-point"><strong>党内选举与党务公开。</strong>选举采用无记名投票。差额可用于正式选举，也可先差额预选，再进行正式选举。选举人可了解候选人情况、要求改变候选人、不选任何候选人和另选他人。各级党组织按规定实行党务公开。</li>
+        <li class="knowledge-point"><strong>上下级组织如何处理不同意见。</strong>下级组织必须执行上级决定，可请求改变。上级坚持原决定的，下级必须执行，可以向再上一级组织报告。上下级之间互通情报、互相支持、互相监督。党员个人代表组织发表超出已有决定的重要主张，须提交组织讨论决定或向上级请示。</li>
+        <li class="knowledge-point"><strong>基层组织和组织生活。</strong>党支部直接教育、管理、监督党员，并组织、宣传、凝聚、服务群众。每个党员都要编入一个支部、小组或其他特定组织，参加组织生活、接受监督。党支部的组织生活会和党员领导干部参加的民主生活会是两个常考名称。</li>
+        <li class="knowledge-point"><strong>监督执纪“四种形态”。</strong>从轻到重记常态、大多数、少数、极少数。批评教育、谈话提醒等成为常态。党纪轻处分和组织调整成为大多数。党纪重处分、重大职务调整的是少数。严重违纪涉嫌犯罪追究刑事责任的是极少数。题库常以“红红脸、出出汗”提示第一种形态。<a href="https://m.ccdi.gov.cn/content/f4/75/109553.html" target="_blank" rel="noopener">纪律处分条例第 5 条</a></li>
+        <li class="knowledge-point"><strong>退党、劝退、除名。</strong>党员要求退党，由支部大会讨论宣布除名并报上级党组织备案。缺乏革命意志、不履行义务且不符合条件的，先教育并限期改正，仍无转变则劝退。劝退须支部大会讨论决定、报上级党组织批准。被劝退仍坚持不退的，由支部大会决定除名、报上级党组织批准。</li>
+        <li class="knowledge-point"><strong>处分程序和申诉。</strong>党纪处分通常由支部大会讨论决定、报基层党委批准，重要复杂案件或开除党籍按党章报县级或以上纪委审查批准。处分依据的事实材料和处分决定须同本人见面，听取说明和申辩。党员不服可以申诉。</li>
+        <li class="knowledge-point"><strong>党的建设基本要求。</strong>二十大党章总纲列六项，记基本路线，解放思想、实事求是、与时俱进、求真务实，新时代党的组织路线，全心全意为人民服务，民主集中制，从严管党治党。党的建设以政治建设为统领，制度建设贯穿各项建设。</li>
       </ul>
     </section>
     <section class="knowledge-chapter" id="knowledge-duties-rights" aria-labelledby="knowledge-duties-rights-heading">
@@ -298,6 +295,9 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>易错用词。</strong>发挥先锋模范作用的四个场景是生产、工作、学习、社会生活。讨论党纪处分或作鉴定时，本人可参加和申辩，其他党员可作证和辩护。“提出建议和倡议”是权利，“切实开展批评和自我批评”是义务。</li>
         <li class="knowledge-point"><strong>预备党员义务和正式党员相同。</strong>权利扣掉“表决、选举、被选举”。所以判断题写“权利、义务都完全一样”应判错。</li>
         <li class="knowledge-point"><strong>党章第 4 条列出八个方面的权利。</strong>《中国共产党党员权利保障条例》把它细化为 13 项。题目问数量时，先看依据的是党章还是条例。<a href="https://www.12371.cn/2021/01/04/ARTI1609758349105433.shtml" target="_blank" rel="noopener">党员权利保障条例</a></li>
+        <li class="knowledge-point"><strong>第一项义务是学习。</strong>学习党的六项指导思想，学习党的路线、方针、政策和决议，学习党的基本知识和党的历史，学习科学、文化、法律和业务知识，努力提高为人民服务的本领。旧题选项可能未单列“党的历史”。</li>
+        <li class="knowledge-point"><strong>维护党的团结统一。</strong>对党忠诚老实，言行一致。反对派别组织、小集团活动和阳奉阴违的两面派行为。遵守纪律和国家法律法规，保守党和国家秘密，执行决定，服从组织分配，完成任务。党员义务适用于每名党员。</li>
+        <li class="knowledge-point"><strong>批评、检举、申辩和申诉。</strong>在党的会议上有根据地批评，向党负责地揭发、检举违纪违法事实，可要求处分违纪违法党员、罢免或撤换不称职干部。本人受处分或鉴定时有权参加并申辩，其他党员可作证和辩护。向上级直至中央可提出请求、申诉、控告并要求负责答复。</li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml" target="_blank" rel="noopener">二十大党章第 3、4、7、9、10、31、41、45、46 条</a><a href="https://www.cppcc.gov.cn/zxww/2023/12/28/ARTI1703726245898125.shtml" target="_blank" rel="noopener">2023 年修订的《中国共产党纪律处分条例》</a></p>
     </section>
@@ -314,6 +314,11 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>⑤ 转正。</strong>预备期 1 年，从支部党员大会通过接收之日起算。期满提出书面申请，听取意见、支委会审查、支部党员大会表决、报上级党委审批。具备条件按期转正，需要继续考察可延长一次，延长至少半年、最多一年。不履行义务、不具备条件的，取消预备党员资格。预备党员已有党籍，党龄从预备期满转为正式党员之日起算。</li>
         <li class="knowledge-point">题库旧题里，确定发展对象写“支委会讨论同意、报上级党委备案”。2026 年细则第 13 条要求先报上级党委同意拟列为发展对象，再公示，公示至少 5 个工作日，结果不影响发展后方可列为发展对象。记“积极分子备案，发展对象同意加公示”。</li>
         <li class="knowledge-point">2026 年细则还明确，预审合格后 1 个月内提交支部党员大会讨论，批准接收预备党员后一般 1 个月内组织宣誓。两次“1 个月”分别跟在预审和批准之后，申请后谈话也有一个“1 个月”。</li>
+        <li class="knowledge-point"><strong>培养联系人和入党介绍人职责对照。</strong>培养联系人面向积极分子，负责介绍基本知识、谈心和引导、汇报培养情况、提出能否列为发展对象的意见。介绍人面向发展对象，一般由培养联系人担任，负责解释纲领党章和党员条件、了解并如实汇报情况、指导填入党志愿书、向支部大会介绍情况，接收为预备党员后继续教育帮助。</li>
+        <li class="knowledge-point"><strong>政治审查考什么。</strong>2026 年细则重点看理想信念、政治表现、对党的理论路线方针政策的态度、政治历史和重大任务中的表现、遵纪守法及社会公德和家庭美德等表现、家庭主要成员和重要社会关系。方法记谈话、查档、向有关单位人员了解、必要时函调或外调，最终形成结论性材料。审查还包括网络行为表现。旧题常用“直系亲属和主要社会关系”的表述。</li>
+        <li class="knowledge-point"><strong>谁能接收，谁能审批。</strong>党支部党员大会讨论接收，具有审批权限的党委审批。党总支负责审议，无审批权。乡镇和街道党委所属的基层党委也只能审议。党组无审批权。特殊情况下，中央和省、自治区、直辖市党委可以直接接收党员。</li>
+        <li class="knowledge-point"><strong>接收和转正表决细节。</strong>两个“过半”都以应到会有表决权的党员人数为分母。因故缺席的有表决权党员，会前正式提出的书面意见计入票数。接收两个以上发展对象时逐个讨论表决。转正的到会人数、赞成人数等要求与接收相同，党委收到转正决议后 3 个月内审批。</li>
+        <li class="knowledge-point"><strong>预备期延长与推迟讨论。</strong>预备期用于教育和考察，帮助新党员坚定政治信念，自觉执行党的组织原则和纪律。延长预备期只能一次，至少半年、最多一年。转入的预备党员期满后，必要时可以推迟讨论转正，最长 6 个月。最终转正的，转正时间自预备期满之日算起。接收审批、转正审批、推迟讨论各有不同时间要求。</li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://www.12371.cn/2026/05/18/ARTI1779102179030620.shtml" target="_blank" rel="noopener">2026 年修订的《中国共产党发展党员工作细则》第 6～35 条</a></p>
     </section>
@@ -329,7 +334,11 @@ article h2:first-child{margin-top:0}article h3{scroll-margin-top:4.5rem;margin:.
         <li class="knowledge-point"><strong>政党制度的地位是我国的一项基本政治制度。</strong>中国共产党是执政党，各民主党派是参政党。双方是亲密合作的友党关系，中国共产党实行政治领导，各民主党派具有组织独立性。共同遵守宪法和法律。</li>
         <li class="knowledge-point">合作方针记四对词“长期共存、互相监督、肝胆相照、荣辱与共”。民主党派参政记“一参加三参与”。“一参加”指参加国家政权。“三参与”指参与大政方针和国家领导人选协商、参与国家事务管理、参与国家方针政策与法律法规的制定和执行。</li>
         <li class="knowledge-point"><strong>人民政协是爱国统一战线组织、政治协商的重要机构。</strong>主题是团结、民主，三项主要职能是政治协商、民主监督、参政议政。题目看到政协提案、调研和反映社情民意，可以先联想到参政议政。事前和实施中围绕重大问题协商，看政治协商。就贯彻执行情况提出意见、批评、建议，看民主监督。全国人大是最高国家权力机关。</li>
-        <li class="knowledge-point"><strong>八个民主党派按“四民两党一社一盟”背。</strong>四民是民革、民盟、民建、民进。两党是农工党、致公党。一社一盟是九三学社、台盟。题库常考民建联系经济界，九三学社联系科学技术界。</li>
+        <li class="knowledge-point"><strong>八个民主党派按“四民两党一社一盟”背。</strong>民革是中国国民党革命委员会，民盟是中国民主同盟，民建是中国民主建国会，民进是中国民主促进会。两党是中国农工民主党、中国致公党。一社一盟是九三学社、台湾民主自治同盟。题库常考民建联系经济界，九三学社联系科学技术界。</li>
+        <li class="knowledge-point"><strong>历次党章的易混细节。</strong>一大党纲规定经党员一人介绍。六大党章规定中国共产党为共产国际的一部分。十三大党章完善差额选举规定。十四大党章明确提出从严治党。党徽由镰刀和锤头组成，党旗是缀有金黄色党徽图案的红旗。</li>
+        <li class="knowledge-point"><strong>无党派人士。</strong>指没有参加任何政党、有参政议政愿望和能力、对社会有积极贡献和一定影响的人士，主体是知识分子。</li>
+        <li class="knowledge-point"><strong>多党合作的首要前提和根本保证。</strong>坚持中国共产党的领导。各政党以宪法为根本活动准则，在宪法和法律范围内开展活动。题库常以政治领导、组织独立、法律地位平等设选项。多党合作有政治参与、利益表达、社会整合、民主监督、维护稳定等功能题。</li>
+        <li class="knowledge-point"><strong>政党协商、政协协商和人大。</strong>政党协商由中国共产党同民主党派开展，无党派人士参加。人民政协是实行多党合作和政治协商的重要政治形式和组织形式。政协民主监督通过意见、批评和建议开展。全国人大是最高国家权力机关，人大代表可依法按程序提出议案，政协委员可以提出提案。</li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://www.12371.cn/special/dzxd/" target="_blank" rel="noopener">历次党章制定及修正概览</a><a href="https://www.cppcc.gov.cn/zxww/2023/03/20/ARTI1679275255601112.shtml" target="_blank" rel="noopener">2023 年修订的《中国人民政治协商会议章程》</a><a href="https://www.12371.cn/2021/06/25/ARTI1624587729310138.shtml" target="_blank" rel="noopener">国务院新闻办公室《中国新型政党制度》</a></p>
     </section>
@@ -486,8 +495,6 @@ const $ = selector => document.querySelector(selector);
 const search = $("#search"), source = $("#source"), kind = $("#kind"), sort = $("#sort"), merge = $("#merge"), chapter = $("#chapter");
 const results = $("#results"), question = $("#question-pane"), context = $("#context-pane"), notes = $("#notes");
 const practiceView = $("#practice-view"), knowledgeView = $("#knowledge-view"), knowledgeSearch = $("#knowledge-search");
-const filterToggle = $("#filter-toggle"), listToggle = $("#list-toggle");
-const mobileLayout = matchMedia("(max-width: 680px)");
 const records = new Map(data.records.map(record => [record.id, record]));
 const topics = new Map(data.topics.map(topic => [topic.name, topic]));
 const groups = new Map();
@@ -633,8 +640,6 @@ function render() {
   document.querySelectorAll(".question-filter").forEach(element => element.hidden = isTopics);
   $("#topic-chapter").hidden = !isTopics;
   $("#list-title").textContent = isTopics ? "考点列表" : "题目列表";
-  const filterCount = [source, kind, sort].filter(control => control.value).length + Number(!merge.checked);
-  filterToggle.textContent = filterCount ? "筛选与排序（" + filterCount + "）" : "筛选与排序";
   $("#random").disabled = isTopics || !state.items.some(id => id !== state.selected && records.get(id).key);
   $("#search-label").textContent = isTopics ? "搜索考点" : "搜索题干或考点";
   search.placeholder = isTopics ? "例如 民主集中制" : "例如 七届二中、科学发展观";
@@ -658,27 +663,20 @@ function renderList() {
       (key && progress.done[key] ? '　<b class="done">已做</b>' : '') +
       (key && progress.wrong[key] ? '<b class="wrong-mark">错题</b>' : '') + '</small></button>';
   }).join("") : '<p class="empty">当前筛选没有结果。</p>';
-  scrollSelectedIntoList();
+  const selected = results.querySelector('[aria-current="true"]');
+  if (selected) {
+    const viewport = results.getBoundingClientRect();
+    const row = selected.getBoundingClientRect();
+    if (row.top < viewport.top || row.bottom > viewport.bottom) {
+      results.scrollTop += row.top - viewport.top - (viewport.height - row.height) / 2;
+    }
+  }
   const pages = Math.ceil(state.items.length / pageSize);
   $("#pagination").innerHTML = pages > 1
     ? '<button class="outline" data-page="-1"' + (state.page === 0 ? " disabled" : "") +
       '>上页</button><span class="meta">' + (state.page + 1) + ' / ' + pages +
       '</span><button class="outline" data-page="1"' + (state.page + 1 === pages ? " disabled" : "") + '>下页</button>'
     : "";
-}
-function scrollSelectedIntoList() {
-  const selected = results.querySelector('[aria-current="true"]');
-  if (!selected || !results.clientHeight) return;
-  const viewport = results.getBoundingClientRect();
-  const row = selected.getBoundingClientRect();
-  if (row.top < viewport.top || row.bottom > viewport.bottom) {
-    results.scrollTop += row.top - viewport.top - (viewport.height - row.height) / 2;
-  }
-}
-function setListExpanded(expanded) {
-  listToggle.setAttribute("aria-expanded", expanded);
-  listToggle.textContent = expanded ? "收起列表" : "展开列表";
-  if (expanded) scrollSelectedIntoList();
 }
 function renderContent() {
   context.hidden = !state.selected;
@@ -793,11 +791,6 @@ function renderContext(record) {
     '</ul></details>' : '') + '</div>';
 }
 
-function focusQuestionPane() {
-  question.focus({ preventScroll: true });
-  question.scrollIntoView({ block: mobileLayout.matches ? "start" : "nearest" });
-}
-
 function select(id, focusQuestion = false) {
   if (id !== state.selected) {
     clearQuestionLink();
@@ -806,9 +799,11 @@ function select(id, focusQuestion = false) {
   }
   state.page = Math.floor(state.items.indexOf(id) / pageSize);
   rememberPosition();
-  if (mobileLayout.matches) setListExpanded(false);
   render();
-  if (focusQuestion || mobileLayout.matches) focusQuestionPane();
+  if (focusQuestion || matchMedia("(max-width: 680px)").matches) {
+    question.focus({ preventScroll: true });
+    question.scrollIntoView({ block: "nearest" });
+  }
 }
 
 function updateNavigation() {
@@ -869,12 +864,10 @@ function activate(mode, tag = "", id = "") {
   state.selected = "";
   resetAnswer();
   for (const input of [search, source, kind, sort, chapter]) input.value = "";
-  setListExpanded(false);
   results.scrollTop = 0;
   filter(id);
   $("#random").disabled = state.items.length <= 1;
-  if (mobileLayout.matches && (tag || id)) focusQuestionPane();
-  else if (leavingKnowledge || mobileLayout.matches) window.scrollTo(0, 0);
+  if (leavingKnowledge) window.scrollTo(0, 0);
 }
 
 function goToTag(tag) {
@@ -989,8 +982,7 @@ function action(name) {
     const nearby = state.items.slice(index + 1).find(stillWrong)
       ?? state.items.slice(0, index).findLast(stillWrong);
     filter(nearby);
-    if (mobileLayout.matches) focusQuestionPane();
-    else question.focus({ preventScroll: true });
+    question.focus({ preventScroll: true });
   }
   if (name === "retry" || name === "reveal") {
     if (name === "retry") resetAnswer();
@@ -1014,16 +1006,9 @@ function changeFilter() {
   filter();
   $("#random").disabled = state.items.length <= 1;
 }
-search.addEventListener("input", () => {
-  changeFilter();
-  if (mobileLayout.matches) setListExpanded(Boolean(search.value.trim()));
-});
+search.addEventListener("input", changeFilter);
 knowledgeSearch.addEventListener("input", filterKnowledge);
 for (const control of [source, kind, sort, merge, chapter]) control.addEventListener("change", changeFilter);
-filterToggle.addEventListener("click", () => {
-  filterToggle.setAttribute("aria-expanded", filterToggle.getAttribute("aria-expanded") === "false");
-});
-listToggle.addEventListener("click", () => setListExpanded(listToggle.getAttribute("aria-expanded") === "false"));
 $("#open-notes").addEventListener("click", () => openNotes());
 $("#random").addEventListener("click", () => {
   const eligible = state.items.filter(id => id !== state.selected && records.get(id).key);
