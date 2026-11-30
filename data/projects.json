@@ -1,6 +1,18 @@
 {
   "projects": [
     {
+      "id": "pocket-universe",
+      "title": "Pocket Universe · 口袋宇宙",
+      "subtitle": "二维牛顿引力模拟器",
+      "description": "设置天体的质量、初始位置和速度，观察引力系统如何演化。可直接运行双星、恒星与行星及三体八字轨道，并查看能量、动量和质心。",
+      "url": "./pocket-universe/",
+      "tag": "科学模拟",
+      "year": "2026",
+      "featured": false,
+      "accent": "cyan",
+      "highlights": ["实时 N 体积分", "三种预设", "物理诊断"]
+    },
+    {
       "id": "c-ppt",
       "title": "C 语言知识点复习",
       "subtitle": "2 小时速通交互式 Web 课件",

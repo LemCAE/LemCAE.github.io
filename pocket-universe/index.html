@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在二维牛顿引力模拟器中创建天体、运行轨道并观察守恒量。">
+  <title>Pocket Universe | LemCAE</title>
+  <link rel="icon" href="../img/favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <a class="home" href="../">LemCAE</a>
+        <h1>Pocket Universe <span>口袋宇宙</span></h1>
+        <p>A little universe governed by gravity.</p>
+      </div>
+      <div class="scene-controls">
+        <label for="preset">预设场景</label>
+        <select id="preset">
+          <option value="binary">Binary Stars · 双星</option>
+          <option value="planetary">Star and Planet · 恒星与行星</option>
+          <option value="figure8">Figure Eight · 八字轨道</option>
+          <option value="custom" disabled>自定义初始条件</option>
+        </select>
+        <button id="settings" type="button">设置</button>
+      </div>
+    </header>
+
+    <section class="workbench" aria-label="引力模拟工作台">
+      <aside class="panel bodies">
+        <div class="panel-heading">
+          <h2>天体列表 <span id="count"></span></h2>
+          <button class="panel-toggle" aria-label="展开或收起天体列表" aria-expanded="false" aria-controls="body-panel">展开</button>
+        </div>
+        <div id="body-panel" class="panel-content">
+          <div id="body-list" aria-label="选择天体"></div>
+          <button id="add" class="add" type="button">＋ 添加天体</button>
+        </div>
+      </aside>
+
+      <section class="observation" aria-label="轨道观测">
+        <div class="view-heading">
+          <div><h2 id="scene-name"></h2><p id="scene-description"></p></div>
+          <span id="mode" class="mode" data-mode="paused">已暂停</span>
+        </div>
+        <div id="viewport" class="viewport">
+          <canvas id="space" aria-label="二维轨道画布。使用天体列表选择天体，使用画布下方按钮调整视角。">
+            浏览器需要支持 Canvas 2D。
+          </canvas>
+          <div class="view-overlay"><span id="scale"></span><span id="time">t = 0.0000</span></div>
+          <div id="notice" class="notice" role="status" hidden></div>
+        </div>
+        <div class="view-actions">
+          <button id="fit" type="button">适应全部</button>
+          <button id="center" type="button">回到质心</button>
+          <button id="clear" type="button">清除尾迹</button>
+          <span class="gesture">拖动平移 · 滚轮 / 双指缩放</span>
+        </div>
+      </section>
+
+      <aside class="panel inspector">
+        <div class="panel-heading">
+          <h2>天体参数</h2>
+          <button class="panel-toggle" aria-label="展开或收起天体参数" aria-expanded="false" aria-controls="inspector-panel">展开</button>
+        </div>
+        <div id="inspector-panel" class="panel-content">
+          <p id="no-selection" hidden>选择或添加天体以编辑参数。</p>
+          <form id="editor" autocomplete="off">
+            <label class="field">名称<input name="name" maxlength="36" type="text" required></label>
+            <label class="field">质量 <span class="symbol">m</span><input name="mass" type="number" step="any" required></label>
+            <fieldset>
+              <legend>初始位置</legend>
+              <div class="pair">
+                <label class="field">X<input name="x" type="number" step="any" required></label>
+                <label class="field">Y<input name="y" type="number" step="any" required></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>初始速度</legend>
+              <div class="pair">
+                <label class="field">Vx<input name="vx" type="number" step="any" required></label>
+                <label class="field">Vy<input name="vy" type="number" step="any" required></label>
+              </div>
+            </fieldset>
+            <div class="pair">
+              <label class="field">颜色<input name="color" type="color"></label>
+              <label class="field">半径（px）<input name="radius" type="number" step="1" min="2" max="30" required></label>
+            </div>
+            <button id="remove" class="remove" type="button">删除天体</button>
+          </form>
+        </div>
+      </aside>
+
+      <section class="transport" aria-label="播放控制">
+        <div class="transport-buttons">
+          <button id="play" class="primary" type="button">▶ 播放</button>
+          <button id="step" type="button">单步</button>
+          <button id="reset" type="button">重置</button>
+        </div>
+        <div class="timing">
+          <label>播放倍率
+            <select id="speed">
+              <option>0.25</option><option>0.5</option><option selected>1</option>
+              <option>2</option><option>4</option><option>8</option>
+            </select><span>×</span>
+          </label>
+          <label>步长 Δt <input id="dt" type="number" step="any" min="0.0001" max="0.1" required></label>
+        </div>
+      </section>
+    </section>
+
+    <section class="telemetry" aria-labelledby="diagnostics-title">
+      <div class="diagnostic-heading">
+        <h2 id="diagnostics-title">物理诊断</h2>
+        <p id="units">归一化模拟单位</p>
+      </div>
+      <dl>
+        <div><dt>总机械能 E</dt><dd id="energy"></dd></div>
+        <div><dt>初始机械能 E₀</dt><dd id="initial-energy"></dd></div>
+        <div><dt id="error-label">相对能量误差</dt><dd id="energy-error"></dd></div>
+        <div><dt>总动量 P</dt><dd id="momentum"></dd></div>
+        <div><dt>总角动量 Lz</dt><dd id="angular"></dd></div>
+        <div><dt>质心坐标</dt><dd id="barycenter"></dd></div>
+      </dl>
+    </section>
+    <footer>牛顿万有引力 · 点质量 · Velocity Verlet</footer>
+  </main>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="panel-heading">
+      <h2 id="settings-title">模拟设置</h2>
+      <form method="dialog"><button type="submit">关闭</button></form>
+    </div>
+    <div class="settings-content">
+      <label class="field">引力常数 G<input id="gravity" type="number" step="any" value="1" required></label>
+      <p>质量、距离、时间和速度均使用归一化模拟单位。修改 G 后需重置。</p>
+      <fieldset class="toggles">
+        <legend>画布显示</legend>
+        <label><input type="checkbox" id="trails" checked>轨道尾迹</label>
+        <label><input type="checkbox" id="com" checked>质心</label>
+        <label class="vector-velocity"><input type="checkbox" id="velocity">速度矢量</label>
+        <label class="vector-acceleration"><input type="checkbox" id="acceleration">加速度矢量</label>
+      </fieldset>
+      <label class="field" for="trail-length">尾迹长度 <output id="trail-value">400</output> 点 / 天体</label>
+      <input id="trail-length" type="range" min="100" max="3200" step="100" value="400">
+    </div>
+  </dialog>
+</body>
+</html>

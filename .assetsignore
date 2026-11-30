@@ -10,8 +10,10 @@
 !/knowledge/
 !/lab/
 !/notes/
+!/pocket-universe/
 
 # Keep development files out of the deployed assets.
 /lab/README.md
 /lab/tests/fixtures/
 /lab/tests/*.mjs
+/pocket-universe/tests/
