@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在规则花园画下初始图案，自定生存与诞生条件，观察二维元胞自动机的演化。">
+  <title>Rule Garden · 规则花园 | LemCAE</title>
+  <link rel="icon" href="../img/favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="topline"><a href="../">LemCAE</a><span>二维元胞自动机实验室</span></div>
+      <h1>Rule Garden <span>规则花园</span></h1>
+      <p>Give simple rules a world to grow.</p>
+    </header>
+    <div class="workbench">
+      <section class="observation" aria-label="培养皿">
+        <div class="bar view-head"><h2>培养皿</h2><span id="state" class="state">已暂停</span><span id="field-size"></span></div>
+        <canvas id="field" tabindex="0" aria-label="细胞网格。方向键移动光标，空格应用当前工具。"></canvas>
+        <div class="bar toolbar" aria-label="绘图工具">
+          <div class="group" id="tools">
+            <button data-tool="draw" aria-pressed="true">绘制</button><button data-tool="erase" aria-pressed="false">擦除</button><button data-tool="pan" aria-pressed="false">平移</button>
+          </div>
+          <div class="group zoom">
+            <button id="zoom-out" aria-label="缩小">−</button><button id="fit">适应</button><button id="zoom-in" aria-label="放大">＋</button>
+          </div>
+        </div>
+        <div class="bar transport" aria-label="演化控制">
+          <button id="play" class="primary">开始</button>
+          <button id="step">单步</button><button id="reset" title="恢复播放或单步前的起始状态">重置</button>
+          <label class="speed">速度 <input id="speed" type="range" min="1" max="60" value="12"><output id="speed-label">12 代/秒</output></label>
+        </div>
+        <dl class="stats">
+          <div><dt>代数</dt><dd id="generation">0</dd></div>
+          <div><dt>活细胞</dt><dd id="population">0</dd></div>
+          <div><dt>存活率</dt><dd id="share">0%</dd></div>
+          <div><dt>运行时间</dt><dd id="elapsed">0 s</dd></div>
+        </dl>
+        <section class="chart">
+          <h2>活细胞变化</h2><p id="chart-range">最近 240 个世代</p>
+          <canvas id="chart" role="img" aria-label="活细胞数量变化曲线"></canvas>
+        </section>
+      </section>
+      <aside aria-label="实验设置">
+        <section class="settings">
+          <h2>生长规则</h2>
+          <label class="field">预设<select id="preset"></select></label>
+          <form id="rule-form" class="inline">
+            <label class="field">B/S 表达式<input id="rule" spellcheck="false" autocomplete="off" maxlength="32" value="B3/S23"></label>
+            <button>应用</button>
+          </form>
+          <p id="rule-description" class="hint"></p>
+          <label class="field">边界<select id="boundary"><option value="wrap">环形 · 对边相连</option><option value="finite">有限 · 网格外全死</option></select></label>
+        </section>
+        <section class="settings">
+          <h2>初始状态</h2>
+          <form id="size-form" class="inline">
+            <label class="field">宽<input id="columns" type="number" min="12" max="240" required></label>
+            <label class="field">高<input id="rows" type="number" min="12" max="240" required></label>
+            <button>改尺寸</button>
+          </form>
+          <div class="inline">
+            <label class="field">随机种子<input id="seed" value="garden" maxlength="80"></label><button id="random">随机生成</button>
+          </div>
+          <label class="field density">密度 <input id="density" type="range" min="1" max="100" value="24"><output id="density-label">24%</output></label>
+          <button id="clear">清空网格</button>
+        </section>
+        <section class="settings library">
+          <h2>图案库</h2>
+          <p class="hint">选择图案，再点培养皿放置。经典行为适用于 Conway 规则。</p>
+          <div id="patterns"></div>
+        </section>
+        <section class="settings file-settings">
+          <h2>图案存档</h2>
+          <div class="group"><button id="save">保存到浏览器</button><button id="load">载入存档</button></div>
+          <div class="group"><button id="export">导出 JSON</button><button id="import">导入 JSON</button></div>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+        </section>
+      </aside>
+    </div>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <footer>点击切换细胞，拖动连续绘制。滚轮缩放，也可使用平移和缩放按钮。</footer>
+  </main>
+</body>
+</html>

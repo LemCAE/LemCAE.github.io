@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在城市交通规划局铺设道路、设置交通信号和出行需求，观察真实模型推演出的排队和拥堵。">
+  <title>City Traffic Planning Office · 城市交通规划局 | LemCAE</title>
+  <link rel="icon" href="../img/favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="heading"><a class="home" href="../">LemCAE</a><h1>城市交通规划局</h1><p>City Traffic Planning Office</p></div>
+      <div class="brief"><p>Design the roads. Control the flow.</p><label for="scenario">模拟场景</label><select id="scenario"></select></div>
+    </header>
+    <div class="scene-brief"><p id="brief"></p><output id="objective"></output></div>
+    <div class="workspace">
+      <section class="board" aria-label="交通地图工作台">
+        <div class="transport">
+          <div class="tools"><button id="play" class="primary">开始</button><button id="step">单步</button><button id="reset">重置</button></div>
+          <label class="time-rate">播放倍速<select id="playback"><option value="1">1×</option><option value="4">4×</option><option value="8" selected>8×</option><option value="16">16×</option><option value="30">30×</option></select></label>
+          <span class="time" id="time">00:00</span>
+        </div>
+        <div class="map-top">
+          <div class="tools map-tools" id="tools" aria-label="地图编辑工具">
+            <button data-tool="road" aria-pressed="true">道路</button><button data-tool="signal" aria-pressed="false">信号</button><button data-tool="zone" aria-pressed="false">出行区</button><button data-tool="pan" aria-pressed="false">平移</button>
+          </div>
+          <div class="tools zoom"><button id="zoom-out" aria-label="缩小">−</button><button id="fit">适应</button><button id="zoom-in" aria-label="放大">＋</button></div>
+        </div>
+        <canvas id="map" tabindex="0" aria-label="滨河区地图。方向键移动格点光标，空格或回车选择，也可使用地图操作表单。"></canvas>
+        <div class="legend" aria-label="地图图例">
+          <span><i class="free"></i>畅通</span><span><i class="busy"></i>轻度拥堵</span><span><i class="jam"></i>严重拥堵</span>
+          <span><i class="car"></i>车辆</span><span><i class="signal"></i>方向绿灯</span><span><i class="zone"></i>出行区</span>
+          <a class="edit-jump" href="#inspector">查看地图设置</a>
+        </div>
+        <dl class="stats">
+          <div><dt>在途车辆</dt><dd id="vehicles">0</dd></div>
+          <div><dt>完成出行</dt><dd id="completed">0</dd></div>
+          <div><dt>平均速度</dt><dd id="speed">0</dd></div>
+          <div><dt>平均出行时间</dt><dd id="trip-time">0</dd></div>
+          <div><dt>平均车道排队</dt><dd id="queue">0</dd></div>
+          <div><dt>车道占用率</dt><dd id="occupancy">0</dd></div>
+          <div><dt>近 60 秒吞吐量</dt><dd id="throughput">0</dd></div>
+          <div><dt>平均停车时间</dt><dd id="waiting">0</dd></div>
+        </dl>
+        <section class="chart-box"><div><h2>通行流量</h2><span>近 60 秒内完成的出行</span></div>
+          <canvas id="chart" role="img" aria-label="最近 180 个模拟秒的吞吐量趋势"></canvas>
+        </section>
+      </section>
+      <aside aria-label="地图操作与出行需求">
+        <section class="inspector" id="inspector">
+          <h2 id="editor-title">道路编辑</h2>
+          <p class="hint" id="editor-hint"></p>
+          <form id="road-form">
+            <div class="pair">
+              <label>起点<select id="from"></select></label><label>终点<select id="to"></select></label>
+            </div>
+            <label>通行方向<select id="direction"><option value="both">双向</option><option value="forward">单向：起点到终点</option><option value="reverse">单向：终点到起点</option></select></label>
+            <div class="pair"><label>长度（格）<input id="cells" type="number" min="6" max="24" value="12" required></label>
+            <label>限速（格/秒）<input id="limit" type="number" min="1" max="6" value="4" required></label></div>
+            <div class="tools"><button id="road-apply" class="primary">铺设道路</button><button id="road-remove" type="button" disabled>删除道路</button></div>
+          </form>
+          <form id="signal-form" hidden>
+            <label>路口<select id="signal-node"></select></label>
+            <label class="check"><input type="checkbox" id="signal-enabled">启用信号灯</label>
+            <fieldset id="timing">
+              <div class="pair">
+                <label>周期（秒）<input id="cycle" type="number" min="4" max="124" value="22" required></label>
+                <label>相位偏移（秒）<input id="offset" type="number" min="0" max="123" value="0" required></label>
+                <label>南北绿（秒）<input id="ns" type="number" min="1" max="120" value="8" required></label>
+                <label>东西绿（秒）<input id="ew" type="number" min="1" max="120" value="12" required></label>
+              </div>
+              <p class="hint">每次换向留 1 秒全红。修改总周期会按比例分配两个绿灯时长。</p>
+            </fieldset>
+            <div class="tools"><button class="primary">应用信号</button><output id="phase"></output></div>
+          </form>
+          <form id="zone-form" hidden>
+            <label>节点<select id="zone-node"></select></label>
+            <label>出行区名称<input id="zone-name" maxlength="12" required></label>
+            <label>出行权重<input id="zone-weight" type="number" min="1" max="10" value="3" required></label>
+            <div class="tools"><button class="primary">应用出行区</button><button id="zone-remove" type="button">移除</button></div>
+          </form>
+        </section>
+        <section class="demand">
+          <h2>出行需求</h2>
+          <p class="hint" id="demand-hint">车辆按区域权重选择起点和终点。至少需要两个出行区。</p>
+          <fieldset id="demand-settings">
+            <label class="slider">基础生成频率 <output id="rate-label"></output><input id="rate" type="range" min="0" max="120"></label>
+            <label class="slider">需求强度 <output id="intensity-label"></output><input id="intensity" type="range" min="0" max="3" step=".05"></label>
+            <label class="slider">车辆最高速度 <output id="max-speed-label"></output><input id="max-speed" type="range" min="1" max="6"></label>
+            <label class="slider">随机慢化概率 <output id="slowdown-label"></output><input id="slowdown" type="range" min="0" max=".8" step=".01"></label>
+          </fieldset>
+          <p class="hint" id="demand-count"></p>
+        </section>
+        <details class="model">
+          <summary>模型与操作说明</summary>
+          <p>每步为 1 模拟秒。车辆按 NaSch 元胞自动机同步更新，沿 Dijkstra 路径进入下一车道。一个路口同时只容纳一辆车，入路口前检查信号和下游入口。</p>
+          <p>正交道路每方向一条车道。速度和长度使用抽象格，地图统一画出网格间距。模型用于对比策略。</p>
+          <p>道路、出行区和信号都能通过地图或表单选择。滚轮或按钮缩放，选「平移」后可拖动地图。</p>
+        </details>
+      </aside>
+    </div>
+    <p class="notice" id="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>

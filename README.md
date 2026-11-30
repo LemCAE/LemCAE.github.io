@@ -10,6 +10,11 @@
 - `C-ppt/`：C 语言知识点复习交互式 Web 课件
 - `knowledge/`：中国近现代史纲要复习台、党课题库复习台等交互式学习网页
 - `lab/`：非正常人类研究中心、趣味人格测试大厅与通用引擎（[测试开发指南](lab/README.md)）
+- `pocket-universe/`：二维牛顿引力模拟器
+- `rule-garden/`：二维元胞自动机实验室（[操作与模型](rule-garden/README.md)）
+- `city-traffic/`：有向道路、信号和出行需求模拟器（[操作与模型](city-traffic/README.md)）
+
+在仓库根目录运行 `python -m http.server 8765`，访问 `http://localhost:8765/` 可预览主页和作品。新模拟器的测试可用 `node --test rule-garden/tests/*.test.mjs city-traffic/tests/*.test.mjs` 运行。
 
 ## 如何添加新的小网页
 

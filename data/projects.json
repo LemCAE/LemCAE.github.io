@@ -1,6 +1,30 @@
 {
   "projects": [
     {
+      "id": "rule-garden",
+      "title": "Rule Garden · 规则花园",
+      "subtitle": "二维元胞自动机实验室",
+      "description": "在培养皿上绘制细胞，切换规则和边界，观察稳定结构、振荡器和滑翔机。可复用随机种子，也可保存和交换图案。",
+      "url": "./rule-garden/",
+      "tag": "科学模拟",
+      "year": "2026",
+      "featured": false,
+      "accent": "emerald",
+      "highlights": ["自定义 B/S 规则", "经典图案库", "活细胞曲线"]
+    },
+    {
+      "id": "city-traffic",
+      "title": "City Traffic Planning Office · 城市交通规划局",
+      "subtitle": "城市道路与信号配时沙盒",
+      "description": "铺设单向或双向道路，调整信号与出行需求，观察车辆寻路、排队和拥堵。在高峰、瓶颈及拥堵挑战中比较方案。",
+      "url": "./city-traffic/",
+      "tag": "科学模拟",
+      "year": "2026",
+      "featured": false,
+      "accent": "amber",
+      "highlights": ["NaSch 交通流", "路网与信号编辑", "三种挑战"]
+    },
+    {
       "id": "pocket-universe",
       "title": "Pocket Universe · 口袋宇宙",
       "subtitle": "二维牛顿引力模拟器",

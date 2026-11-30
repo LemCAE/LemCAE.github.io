@@ -11,9 +11,15 @@
 !/lab/
 !/notes/
 !/pocket-universe/
+!/rule-garden/
+!/city-traffic/
 
 # Keep development files out of the deployed assets.
 /lab/README.md
 /lab/tests/fixtures/
 /lab/tests/*.mjs
 /pocket-universe/tests/
+/rule-garden/README.md
+/rule-garden/tests/
+/city-traffic/README.md
+/city-traffic/tests/
