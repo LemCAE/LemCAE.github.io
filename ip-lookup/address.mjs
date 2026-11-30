@@ -5,7 +5,7 @@ const documentation = { type: '文档示例地址', usage: '保留给文档和�
 const multicast = { type: '组播地址', usage: '用于向一组接收者发送数据。' };
 const unspecified = { type: '未指定地址', usage: '表示尚未指定具体的网络地址。' };
 
-function parseIPv4(address) {
+export function parseIPv4(address) {
   if (!/^(?:0|[1-9]\d{0,2})(?:\.(?:0|[1-9]\d{0,2})){3}$/.test(address)) return null;
   const octets = address.split('.').map(Number);
   return octets.every((octet) => octet <= 255) ? octets : null;
@@ -43,7 +43,7 @@ function classifyIPv4(octets) {
   return match ? { ...match.description, range: match.range } : null;
 }
 
-function parseIPv6(address) {
+export function parseIPv6(address) {
   if (!address.includes(':') || !/^[\da-f:.]+$/i.test(address)) return null;
   // The URL parser validates IPv6 and normalizes compression and embedded IPv4.
   let canonical;

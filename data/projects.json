@@ -13,6 +13,42 @@
       "highlights": ["IPv4 / IPv6", "私有地址识别"]
     },
     {
+      "id": "cidr",
+      "title": "子网计算器",
+      "subtitle": "从 IP 和前缀长度计算网段",
+      "description": "输入 IPv4 或 IPv6 CIDR，查看网络前缀、地址范围和总量。IPv4 还可查看子网掩码及可用主机范围。",
+      "url": "./tools/cidr/",
+      "tag": "小工具",
+      "year": "2026",
+      "featured": false,
+      "accent": "cyan",
+      "highlights": ["IPv4 / IPv6", "CIDR 范围"]
+    },
+    {
+      "id": "timestamp",
+      "title": "Unix 时间戳转换",
+      "subtitle": "时间戳和日期时间双向换算",
+      "description": "在 Unix 秒、毫秒和日期时间之间转换，对照 UTC 与东八区时间，也可直接读取当前时间。",
+      "url": "./tools/timestamp/",
+      "tag": "小工具",
+      "year": "2026",
+      "featured": false,
+      "accent": "amber",
+      "highlights": ["秒 / 毫秒", "UTC / 东八区"]
+    },
+    {
+      "id": "json-format",
+      "title": "JSON 格式化",
+      "subtitle": "整理、压缩和校验 JSON",
+      "description": "粘贴 JSON 后选择缩进或压缩，检查语法并复制结果。数字、字符串和键的原始写法会保留。",
+      "url": "./tools/json-format/",
+      "tag": "小工具",
+      "year": "2026",
+      "featured": false,
+      "accent": "emerald",
+      "highlights": ["格式化 / 压缩", "语法校验"]
+    },
+    {
       "id": "rule-garden",
       "title": "Rule Garden · 规则花园",
       "subtitle": "二维元胞自动机实验室",

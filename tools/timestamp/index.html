@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="在浏览器中双向转换 Unix 秒、毫秒和日期时间，查看 UTC 和东八区结果。">
+  <title>Unix 时间戳转换 · LemCAE</title>
+  <link rel="icon" href="../../img/favicon.ico">
+  <script src="../theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/home.css">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../../assets/home.js" defer></script>
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>lemcae.github.io / tools</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="../../">返回首页</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="theme-label">浅色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="tool-grid">
+      <section class="card tool-heading" aria-labelledby="page-title">
+        <h1 id="page-title">Unix 时间戳转换</h1>
+        <p>在时间戳和日期之间双向转换，同时查看 UTC 与东八区时间。</p>
+      </section>
+
+      <div class="tool-columns">
+        <section class="card" aria-labelledby="unix-title">
+          <h2 id="unix-title">时间戳转日期</h2>
+          <form class="tool-form" id="unix-form" novalidate>
+            <div class="tool-line">
+              <div class="tool-field">
+                <label for="unix-input">Unix 时间戳</label>
+                <input id="unix-input" type="text" placeholder="1767225600" required autocomplete="off" spellcheck="false" aria-describedby="unix-hint">
+              </div>
+              <div class="tool-field">
+                <label for="unix-unit">单位</label>
+                <select id="unix-unit">
+                  <option value="seconds">秒</option>
+                  <option value="milliseconds">毫秒</option>
+                </select>
+              </div>
+            </div>
+            <p class="tool-hint" id="unix-hint">秒可带三位小数，毫秒请输入整数。</p>
+            <div class="tool-actions">
+              <button class="tool-button" type="submit">转换成日期</button>
+              <button class="chip-link" id="use-now" type="button">使用当前时间</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="time-title">
+          <h2 id="time-title">日期转时间戳</h2>
+          <form class="tool-form" id="time-form" novalidate>
+            <div class="tool-line">
+              <div class="tool-field">
+                <label for="time-input">日期时间</label>
+                <input id="time-input" type="text" placeholder="2026-11-30 08:30:00" required autocomplete="off" spellcheck="false" aria-describedby="time-hint">
+              </div>
+              <div class="tool-field">
+                <label for="time-zone">时区</label>
+                <select id="time-zone">
+                  <option value="east-eight">UTC+8</option>
+                  <option value="utc">UTC</option>
+                </select>
+              </div>
+            </div>
+            <p class="tool-hint" id="time-hint">可只填日期，或加上时分、秒和毫秒。</p>
+            <div class="tool-actions">
+              <button class="tool-button" type="submit">转换成时间戳</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="time-result-title">
+        <h2 id="time-result-title">转换结果</h2>
+        <p class="tool-status" id="time-status" role="status">填写任一栏后点击转换。</p>
+        <dl class="tool-data" id="time-result" hidden></dl>
+        <noscript><p>启用 JavaScript 后即可转换时间戳。</p></noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>© 2024–2026 LemCAE</span></footer>
+  </div>
+</body>
+</html>

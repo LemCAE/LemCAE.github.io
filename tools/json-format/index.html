@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="在浏览器内格式化、压缩和校验 JSON，保留原有数字、字符串和键的写法。">
+  <title>JSON 格式化 · LemCAE</title>
+  <link rel="icon" href="../../img/favicon.ico">
+  <script src="../theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/home.css">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../../assets/home.js" defer></script>
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>lemcae.github.io / tools</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="../../">返回首页</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="theme-label">浅色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="tool-grid">
+      <section class="card tool-heading" aria-labelledby="page-title">
+        <h1 id="page-title">JSON 格式化</h1>
+        <p>为 JSON 添加缩进、压缩成一行或检查语法。输入内容在浏览器内处理。</p>
+
+        <form id="json-form" novalidate>
+          <div class="tool-columns tool-editors">
+            <div class="tool-field">
+              <label for="json-input">原始 JSON</label>
+              <textarea id="json-input" rows="10" placeholder='{"site":"LemCAE"}' required autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            </div>
+            <div class="tool-field">
+              <label for="json-output">转换结果</label>
+              <textarea id="json-output" rows="10" placeholder="处理结果显示在这里" readonly spellcheck="false"></textarea>
+            </div>
+          </div>
+
+          <div class="tool-actions">
+            <button class="tool-button" type="submit" value="pretty">格式化</button>
+            <div class="tool-field">
+              <label for="json-indent">缩进</label>
+              <select id="json-indent">
+                <option value="2">2 空格</option>
+                <option value="4">4 空格</option>
+              </select>
+            </div>
+            <button class="chip-link" type="submit" value="compact">压缩</button>
+            <button class="chip-link" id="json-example" type="button">填入示例</button>
+            <button class="chip-link" id="json-copy" type="button" disabled>复制结果</button>
+          </div>
+          <p class="tool-status" id="json-status" role="status"></p>
+        </form>
+        <noscript><p>启用 JavaScript 后即可处理 JSON。</p></noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>© 2024–2026 LemCAE</span></footer>
+  </div>
+</body>
+</html>

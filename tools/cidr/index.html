@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="在浏览器中计算 IPv4 和 IPv6 CIDR 的网络前缀、地址范围和总量。">
+  <title>子网计算器 · LemCAE</title>
+  <link rel="icon" href="../../img/favicon.ico">
+  <script src="../theme-init.js"></script>
+  <link rel="stylesheet" href="../../assets/home.css">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../../assets/home.js" defer></script>
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>lemcae.github.io / tools</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="icon-btn" href="../../">返回首页</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="theme-label">浅色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="tool-grid">
+      <section class="card tool-heading" aria-labelledby="page-title">
+        <h1 id="page-title">子网计算器</h1>
+        <p>输入 IPv4 或 IPv6 地址和前缀长度，计算它所处的网段。</p>
+      </section>
+
+      <div class="tool-columns">
+        <section class="card" aria-labelledby="cidr-title">
+          <h2 id="cidr-title">输入网段</h2>
+          <form class="tool-form" id="cidr-form" novalidate>
+            <div class="tool-field">
+              <label for="cidr-input">IP 地址 / 前缀长度</label>
+              <input id="cidr-input" type="text" placeholder="192.168.1.42/24" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cidr-hint">
+            </div>
+            <p class="tool-hint" id="cidr-hint">IPv4 支持 /0–/32，IPv6 支持 /0–/128。</p>
+            <div class="tool-actions">
+              <button class="tool-button" type="submit">计算子网</button>
+              <button class="chip-link" type="button" data-cidr="192.168.1.42/24">IPv4 示例</button>
+              <button class="chip-link" type="button" data-cidr="2001:db8:1::42/64">IPv6 示例</button>
+            </div>
+          </form>
+          <noscript><p>启用 JavaScript 后即可计算网段。</p></noscript>
+        </section>
+
+        <section class="card" aria-labelledby="cidr-result-title">
+          <h2 id="cidr-result-title">计算结果</h2>
+          <p class="tool-status" id="cidr-status" role="status">输入地址，或选择一个示例。</p>
+          <dl class="tool-data" id="cidr-result" hidden></dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer"><span>© 2024–2026 LemCAE</span></footer>
+  </div>
+</body>
+</html>

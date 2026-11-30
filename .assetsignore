@@ -13,6 +13,8 @@
 !/pocket-universe/
 !/rule-garden/
 !/city-traffic/
+!/ip-lookup/
+!/tools/
 
 # Keep development files out of the deployed assets.
 /lab/README.md
@@ -23,3 +25,5 @@
 /rule-garden/tests/
 /city-traffic/README.md
 /city-traffic/tests/
+/ip-lookup/tests/
+/tools/tests/
