@@ -265,27 +265,6 @@
       card.append(top, body, bottom);
       listGrid.appendChild(card);
     }
-
-    if (activeCat === '全部') {
-      const slot = document.createElement('div');
-      slot.className = 'card placeholder-card span-2';
-      slot.dataset.dynamicNote = 'true';
-      const label = document.createElement('span');
-      label.className = 'tag-badge';
-      label.textContent = 'NEXT';
-      const strong = document.createElement('strong');
-      strong.textContent = '继续写新笔记';
-      const p = document.createElement('p');
-      p.append('把 Markdown 放进 ');
-      const c1 = document.createElement('code');
-      c1.textContent = 'notes/posts/';
-      p.append(c1, ' 并在 ');
-      const c2 = document.createElement('code');
-      c2.textContent = 'data/projects.json';
-      p.append(c2, ' 登记即可。');
-      slot.append(label, strong, p);
-      listGrid.appendChild(slot);
-    }
   }
 
   function renderFilterPills() {

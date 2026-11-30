@@ -50,7 +50,7 @@
       </div>
     </header>
 
-    <main class="bento-grid" id="bento-grid">
+    <main class="bento-grid">
       <!-- 1. 个人名片 (2x1) -->
       <section class="card profile-card span-2" aria-label="个人简介">
         <div class="profile-top">
@@ -105,8 +105,8 @@
         <p class="project-desc" style="margin-top:0">无外部 CDN 依赖，纯静态直出。</p>
       </section>
 
-      <!-- 3. 本地时间 + 随机传送门 -->
-      <section class="card clock-card" aria-label="快捷入口">
+      <!-- 3. 本地时间与今日运气值 -->
+      <section class="card clock-card" aria-label="本地时间与今日运气值">
         <div class="card-label">
           <span>PLAYGROUND</span>
           <span>LOCAL</span>
@@ -115,9 +115,10 @@
           <div class="clock-time" id="clock-time">--:--:--</div>
           <div class="clock-date" id="clock-date">加载时间中</div>
         </div>
-        <button type="button" class="primary-btn" id="random-jump">
-          <span>手气不错 · 随机逛逛</span>
-        </button>
+        <div class="daily-luck" role="status">
+          <span>今日运气值</span>
+          <strong id="luck-score">—</strong>
+        </div>
       </section>
 
       <!-- 4. 作品筛选栏 -->
@@ -129,7 +130,7 @@
         <div class="filter-pills" id="filter-pills" role="group" aria-label="按标签筛选"></div>
       </section>
 
-      <!-- 动态项目卡片会插入在 #notes-card 之前 -->
+      <div class="project-list span-4" id="project-list"></div>
 
       <!-- 5. 笔记专栏 -->
       <section class="card notes-card span-2" id="notes-card" aria-label="笔记专栏">

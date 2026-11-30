@@ -301,7 +301,7 @@ button {
   height: 15px;
 }
 
-/* Stats / Clock / Random toy cards */
+/* Stats and clock cards */
 .card-label {
   display: flex;
   align-items: center;
@@ -366,7 +366,7 @@ button {
   color: var(--text-muted);
 }
 
-.primary-btn {
+.daily-luck {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -379,14 +379,12 @@ button {
   border: 1px solid rgba(52, 211, 153, 0.25);
   font-size: 0.86rem;
   font-weight: 600;
-  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
-.primary-btn:hover {
-  background: var(--accent);
-  color: #062116;
-  border-color: var(--accent);
-  transform: translateY(-1px);
+.daily-luck strong {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  line-height: 1.3;
 }
 
 /* Showcase header / filter */
@@ -445,10 +443,24 @@ button {
 }
 
 /* Project cards */
+.project-list {
+  --project-gap: 16px;
+  --project-column: calc((100% - 2 * var(--project-gap)) / 3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--project-gap);
+  min-width: 0;
+}
+
 .project-card {
-  justify-content: space-between;
+  flex: 1 1 var(--project-column);
+  min-width: 0;
   gap: 16px;
   min-height: 218px;
+}
+
+.project-card-featured {
+  flex-basis: calc(2 * var(--project-column) + var(--project-gap));
 }
 
 .project-card[data-accent="emerald"] {
@@ -532,6 +544,7 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+  margin-top: auto;
 }
 
 .project-highlights {
@@ -570,39 +583,8 @@ button {
   border-color: var(--accent);
 }
 
-.placeholder-card {
-  justify-content: center;
-  align-items: flex-start;
-  gap: 8px;
-  border-style: dashed;
-  background: transparent;
-  box-shadow: none;
-  color: var(--text-muted);
-}
-
-.placeholder-card strong {
-  color: var(--text-secondary);
-  font-size: 0.98rem;
-}
-
-.placeholder-card p {
-  margin: 0;
-  font-size: 0.85rem;
-}
-
-.placeholder-card code {
-  font-family: var(--font-mono);
-  font-size: 0.8em;
-  color: var(--accent);
-}
-
-.placeholder-card.span-4 {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px 14px;
-  padding: 15px 22px;
+.project-list > .empty-state {
+  flex: 0 0 100%;
 }
 
 /* Notes & Info bottom cards */
@@ -787,6 +769,12 @@ button {
   .empty-state {
     grid-column: span 2;
   }
+  .project-list {
+    --project-column: calc((100% - var(--project-gap)) / 2);
+  }
+  .project-card-featured {
+    flex-basis: var(--project-column);
+  }
 }
 
 @media (max-width: 600px) {
@@ -806,6 +794,9 @@ button {
   }
   .bento-grid {
     grid-template-columns: 1fr;
+  }
+  .project-list {
+    --project-column: 100%;
   }
   .span-2,
   .span-4,

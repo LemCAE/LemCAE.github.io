@@ -1,23 +1,29 @@
 (() => {
   const THEME_KEY = 'lemcae-theme';
+  const LUCK_SEED_KEY = 'lemcae-luck-seed';
   const html = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
   const filterBar = document.getElementById('filter-pills');
-  const grid = document.getElementById('bento-grid');
+  const projectList = document.getElementById('project-list');
   const notesMount = document.getElementById('note-list');
   const projectCountEl = document.getElementById('project-count');
   const noteCountEl = document.getElementById('note-count');
   const clockTimeEl = document.getElementById('clock-time');
   const clockDateEl = document.getElementById('clock-date');
-  const randomBtn = document.getElementById('random-jump');
+  const luckScoreEl = document.getElementById('luck-score');
 
   let allProjects = [];
   let activeTag = '全部';
+  let luckDate;
 
   function applyTheme(theme) {
     html.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_KEY, theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (err) {
+      console.warn('Failed to save the theme:', err);
+    }
     if (themeLabel) {
       themeLabel.textContent = theme === 'dark' ? '浅色模式' : '深色模式';
     }
@@ -35,6 +41,30 @@
     });
   }
 
+  function updateDailyLuck(now) {
+    const localDate = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    if (localDate === luckDate) return;
+    luckDate = localDate;
+
+    try {
+      let seed = localStorage.getItem(LUCK_SEED_KEY);
+      if (seed === null) {
+        seed = String(crypto.getRandomValues(new Uint32Array(1))[0]);
+        localStorage.setItem(LUCK_SEED_KEY, seed);
+      }
+
+      // Mix the stored seed and local calendar date with the MurmurHash3 finalizer.
+      let hash = Number(seed) ^ localDate;
+      hash = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
+      hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35);
+      const score = ((hash ^ (hash >>> 16)) >>> 0) % 101;
+      luckScoreEl.textContent = String(score);
+    } catch (err) {
+      luckScoreEl.textContent = '暂不可用';
+      console.warn('Failed to load the daily luck score:', err);
+    }
+  }
+
   function updateClock() {
     if (!clockTimeEl || !clockDateEl) return;
     const now = new Date();
@@ -49,6 +79,7 @@
       day: 'numeric',
       weekday: 'short'
     });
+    if (luckScoreEl) updateDailyLuck(now);
   }
 
   function createArrowIcon() {
@@ -71,9 +102,8 @@
   function createProjectCard(project) {
     const card = document.createElement('a');
     card.href = project.url;
-    card.className = `card card-interactive project-card${project.featured ? ' span-2' : ''}`;
+    card.className = `card card-interactive project-card${project.featured ? ' project-card-featured' : ''}`;
     card.dataset.accent = project.accent || 'emerald';
-    card.dataset.dynamicProject = 'true';
 
     const top = document.createElement('div');
     top.className = 'project-top';
@@ -124,33 +154,9 @@
     return card;
   }
 
-  function createPlaceholderCard(spanClass = 'span-2') {
-    const slot = document.createElement('div');
-    slot.className = `card placeholder-card${spanClass ? ` ${spanClass}` : ''}`;
-    slot.dataset.dynamicProject = 'true';
-
-    const label = document.createElement('span');
-    label.className = 'tag-badge';
-    label.textContent = 'NEXT';
-
-    const title = document.createElement('strong');
-    title.textContent = '下一个好玩的小网页';
-
-    const desc = document.createElement('p');
-    desc.append('新建独立文件夹后，在 ');
-    const code = document.createElement('code');
-    code.textContent = 'data/projects.json';
-    desc.append(code, ' 添加一条记录即可自动出现。');
-
-    slot.append(label, title, desc);
-    return slot;
-  }
-
   function renderProjects() {
-    if (!grid) return;
-    grid.querySelectorAll('[data-dynamic-project="true"]').forEach((el) => el.remove());
+    if (!projectList) return;
 
-    const anchor = document.getElementById('notes-card');
     const filtered = activeTag === '全部'
       ? allProjects
       : allProjects.filter((item) => item.tag === activeTag);
@@ -158,22 +164,12 @@
     if (filtered.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.dataset.dynamicProject = 'true';
       empty.textContent = '这个分类下还没有小网页。';
-      grid.insertBefore(empty, anchor);
+      projectList.replaceChildren(empty);
       return;
     }
 
-    for (const project of filtered) {
-      grid.insertBefore(createProjectCard(project), anchor);
-    }
-
-    if (activeTag === '全部') {
-      const usedCols = filtered.reduce((sum, item) => sum + (item.featured ? 2 : 1), 0);
-      const rem = (4 - (usedCols % 4)) % 4;
-      const spanClass = rem === 0 ? 'span-4' : (rem >= 2 ? 'span-2' : '');
-      grid.insertBefore(createPlaceholderCard(spanClass), anchor);
-    }
+    projectList.replaceChildren(...filtered.map(createProjectCard));
   }
 
   function renderFilterPills() {
@@ -231,30 +227,29 @@
       renderProjects();
       renderNotes(notes);
     } catch (err) {
-      if (grid) {
-        const anchor = document.getElementById('notes-card');
+      if (projectList) {
         const fallback = document.createElement('div');
         fallback.className = 'empty-state';
-        fallback.dataset.dynamicProject = 'true';
-        fallback.textContent = '无法读取 data/projects.json（如在本地双击 HTML 打开，请通过本地 HTTP 服务访问）。';
-        grid.insertBefore(fallback, anchor);
+        fallback.textContent = '暂时无法加载作品列表，请刷新页面重试。';
+        projectList.replaceChildren(fallback);
       }
       console.error('Failed to load projects.json:', err);
     }
   }
-
-  randomBtn?.addEventListener('click', () => {
-    if (allProjects.length === 0) return;
-    const pick = allProjects[Math.floor(Math.random() * allProjects.length)];
-    window.location.href = pick.url;
-  });
 
   initTheme();
   if (clockTimeEl && clockDateEl) {
     updateClock();
     setInterval(updateClock, 1000);
   }
-  if (grid || notesMount) {
+  if (luckScoreEl) {
+    window.addEventListener('storage', (event) => {
+      if (event.key !== LUCK_SEED_KEY) return;
+      luckDate = undefined;
+      updateDailyLuck(new Date());
+    });
+  }
+  if (projectList || notesMount) {
     loadManifest();
   }
 })();
