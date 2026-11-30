@@ -1,6 +1,18 @@
 {
   "projects": [
     {
+      "id": "ip-lookup",
+      "title": "IP 地址定位",
+      "subtitle": "公网归属地与局域网识别",
+      "description": "输入 IPv4 或 IPv6，查询公网地址的大致归属地。常见私有、回环和链路本地地址会直接标出用途与地址段。",
+      "url": "./ip-lookup/",
+      "tag": "小工具",
+      "year": "2026",
+      "featured": false,
+      "accent": "cyan",
+      "highlights": ["IPv4 / IPv6", "私有地址识别"]
+    },
+    {
       "id": "rule-garden",
       "title": "Rule Garden · 规则花园",
       "subtitle": "二维元胞自动机实验室",
