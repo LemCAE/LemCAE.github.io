@@ -16,6 +16,8 @@ main.shell{padding-block:1.4rem 2rem}.toolbar{display:flex;flex-wrap:wrap;gap:.6
 .toolbar input,.toolbar select,.fill{min-height:43px;width:100%;border:1px solid #aebecf;border-radius:6px;background:white;padding:.53rem .66rem;color:var(--ink)}
 .toolbar .check{display:flex;align-items:center;gap:.4rem;min-height:43px;white-space:nowrap;font-weight:500}
 .toolbar .check input{width:1rem;min-height:auto;accent-color:var(--blue)}
+#attempt-summary{margin:-.35rem 0 .85rem}
+.question .attempt-detail{margin:-.55rem 0 .85rem}
 .layout{display:grid;grid-template-columns:minmax(12rem,.92fr) minmax(24rem,2.12fr) minmax(15rem,1.05fr);gap:1rem;align-items:start}
 .pane{min-width:0;border:1px solid var(--line);border-radius:8px;background:white;overflow:clip}
 .pane-title{padding:.85rem 1rem;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:.4rem}

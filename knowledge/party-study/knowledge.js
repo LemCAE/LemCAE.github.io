@@ -14,16 +14,16 @@ const partyStudyKnowledge = {
     ["综合或通用","先从题干识别日期、组织层级和适用版本，再回到对应专题。",0],
   ],
   topics: [
-    {"name":"土地革命时期","chapter":0,"n":54,"unique":24,"memo":"","example":"1-1122"},
+    {"name":"土地革命时期","chapter":0,"n":55,"unique":24,"memo":"","example":"1-1122"},
     {"name":"抗日战争","chapter":0,"n":43,"unique":21,"memo":"","example":"1-3981"},
     {"name":"党的十一届三中全会","chapter":0,"n":41,"unique":22,"memo":"1978 年，工作中心转向经济建设，实行改革开放。真理标准讨论发生在会议之前。","example":"1-3195"},
     {"name":"解放战争","chapter":0,"n":37,"unique":22,"memo":"","example":"1-1558"},
-    {"name":"党的第七次全国代表大会","chapter":0,"n":27,"unique":13,"memo":"1945 年延安。七大确立毛泽东思想为党的指导思想。工作重心转向城市发生在七届二中全会。","example":"1-4483"},
-    {"name":"党的第一次全国代表大会","chapter":0,"n":28,"unique":13,"memo":"","example":"1-376"},
+    {"name":"党的第七次全国代表大会","chapter":0,"n":29,"unique":13,"memo":"1945 年延安。七大确立毛泽东思想为党的指导思想。工作重心转向城市发生在七届二中全会。","example":"1-4483"},
+    {"name":"党的第一次全国代表大会","chapter":0,"n":29,"unique":13,"memo":"","example":"1-376"},
     {"name":"党的十八届四中全会","chapter":0,"n":23,"unique":11,"memo":"全面依法治国。总目标记“法治体系、法治国家”，实施还包括完善的党内法规体系。","example":"1-1383"},
-    {"name":"党的十八大","chapter":0,"n":20,"unique":9,"memo":"","example":"1-437"},
+    {"name":"党的十八大","chapter":0,"n":23,"unique":12,"memo":"","example":"1-437"},
     {"name":"第一次国共合作","chapter":0,"n":20,"unique":11,"memo":"","example":"1-4639"},
-    {"name":"新中国的外交","chapter":0,"n":17,"unique":10,"memo":"","example":"1-1397"},
+    {"name":"新中国的外交","chapter":0,"n":23,"unique":16,"memo":"","example":"1-1397"},
     {"name":"第一届中国人民政治协商会议","chapter":0,"n":18,"unique":10,"memo":"","example":"1-1775"},
     {"name":"五四运动","chapter":0,"n":16,"unique":10,"memo":"1919 年，是新民主主义革命的开端。记“领导权”区分新旧民主主义革命。","example":"6-585"},
     {"name":"“实践是检验真理的唯一标准”的大讨论","chapter":0,"n":15,"unique":7,"memo":"","example":"1-21235"},
@@ -31,12 +31,12 @@ const partyStudyKnowledge = {
     {"name":"新民主主义革命的性质和特点","chapter":0,"n":15,"unique":7,"memo":"","example":"1-4685"},
     {"name":"社会主义三大改造","chapter":0,"n":15,"unique":8,"memo":"农业、手工业、资本主义工商业。1956 年底基本完成，社会主义基本制度确立。","example":"1-2399"},
     {"name":"中国新民主主义革命胜利的原因、基本经验和伟大意义","chapter":0,"n":14,"unique":6,"memo":"","example":"1-676"},
-    {"name":"中国的近现代历史","chapter":0,"n":28,"unique":22,"memo":"","example":"1-3517"},
+    {"name":"中国的近现代历史","chapter":0,"n":30,"unique":24,"memo":"","example":"1-3517"},
     {"name":"党的十七大报告","chapter":0,"n":14,"unique":8,"memo":"","example":"1-8190"},
     {"name":"红军长征","chapter":0,"n":14,"unique":8,"memo":"","example":"1-3491"},
     {"name":"“左”倾错误的严重危害","chapter":0,"n":13,"unique":7,"memo":"","example":"1-5055"},
     {"name":"党的十八届三中全会","chapter":0,"n":15,"unique":10,"memo":"全面深化改革。总目标记“完善发展制度、推进治理现代化”。市场作用记“决定性”。","example":"1-4369"},
-    {"name":"八七会议","chapter":0,"n":20,"unique":10,"memo":"","example":"1-681"},
+    {"name":"八七会议","chapter":0,"n":19,"unique":8,"memo":"","example":"1-681"},
     {"name":"家庭联产承包责任制","chapter":0,"n":13,"unique":5,"memo":"","example":"6-240"},
     {"name":"党的七届二中全会","chapter":0,"n":12,"unique":8,"memo":"1949 年，工作重心由乡村转到城市。把两个务必和七届二中全会一起记。","example":"2-382"},
     {"name":"党的十六大","chapter":0,"n":12,"unique":9,"memo":"","example":"1-4776"},
@@ -95,7 +95,7 @@ const partyStudyKnowledge = {
     {"name":"党的十二大","chapter":0,"n":4,"unique":4,"memo":"","example":"1-3690"},
     {"name":"党的十四大、党的十五大、党的十六大","chapter":0,"n":4,"unique":2,"memo":"","example":"2-79"},
     {"name":"党的杰出领导人","chapter":0,"n":4,"unique":2,"memo":"","example":"1-416"},
-    {"name":"党的第六次全国代表大会","chapter":0,"n":4,"unique":4,"memo":"","example":"1-4718"},
+    {"name":"党的第六次全国代表大会","chapter":0,"n":5,"unique":4,"memo":"","example":"1-4718"},
     {"name":"周恩来","chapter":0,"n":4,"unique":2,"memo":"","example":"1-416"},
     {"name":"四项基本原则的提出","chapter":0,"n":4,"unique":3,"memo":"","example":"1-4572"},
     {"name":"干部队伍建设的“四化”方针","chapter":0,"n":4,"unique":1,"memo":"","example":"1-661"},
@@ -120,14 +120,14 @@ const partyStudyKnowledge = {
     {"name":"党的优良传统和作风","chapter":0,"n":3,"unique":2,"memo":"","example":"1-3216"},
     {"name":"党的十一大","chapter":0,"n":3,"unique":1,"memo":"","example":"1-1683"},
     {"name":"党的十八大报告","chapter":0,"n":3,"unique":2,"memo":"","example":"1-159"},
-    {"name":"党的十八届五中全会","chapter":0,"n":3,"unique":3,"memo":"","example":"1-18515"},
+    {"name":"党的十八届五中全会","chapter":0,"n":5,"unique":4,"memo":"","example":"1-18515"},
     {"name":"党的对外宣传工作","chapter":0,"n":3,"unique":1,"memo":"","example":"1-6284"},
     {"name":"党的第二次全国代表大会","chapter":0,"n":4,"unique":2,"memo":"","example":"1-2099"},
     {"name":"共产党早期组织的建立及活动","chapter":0,"n":3,"unique":2,"memo":"","example":"1-2392"},
     {"name":"北伐战争","chapter":0,"n":3,"unique":3,"memo":"","example":"1-3223"},
     {"name":"南京大屠杀","chapter":0,"n":3,"unique":1,"memo":"","example":"1-527"},
     {"name":"反“扫荡”斗争","chapter":0,"n":3,"unique":1,"memo":"","example":"1-166"},
-    {"name":"四个现代化的提出","chapter":0,"n":4,"unique":3,"memo":"","example":"1-4308"},
+    {"name":"四个现代化的提出","chapter":0,"n":5,"unique":4,"memo":"","example":"1-4308"},
     {"name":"在社会主义过渡时期我国社会主要矛盾","chapter":0,"n":3,"unique":1,"memo":"","example":"1-2682"},
     {"name":"培养“四有”公民","chapter":0,"n":3,"unique":1,"memo":"","example":"1-2599"},
     {"name":"实事求是的思想路线","chapter":0,"n":3,"unique":1,"memo":"","example":"1-180"},
@@ -258,7 +258,7 @@ const partyStudyKnowledge = {
     {"name":"民族区域自治政策","chapter":0,"n":1,"unique":1,"memo":"","example":"1-4111"},
     {"name":"淮海战役","chapter":0,"n":1,"unique":1,"memo":"","example":"1-3440"},
     {"name":"独立自主的和平外交政策","chapter":0,"n":1,"unique":1,"memo":"","example":"1-1652"},
-    {"name":"瓦窑堡会议","chapter":0,"n":1,"unique":1,"memo":"","example":"1-3398"},
+    {"name":"瓦窑堡会议","chapter":0,"n":2,"unique":1,"memo":"","example":"1-3398"},
     {"name":"确立“三个代表”重要思想为党的指导思想","chapter":0,"n":1,"unique":1,"memo":"","example":"2-58"},
     {"name":"确立“科学发展观”为党的指导思想","chapter":0,"n":1,"unique":1,"memo":"","example":"1-4537"},
     {"name":"社会主义初级阶段的理论","chapter":0,"n":1,"unique":1,"memo":"","example":"1-1452"},
@@ -272,18 +272,18 @@ const partyStudyKnowledge = {
     {"name":"邓小平理论的创立","chapter":0,"n":1,"unique":1,"memo":"","example":"1-2420"},
     {"name":"陈独秀的右倾错误理论","chapter":0,"n":1,"unique":1,"memo":"","example":"1-3792"},
     {"name":"首次“胡连会”","chapter":0,"n":1,"unique":1,"memo":"","example":"1-4192"},
-    {"name":"党的性质","chapter":1,"n":119,"unique":84,"memo":"两个先锋队、一个领导核心、三个代表。两个先锋队分别对应工人阶级、中国人民和中华民族。","example":"1-6936"},
-    {"name":"党的宗旨","chapter":1,"n":58,"unique":41,"memo":"全心全意为人民服务。","example":"1-6820"},
-    {"name":"党的群众路线","chapter":1,"n":18,"unique":15,"memo":"一切为了群众、一切依靠群众、从群众中来、到群众中去。","example":"1-6869"},
+    {"name":"党的性质","chapter":1,"n":137,"unique":94,"memo":"两个先锋队、一个领导核心、三个代表。两个先锋队分别对应工人阶级、中国人民和中华民族。","example":"1-6936"},
+    {"name":"党的宗旨","chapter":1,"n":68,"unique":44,"memo":"全心全意为人民服务。","example":"1-6820"},
+    {"name":"党的群众路线","chapter":1,"n":22,"unique":19,"memo":"一切为了群众、一切依靠群众、从群众中来、到群众中去。","example":"1-6869"},
     {"name":"党的指导思想","chapter":2,"n":319,"unique":194,"memo":"","example":"1-7261"},
-    {"name":"习近平新时代中国特色社会主义思想","chapter":2,"n":99,"unique":64,"memo":"十九大确立为指导思想。基本方略问数量答十四条。注意八个明确与十个明确的题干出处。","example":"1-7261"},
+    {"name":"习近平新时代中国特色社会主义思想","chapter":2,"n":102,"unique":67,"memo":"十九大确立为指导思想。基本方略问数量答十四条。注意八个明确与十个明确的题干出处。","example":"1-7261"},
     {"name":"毛泽东思想","chapter":2,"n":73,"unique":40,"memo":"活的灵魂是实事求是、群众路线、独立自主。确立为指导思想对应七大。","example":"1-20523"},
     {"name":"“三个代表”重要思想","chapter":2,"n":62,"unique":35,"memo":"生产力—发展要求，文化—前进方向，人民—根本利益。确立为指导思想对应十六大。","example":"1-7325"},
     {"name":"科学发展观","chapter":2,"n":55,"unique":35,"memo":"第一要义发展、核心以人为本、基本要求全面协调可持续、根本方法统筹兼顾。十七大写入，十八大确立。","example":"1-7131"},
-    {"name":"十九大报告","chapter":2,"n":53,"unique":37,"memo":"","example":"1-7363"},
-    {"name":"新时代坚持和发展中国特色社会主义的基本方略","chapter":2,"n":45,"unique":31,"memo":"","example":"1-7363"},
+    {"name":"十九大报告","chapter":2,"n":56,"unique":39,"memo":"","example":"1-7363"},
+    {"name":"新时代坚持和发展中国特色社会主义的基本方略","chapter":2,"n":47,"unique":32,"memo":"","example":"1-7363"},
     {"name":"邓小平理论","chapter":2,"n":48,"unique":31,"memo":"什么是社会主义、怎样建设社会主义。确立为指导思想对应十五大。","example":"1-19147"},
-    {"name":"马克思列宁主义","chapter":2,"n":41,"unique":25,"memo":"","example":"1-7801"},
+    {"name":"马克思列宁主义","chapter":2,"n":42,"unique":26,"memo":"","example":"1-7801"},
     {"name":"马克思主义理论知识","chapter":2,"n":22,"unique":11,"memo":"","example":"1-7072"},
     {"name":"三个有利于","chapter":2,"n":10,"unique":6,"memo":"","example":"1-7275"},
     {"name":"坚持全面从严治党","chapter":2,"n":7,"unique":4,"memo":"","example":"1-8020"},
@@ -291,43 +291,43 @@ const partyStudyKnowledge = {
     {"name":"坚持人与自然和谐共生","chapter":2,"n":5,"unique":2,"memo":"","example":"1-8882"},
     {"name":"坚持总体国家安全观","chapter":2,"n":4,"unique":3,"memo":"","example":"1-7747"},
     {"name":"唯物辩证法","chapter":2,"n":3,"unique":1,"memo":"","example":"1-7051"},
-    {"name":"坚持全面依法治国","chapter":2,"n":3,"unique":3,"memo":"","example":"1-8225"},
+    {"name":"坚持全面依法治国","chapter":2,"n":4,"unique":4,"memo":"","example":"1-8225"},
     {"name":"坚持全面深化改革","chapter":2,"n":3,"unique":2,"memo":"","example":"6-205"},
     {"name":"中国特色社会主义理论体系","chapter":2,"n":2,"unique":1,"memo":"","example":"1-7887"},
     {"name":"全面建设小康社会的提出","chapter":2,"n":2,"unique":1,"memo":"","example":"1-8430"},
-    {"name":"坚持以人民为中心","chapter":2,"n":2,"unique":2,"memo":"","example":"1-7183"},
+    {"name":"坚持以人民为中心","chapter":2,"n":3,"unique":2,"memo":"","example":"1-7183"},
     {"name":"坚持在发展中保障和改善民生","chapter":2,"n":2,"unique":1,"memo":"","example":"1-7363"},
     {"name":"坚持社会主义核心价值体系","chapter":2,"n":2,"unique":2,"memo":"","example":"1-8596"},
     {"name":"邓小平理论确立为党的指导思想","chapter":2,"n":2,"unique":1,"memo":"","example":"3-112"},
     {"name":"马克思主义中国化理论成果的精髓","chapter":2,"n":2,"unique":1,"memo":"","example":"1-7538"},
-    {"name":"中国共产党的指导思想","chapter":2,"n":22,"unique":22,"memo":"","example":"1-7126"},
+    {"name":"中国共产党的指导思想","chapter":2,"n":25,"unique":25,"memo":"","example":"1-7126"},
     {"name":"党的执政能力建设","chapter":2,"n":1,"unique":1,"memo":"","example":"1-9121"},
     {"name":"坚持人民当家作主","chapter":2,"n":1,"unique":1,"memo":"","example":"1-8938"},
-    {"name":"坚持党对人民军队的绝对领导","chapter":2,"n":1,"unique":1,"memo":"","example":"1-7740"},
+    {"name":"坚持党对人民军队的绝对领导","chapter":2,"n":3,"unique":3,"memo":"","example":"1-7740"},
     {"name":"社会主义道德建设的基本任务","chapter":2,"n":1,"unique":1,"memo":"","example":"1-8790"},
-    {"name":"社会主义初级阶段","chapter":3,"n":121,"unique":102,"memo":"已经是社会主义社会，同时仍处在初级阶段。基本路线的核心是一个中心、两个基本点。","example":"1-20459"},
+    {"name":"社会主义初级阶段","chapter":3,"n":122,"unique":103,"memo":"已经是社会主义社会，同时仍处在初级阶段。基本路线的核心是一个中心、两个基本点。","example":"1-20459"},
     {"name":"基本路线","chapter":3,"n":60,"unique":51,"memo":"","example":"1-20459"},
     {"name":"基本纲领","chapter":3,"n":50,"unique":42,"memo":"","example":"1-9237"},
-    {"name":"两个一百年奋斗目标","chapter":3,"n":45,"unique":34,"memo":"","example":"1-9688"},
-    {"name":"中国梦","chapter":3,"n":35,"unique":22,"memo":"中华民族伟大复兴。内涵记国家富强、民族振兴、人民幸福。","example":"1-10214"},
+    {"name":"两个一百年奋斗目标","chapter":3,"n":46,"unique":35,"memo":"","example":"1-9688"},
+    {"name":"中国梦","chapter":3,"n":36,"unique":23,"memo":"中华民族伟大复兴。内涵记国家富强、民族振兴、人民幸福。","example":"1-10214"},
     {"name":"基本理论","chapter":3,"n":11,"unique":9,"memo":"","example":"1-9362"},
     {"name":"构建社会主义和谐社会","chapter":3,"n":11,"unique":8,"memo":"","example":"1-9930"},
     {"name":"发展社会主义先进文化","chapter":3,"n":10,"unique":9,"memo":"","example":"1-10402"},
     {"name":"我国处于社会主义初级阶段","chapter":3,"n":9,"unique":6,"memo":"","example":"1-3685"},
-    {"name":"党的最高理想和最终奋斗目标","chapter":3,"n":12,"unique":10,"memo":"","example":"6-79"},
-    {"name":"发展社会主义民主政治","chapter":3,"n":7,"unique":6,"memo":"","example":"1-9923"},
+    {"name":"党的最高理想和最终奋斗目标","chapter":3,"n":18,"unique":14,"memo":"","example":"6-79"},
+    {"name":"发展社会主义民主政治","chapter":3,"n":9,"unique":8,"memo":"","example":"1-9923"},
     {"name":"“四个全面”战略布局","chapter":3,"n":6,"unique":5,"memo":"首项随版本变化。十九大党章是全面建成小康社会，二十大党章是全面建设社会主义现代化国家。","example":"6-557"},
-    {"name":"建设社会主义生态文明","chapter":3,"n":6,"unique":5,"memo":"","example":"6-447"},
+    {"name":"建设社会主义生态文明","chapter":3,"n":7,"unique":6,"memo":"","example":"6-447"},
     {"name":"“五位一体”总体布局","chapter":3,"n":4,"unique":4,"memo":"经济、政治、文化、社会、生态文明五项建设。","example":"1-21008"},
     {"name":"以人民为中心的发展思想","chapter":3,"n":4,"unique":4,"memo":"","example":"1-9702"},
-    {"name":"发展社会主义市场经济","chapter":3,"n":4,"unique":3,"memo":"","example":"1-9589"},
+    {"name":"发展社会主义市场经济","chapter":3,"n":5,"unique":4,"memo":"","example":"1-9589"},
     {"name":"我国社会主义建设的根本任务","chapter":3,"n":4,"unique":3,"memo":"","example":"1-9909"},
     {"name":"我国社会主要矛盾","chapter":3,"n":4,"unique":3,"memo":"","example":"1-2434"},
-    {"name":"新时代中国特色社会主义发展“两步走”的战略安排","chapter":3,"n":4,"unique":4,"memo":"","example":"1-10022"},
+    {"name":"新时代中国特色社会主义发展“两步走”的战略安排","chapter":3,"n":5,"unique":5,"memo":"","example":"1-10022"},
     {"name":"正确处理改革、发展、稳定的关系","chapter":3,"n":4,"unique":2,"memo":"","example":"1-9506"},
-    {"name":"开启全面建设社会主义现代化国家新征程","chapter":3,"n":4,"unique":3,"memo":"","example":"1-9527"},
+    {"name":"开启全面建设社会主义现代化国家新征程","chapter":3,"n":8,"unique":7,"memo":"","example":"1-9527"},
     {"name":"党的最高纲领","chapter":3,"n":1,"unique":1,"memo":"","example":"1-9650"},
-    {"name":"坚持以经济建设为中心","chapter":3,"n":1,"unique":1,"memo":"","example":"1-10091"},
+    {"name":"坚持以经济建设为中心","chapter":3,"n":2,"unique":2,"memo":"","example":"1-10091"},
     {"name":"坚持四项基本原则","chapter":3,"n":1,"unique":1,"memo":"","example":"1-10077"},
     {"name":"新发展理念","chapter":3,"n":1,"unique":1,"memo":"","example":"1-10050"},
     {"name":"社会主义","chapter":3,"n":1,"unique":1,"memo":"","example":"1-10619"},
@@ -335,7 +335,7 @@ const partyStudyKnowledge = {
     {"name":"党的作风","chapter":4,"n":47,"unique":35,"memo":"理论联系实际、密切联系群众、批评和自我批评。“打扫房子、洗脸”对应第三项。","example":"1-11323"},
     {"name":"党的纪律检查机关","chapter":4,"n":26,"unique":23,"memo":"职责记监督、执纪、问责。地方和基层纪委受同级党委和上级纪委双重领导。","example":"1-11377"},
     {"name":"全面从严治党","chapter":4,"n":1,"unique":1,"memo":"","example":"1-11189"},
-    {"name":"党章知识","chapter":5,"n":504,"unique":387,"memo":"","example":"1-12334"},
+    {"name":"党章知识","chapter":5,"n":506,"unique":387,"memo":"","example":"1-12334"},
     {"name":"党的组织机构","chapter":5,"n":72,"unique":62,"memo":"","example":"1-12265"},
     {"name":"民主集中制","chapter":5,"n":63,"unique":50,"memo":"个人服从组织、少数服从多数、下级服从上级、全党服从党的全国代表大会和中央委员会。","example":"1-12149"},
     {"name":"党的组织制度","chapter":5,"n":53,"unique":41,"memo":"","example":"1-11879"},
@@ -353,28 +353,28 @@ const partyStudyKnowledge = {
     {"name":"四个服从","chapter":5,"n":1,"unique":1,"memo":"","example":"1-12534"},
     {"name":"党员的义务","chapter":6,"n":58,"unique":39,"memo":"先锋模范作用记生产、工作、学习、社会生活。守纪律、保密、服从分配和批评与自我批评属于义务。","example":"1-13574"},
     {"name":"党员的权利","chapter":6,"n":55,"unique":36,"memo":"建议和倡议、参加讨论、表决选举、申辩和申诉属于常见权利题。处分讨论中本人申辩，其他党员可作证和辩护。","example":"1-13607"},
-    {"name":"党员权利和义务的关系","chapter":6,"n":4,"unique":3,"memo":"","example":"1-13884"},
-    {"name":"中国共产党发展党员工作细则","chapter":7,"n":66,"unique":53,"memo":"积极分子备案，发展对象同意加公示。区分题库旧题与 2026 年细则。","example":"4-117"},
-    {"name":"入党积极分子的确定和培养教育","chapter":7,"n":44,"unique":30,"memo":"支委会研究决定，报上级党委备案。联系人一至两名，支部每半年考察一次。","example":"1-21086"},
-    {"name":"预备党员转正","chapter":7,"n":23,"unique":17,"memo":"本人书面申请，支部讨论表决，上级党委审批。预备期和党龄的起算日分别记。","example":"1-14291"},
-    {"name":"入党需要履行的手续","chapter":7,"n":19,"unique":13,"memo":"","example":"6-502"},
-    {"name":"预备党员的接收","chapter":7,"n":28,"unique":22,"memo":"预审、支部大会无记名表决、谈话、党委审批。实到和赞成票都以应到会有表决权党员为分母。","example":"1-14427"},
-    {"name":"发展对象的确定和考察","chapter":7,"n":17,"unique":15,"memo":"培养考察一年以上、基本具备条件。现行细则要求报上级党委同意并公示不少于五个工作日。","example":"1-14627"},
-    {"name":"预备党员的权利和义务","chapter":7,"n":12,"unique":6,"memo":"","example":"1-18451"},
-    {"name":"发展党员工作的总要求","chapter":7,"n":11,"unique":8,"memo":"","example":"1-14633"},
-    {"name":"预备党员的预备期","chapter":7,"n":16,"unique":14,"memo":"预备期一年，从支部党员大会通过接收之日起算。延长只能一次，至少半年，最长一年。","example":"4-44"},
-    {"name":"培养联系人的主要任务","chapter":7,"n":5,"unique":2,"memo":"","example":"1-14461"},
-    {"name":"党员基本条件","chapter":7,"n":4,"unique":3,"memo":"","example":"1-14347"},
-    {"name":"入党介绍人的主要任务","chapter":7,"n":4,"unique":3,"memo":"","example":"1-14067"},
+    {"name":"党员权利和义务的关系","chapter":6,"n":5,"unique":4,"memo":"","example":"1-13884"},
+    {"name":"中国共产党发展党员工作细则","chapter":7,"n":69,"unique":53,"memo":"积极分子备案，发展对象同意加公示。区分题库旧题与 2026 年细则。","example":"4-117"},
+    {"name":"入党积极分子的确定和培养教育","chapter":7,"n":48,"unique":32,"memo":"支委会研究决定，报上级党委备案。联系人一至两名，支部每半年考察一次。","example":"1-21086"},
+    {"name":"预备党员转正","chapter":7,"n":28,"unique":21,"memo":"本人书面申请，支部讨论表决，上级党委审批。预备期和党龄的起算日分别记。","example":"1-14291"},
+    {"name":"入党需要履行的手续","chapter":7,"n":20,"unique":13,"memo":"","example":"6-502"},
+    {"name":"预备党员的接收","chapter":7,"n":33,"unique":27,"memo":"预审、支部大会无记名表决、谈话、党委审批。实到和赞成票都以应到会有表决权党员为分母。","example":"1-14427"},
+    {"name":"发展对象的确定和考察","chapter":7,"n":20,"unique":18,"memo":"培养考察一年以上、基本具备条件。现行细则要求报上级党委同意并公示不少于五个工作日。","example":"1-14627"},
+    {"name":"预备党员的权利和义务","chapter":7,"n":15,"unique":7,"memo":"","example":"1-18451"},
+    {"name":"发展党员工作的总要求","chapter":7,"n":17,"unique":14,"memo":"","example":"1-14633"},
+    {"name":"预备党员的预备期","chapter":7,"n":17,"unique":14,"memo":"预备期一年，从支部党员大会通过接收之日起算。延长只能一次，至少半年，最长一年。","example":"4-44"},
+    {"name":"培养联系人的主要任务","chapter":7,"n":6,"unique":2,"memo":"","example":"1-14461"},
+    {"name":"党员基本条件","chapter":7,"n":5,"unique":3,"memo":"","example":"1-14347"},
+    {"name":"入党介绍人的主要任务","chapter":7,"n":8,"unique":6,"memo":"","example":"1-14067"},
     {"name":"党籍和党龄的计算","chapter":7,"n":3,"unique":3,"memo":"从支部大会通过接收起算预备期，从预备期满转正起算党龄。","example":"1-14123"},
     {"name":"预备党员预备期","chapter":7,"n":3,"unique":2,"memo":"","example":"4-58"},
     {"name":"党员党籍","chapter":7,"n":2,"unique":1,"memo":"","example":"1-14776"},
     {"name":"党组织关系转移","chapter":7,"n":3,"unique":2,"memo":"","example":"1-13964"},
     {"name":"取消预备党员资格","chapter":7,"n":2,"unique":1,"memo":"","example":"1-14411"},
-    {"name":"申请入党的条件","chapter":7,"n":6,"unique":6,"memo":"","example":"1-14245"},
-    {"name":"党员标准","chapter":8,"n":60,"unique":44,"memo":"","example":"1-15082"},
-    {"name":"入党动机","chapter":8,"n":43,"unique":29,"memo":"","example":"1-14964"},
-    {"name":"保持党员先进性和纯洁性","chapter":8,"n":28,"unique":23,"memo":"","example":"1-14877"},
+    {"name":"申请入党的条件","chapter":7,"n":9,"unique":9,"memo":"","example":"1-14245"},
+    {"name":"党员标准","chapter":8,"n":64,"unique":48,"memo":"","example":"1-15082"},
+    {"name":"入党动机","chapter":8,"n":44,"unique":30,"memo":"","example":"1-14964"},
+    {"name":"保持党员先进性和纯洁性","chapter":8,"n":29,"unique":24,"memo":"","example":"1-14877"},
     {"name":"共产党员的修养","chapter":8,"n":2,"unique":1,"memo":"","example":"1-15150"},
     {"name":"党章的修订","chapter":9,"n":103,"unique":86,"memo":"写入党章与确立为指导思想分开记。重点看七大、十二大、十五大至十九大。","example":"1-16670"},
     {"name":"党章的发展历程","chapter":9,"n":48,"unique":38,"memo":"","example":"1-15406"},
@@ -399,7 +399,7 @@ const partyStudyKnowledge = {
     {"name":"人民政协","chapter":10,"n":1,"unique":1,"memo":"","example":"1-17377"},
     {"name":"人民民主专政","chapter":10,"n":1,"unique":1,"memo":"","example":"1-16997"},
     {"name":"党员党龄的计算","chapter":10,"n":1,"unique":1,"memo":"","example":"1-20423"},
-    {"name":"党员的标准","chapter":10,"n":1,"unique":1,"memo":"","example":"1-20481"},
+    {"name":"党员的标准","chapter":10,"n":2,"unique":1,"memo":"","example":"1-20481"},
     {"name":"党巩固执政地位和实现执政使命必须解决好的重大课题","chapter":10,"n":1,"unique":1,"memo":"","example":"1-17246"},
     {"name":"入党积极分子考察期","chapter":10,"n":1,"unique":1,"memo":"","example":"1-19388"},
     {"name":"创建井冈山革命根据地","chapter":10,"n":1,"unique":1,"memo":"","example":"1-21192"},
@@ -409,17 +409,19 @@ const partyStudyKnowledge = {
     {"name":"跳出历史兴亡周期率问题","chapter":10,"n":1,"unique":1,"memo":"","example":"1-18594"},
     {"name":"预备党员的学习","chapter":10,"n":1,"unique":1,"memo":"","example":"1-20428"},
     {"name":"“一个中心、两个基本点”","chapter":11,"n":1,"unique":1,"memo":"","example":"6-536"},
-    {"name":"二十届四中全会与“十五五”","chapter":3,"n":16,"unique":16,"memo":"四中全会审议通过“十五五”规划《建议》。规划期是夯实基础、全面发力的关键时期。记高质量发展是主题、改革创新是根本动力、满足人民对美好生活的需要是根本目的。","example":"mock-1-4","memoUrl":"https://www.12371.cn/2025/10/23/ARTI1761209942911315.shtml"},
-    {"name":"“十五五”产业与科教人才","chapter":3,"n":11,"unique":11,"memo":"以实体经济为根基。产业创新工程贯通创新设施、研发和产品迭代。科技自立自强要抓原始创新、关键核心技术，并一体推进教育科技人才发展。","example":"mock-1-20","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
-    {"name":"“十五五”内需与对外开放","chapter":3,"n":8,"unique":8,"memo":"内需记提振消费、扩大有效投资。开放记自主开放、贸易创新、双向投资和高质量共建“一带一路”。","example":"mock-1-15","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
-    {"name":"“十五五”城乡、区域与农业","chapter":3,"n":9,"unique":9,"memo":"农业看产能和效益，乡村看宜居宜业，城镇化看以人为本，区域布局看重点区域增长极和特殊类型地区振兴。","example":"mock-1-70","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
+    {"name":"二十届四中全会与“十五五”","chapter":3,"n":19,"unique":19,"memo":"四中全会审议通过“十五五”规划《建议》。规划期是夯实基础、全面发力的关键时期。记高质量发展是主题、改革创新是根本动力、满足人民对美好生活的需要是根本目的。","example":"mock-1-4","memoUrl":"https://www.12371.cn/2025/10/23/ARTI1761209942911315.shtml"},
+    {"name":"“十五五”产业与科教人才","chapter":3,"n":16,"unique":16,"memo":"以实体经济为根基。产业创新工程贯通创新设施、研发和产品迭代。科技自立自强要抓原始创新、关键核心技术，并一体推进教育科技人才发展。","example":"mock-1-20","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
+    {"name":"“十五五”内需与对外开放","chapter":3,"n":12,"unique":12,"memo":"内需记提振消费、扩大有效投资。开放记自主开放、贸易创新、双向投资和高质量共建“一带一路”。","example":"mock-1-15","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
+    {"name":"“十五五”城乡、区域与农业","chapter":3,"n":12,"unique":12,"memo":"农业看产能和效益，乡村看宜居宜业，城镇化看以人为本，区域布局看重点区域增长极和特殊类型地区振兴。","example":"mock-1-70","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
     {"name":"“十五五”民生与文化","chapter":3,"n":14,"unique":14,"memo":"民生建设抓普惠性、基础性、兜底性，遵循尽力而为、量力而行。文化区分繁荣文化事业、发展文化产业和提升文化原创能力。","example":"mock-1-27","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
-    {"name":"“十五五”绿色转型与安全","chapter":3,"n":6,"unique":6,"memo":"绿色转型以碳达峰碳中和为牵引，记降碳、减污、扩绿、增长。建设平安中国是中国式现代化的重要内容。","example":"mock-1-7","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
-    {"name":"中国式现代化","chapter":3,"n":54,"unique":54,"memo":"记住中国共产党的领导、五个中国特色、高质量发展这个首要任务，以及人民对美好生活的向往这个出发点和落脚点。","example":"mock-1-6","memoUrl":"https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml"},
-    {"name":"党的纪律监督与调查研究","chapter":4,"n":19,"unique":19,"memo":"政治监督记具体化、精准化、常态化。调查研究记在调查基础上深化研究，再把成果转化为解决问题的举措。","example":"mock-1-46","memoUrl":"https://www.12371.cn/2023/04/30/ARTI1682840464343743.shtml"},
-    {"name":"马克思主义基本原理","chapter":2,"n":11,"unique":11,"memo":"历史唯物主义抓社会存在与社会意识，以及生产力与生产关系、经济基础与上层建筑两对关系。人民群众是历史的创造者。","example":"mock-1-54"},
-    {"name":"共青团的性质和作用","chapter":1,"n":5,"unique":5,"memo":"共青团是党领导的先进青年的群团组织，是广大青年在实践中学习中国特色社会主义和共产主义的学校，也是党的助手和后备军。","example":"mock-1-29","memoUrl":"https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml"},
+    {"name":"“十五五”绿色转型与安全","chapter":3,"n":10,"unique":10,"memo":"绿色转型以碳达峰碳中和为牵引，记降碳、减污、扩绿、增长。建设平安中国是中国式现代化的重要内容。","example":"mock-1-7","memoUrl":"https://www.mofcom.gov.cn/syxwfb/art/2025/art_d5da513be3fe491582dd17eae6d805d9.html"},
+    {"name":"中国式现代化","chapter":3,"n":79,"unique":79,"memo":"记住中国共产党的领导、五个中国特色、高质量发展这个首要任务，以及人民对美好生活的向往这个出发点和落脚点。","example":"mock-1-6","memoUrl":"https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml"},
+    {"name":"党的纪律监督与调查研究","chapter":4,"n":23,"unique":23,"memo":"政治监督记具体化、精准化、常态化。调查研究记在调查基础上深化研究，再把成果转化为解决问题的举措。","example":"mock-1-46","memoUrl":"https://www.12371.cn/2023/04/30/ARTI1682840464343743.shtml"},
+    {"name":"马克思主义基本原理","chapter":2,"n":22,"unique":22,"memo":"历史唯物主义抓社会存在与社会意识，以及生产力与生产关系、经济基础与上层建筑两对关系。人民群众是历史的创造者。","example":"mock-1-54"},
+    {"name":"共青团的性质和作用","chapter":1,"n":6,"unique":6,"memo":"共青团是党领导的先进青年的群团组织，是广大青年在实践中学习中国特色社会主义和共产主义的学校，也是党的助手和后备军。","example":"mock-1-29","memoUrl":"https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml"},
     {"name":"党的八大","chapter":0,"n":3,"unique":3,"memo":"1956 年党的八大分析社会主义改造后的国内主要矛盾，接着记经济文化发展的需要，以及从落后农业国向先进工业国转变的要求。","example":"mock-1-18","memoUrl":"https://fuwu.12371.cn/2012/09/24/ARTI1348471241458943.shtml"},
+    {"name":"党的十九届五中全会","chapter":0,"n":6,"unique":6,"memo":"2020 年通过“十四五”规划《建议》，提出到 2035 年基本实现社会主义现代化。问扩大内需，记强大国内市场和新发展格局。","example":"mock-3-23","memoUrl":"https://www.nia.gov.cn/n741440/n741547/c1361877/content.html"},
+    {"name":"民族工作与中华民族共同体意识","chapter":1,"n":1,"unique":1,"memo":"党章总纲原文是“铸牢中华民族共同体意识”。民族关系记平等、团结、互助、和谐，民族工作记共同团结奋斗、共同繁荣发展。","example":"mock-3-79","memoUrl":"https://www.12371.cn/2022/10/26/ARTI1666788342244946.shtml"},
   ],
   verifiedPoints: [
     ["2-117", "1945 年中共七大上，毛泽东在《论联合政府》中概括了党的三大优良作风。三项内容分别是理论联系实际、密切联系群众、批评和自我批评。", "https://fuwu.12371.cn/2012/09/21/ARTI1348215426480519.shtml"],
@@ -485,7 +487,7 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">中央机构抓三个动词。</span>中央全会闭会期间，<strong>中央政治局及其常委会</strong>行使中央委员会职权。中央书记处成员由<strong>政治局常委会提名、中央全会通过</strong>。党组成员由<strong>批准成立党组的党组织</strong>决定。</li>
         <li class="knowledge-point"><span class="knowledge-label">入党数字按阶段背。</span>年满 <strong>18 岁</strong>可申请 → 积极分子有 <strong>1～2 名培养联系人</strong>，培养考察<strong>至少 1 年</strong> → 发展对象有 <strong>2 名入党介绍人</strong> → <strong>预备期 1 年</strong>。支部大会通过接收开始算预备期，预备期满转正开始算党龄。</li>
         <li class="knowledge-point"><span class="knowledge-label">两道版本题。</span>科学发展观：<strong>十七大写入党章，十八大确立为指导思想</strong>。“四个全面”首项：十九大党章答<strong>全面建成小康社会</strong>，二十大党章答<strong>全面建设社会主义现代化国家</strong>。</li>
-        <li class="knowledge-point"><span class="knowledge-label">近年全会按文件记。</span>十九届五中全会对应<strong>“十四五”</strong>，二十届三中全会对应<strong>进一步全面深化改革</strong>，二十届四中全会对应<strong>“十五五”</strong>。新发展格局的战略基点是<strong>扩大内需</strong>。 <a href="#knowledge-modernization">看全会考点</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">按规划倒推是哪次全会。</span>“十三五”对应<strong>十八届五中全会</strong>。“十四五”加 2035 年远景目标，对应<strong>十九届五中全会</strong>。“十五五”对应<strong>二十届四中全会</strong>。看到“进一步全面深化改革”，想二十届三中全会。 <a href="#q=mock-3-23">练“十四五”会议辨析</a></li>
         <li class="knowledge-point"><span class="knowledge-label">制度、主题、职能。</span>人大制度是<strong>根本政治制度</strong>，多党合作和政治协商制度是<strong>基本政治制度</strong>。人民政协的两大主题是<strong>团结、民主</strong>，三项主要职能是<strong>政治协商、民主监督、参政议政</strong>。</li>
       </ul>
     </section>
@@ -499,8 +501,8 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">为什么能成为领导核心。</span>领导地位在<strong>革命和建设实践中形成</strong>，是历史和人民的选择。问根本依据，抓<strong>我国的国家性质和党的性质</strong>。问领导的作用，抓保持社会主义方向、创造稳定环境、调动各方面积极性。 <a href="#q=1-6905">练领导核心多选</a></li>
         <li class="knowledge-point"><span class="knowledge-label">“三个代表”怎么配词。</span>中国先进生产力的<strong>发展要求</strong>、中国先进文化的<strong>前进方向</strong>、中国最广大人民的<strong>根本利益</strong>。填空时把三个后缀连同各自的对象一起背。 <a href="#q=1-6974">练关键词判断</a></li>
         <li class="knowledge-point"><span class="knowledge-label">宗旨与群众路线各怎么说。</span>根本宗旨是<strong>全心全意为人民服务</strong>。群众路线记<strong>一切为了群众、一切依靠群众、从群众中来、到群众中去</strong>，把党的正确主张变为群众的自觉行动。</li>
-        <li class="knowledge-point"><span class="knowledge-label">群众路线问定位和关系。</span>是党的<strong>生命线、根本工作路线和根本领导方法</strong>，体现马克思主义认识论和历史唯物主义基本原则。党<strong>依靠群众、接受群众监督</strong>，没有超出工人阶级和最广大人民群众利益的特殊利益。 <a href="#q=mock-1-47">练群众路线多选</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">党员标准与民族工作填空。</span>党章第二条要求党员<strong>全心全意为人民服务</strong>，不惜牺牲个人的一切，为实现共产主义奋斗终身。民族工作填<strong>铸牢中华民族共同体意识</strong>。 <a href="https://www.12371.cn/special/zggcdzc/zggcdzcqw/" target="_blank" rel="noopener">二十大党章</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">群众路线问定位和关系。</span>题干问“体现马克思主义认识论和历史唯物主义基本原则的是哪条路线”，答<strong>群众路线</strong>。它是党的生命线和根本工作路线，也是根本领导方法。党依靠群众、接受群众监督。 <a href="#q=mock-3-75">练路线填空</a> <a href="#q=mock-1-47">练群众路线多选</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">党员标准与民族工作填空。</span>党章第二条要求党员<strong>全心全意为人民服务</strong>，不惜牺牲个人的一切，为实现共产主义奋斗终身。看到“平等团结互助和谐的社会主义民族关系”，接“铸牢<strong>中华民族共同体</strong>意识”。 <a href="#q=mock-3-79">练民族工作填空</a> <a href="https://www.12371.cn/special/zggcdzc/zggcdzcqw/" target="_blank" rel="noopener">二十大党章</a></li>
         <li class="knowledge-point"><span class="knowledge-label">初心使命中的两组对象。</span><strong>为中国人民谋幸福，为中华民族谋复兴</strong>。“<strong>为什么人</strong>”对应检验一个政党、一个政权性质的试金石。</li>
         <li class="knowledge-point"><span class="knowledge-label">入党动机与党员标准。</span>动机答<strong>为人民服务、为共产主义事业奋斗</strong>。端正动机靠理论学习、实践锻炼和自我改造，落实到<strong>思想上入党</strong>。党员是中国工人阶级<strong>有共产主义觉悟的先锋战士</strong>，也是<strong>劳动人民的普通一员</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">党员标准与党性修养。</span>法定个人利益和工作职权之外，党员不得谋求<strong>私利和特权</strong>。《论共产党员的修养》是<strong>刘少奇</strong>的著作，题库常考<strong>个人利益服从党的利益</strong>。 <a href="#q=mock-6-22">练党性修养</a></li>
@@ -518,7 +520,7 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">1921 一大与建党。</span><strong>7 月 23 日</strong>在上海开幕，最后转到<strong>嘉兴南湖</strong>。大会有<strong>13 名代表</strong>，通过第一个党纲，选出<strong>中央局</strong>，<strong>陈独秀</strong>任书记。陈独秀、李大钊均未出席，<strong>7 月 1 日</strong>是纪念日。 <a href="#q=mock-7-75">练中央局书记</a></li>
         <li class="knowledge-point"><span class="knowledge-label">1922—1924 党章、纲领、合作。</span>二大通过<strong>第一部正式党章</strong>，提出<strong>反帝反封建</strong>的民主革命纲领。三大决定共产党员<strong>以个人身份加入国民党</strong>。1924 年<strong>国民党一大</strong>标志首次国共合作正式形成。</li>
         <li class="knowledge-point"><span class="knowledge-label">大革命的高潮、失败和教训。</span>抓<strong>五卅运动</strong>、北伐第四军“<strong>铁军</strong>”、1927 年四一二与七一五。失败教训常考<strong>革命领导权、掌握武装</strong>，多选还要看农民同盟军和广泛统一战线。 <a href="#q=1-4037">练大革命教训</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">1927 武装斗争与根据地。</span>南昌起义打响<strong>武装反抗国民党反动派的第一枪</strong>。八七会议在<strong>湖北汉口</strong>召开，定<strong>土地革命和武装反抗国民党反动派</strong>总方针，联系“枪杆子里面出政权”。三大起义按<strong>南昌、秋收、广州</strong>记，广州起义联系<strong>张太雷、广州苏维埃政府</strong>。 <a href="#q=1-1122">练广州起义</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">1927 武装斗争与根据地。</span>南昌起义打响武装反抗国民党反动派的<strong>第一枪</strong>。“枪杆子里面出政权”对应<strong>八七会议</strong>，在湖北汉口召开，定<strong>土地革命和武装反抗国民党反动派</strong>总方针。三大起义记<strong>南昌、秋收、广州</strong>，广州记张太雷和广州苏维埃政府。 <a href="#q=mock-3-80">练八七会议填空</a> <a href="#q=1-1122">练广州起义</a></li>
         <li class="knowledge-point"><span class="knowledge-label">秋收起义到井冈山。</span>秋收起义打出<strong>工农革命军旗帜</strong>，三湾改编把<strong>支部建在连上</strong>。井冈山是<strong>第一个农村革命根据地</strong>，1928 年朱毛会师后部队编为红四军。工农武装割据与<strong>农村包围城市、武装夺取政权</strong>连记。</li>
         <li class="knowledge-point"><span class="knowledge-label">1928—1931 六大、古田和瑞金。</span>六大在<strong>莫斯科</strong>召开，明确当时革命属<strong>资产阶级民主革命</strong>，总路线是<strong>争取群众</strong>。1929 年<strong>古田会议</strong>确立思想建党、政治建军。1931 年<strong>瑞金</strong>成立中华苏维埃共和国临时中央政府。 <a href="#q=mock-5-24">练古田会议</a></li>
         <li class="knowledge-point"><span class="knowledge-label">土地革命时期三次“左”倾错误。</span>按<strong>瞿秋白、李立三、王明</strong>的顺序记。王明“左”倾错误持续时间最长、损失最大。左右倾错误的思想根源考<strong>主观主义</strong>。 <a href="#q=1-5965">练代表人物</a></li>
@@ -550,7 +552,7 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">十七大到二十大。</span>2007 年十七大把科学发展观<strong>写入党章</strong>。2012 年十八大<strong>确立其指导思想地位</strong>，提出<strong>全面建成小康社会</strong>目标。2017 年十九大提出<strong>中国特色社会主义进入新时代</strong>。2022 年二十大部署全面建设社会主义现代化国家，明确以中国式现代化全面推进中华民族伟大复兴。</li>
         <li class="knowledge-point"><span class="knowledge-label">十八届三中、四中全会。</span>2013 年三中全会抓<strong>全面深化改革</strong>，总目标是完善和发展中国特色社会主义制度、推进<strong>国家治理体系和治理能力现代化</strong>。市场在资源配置中起<strong>决定性作用</strong>，更好发挥政府作用。2014 年四中全会抓<strong>全面依法治国</strong>，总目标是建设<strong>中国特色社会主义法治体系</strong>、建设社会主义法治国家。依法治国首先是<strong>依宪治国</strong>，常考体系填空“完善的党内法规体系”。</li>
         <li class="knowledge-point"><span class="knowledge-label">十八届三中全会的六项改革。</span>经济改革抓<strong>市场决定性作用</strong>，政治改革抓<strong>党的领导、人民当家作主、依法治国有机统一</strong>。文化改革抓<strong>核心价值体系和文化强国</strong>，社会改革抓<strong>保障改善民生和社会公平正义</strong>，生态文明改革抓美丽中国，党的建设制度改革抓提高<strong>科学执政、民主执政、依法执政</strong>水平。</li>
-        <li class="knowledge-point"><span class="knowledge-label">十八届四中全会的成组填空。</span>实现总目标的五项原则，抓党的领导、人民主体、<strong>法律面前人人平等</strong>、<strong>依法治国与以德治国相结合</strong>、从中国实际出发。法治国家、法治政府、法治社会一体建设。四个环节记<strong>科学立法、严格执法、公正司法、全民守法</strong>。</li>
+        <li class="knowledge-point"><span class="knowledge-label">十八届四中全会的成组填空。</span>“依法治国首先”答<strong>依宪治国</strong>，“依法执政首先”答<strong>依宪执政</strong>。四个环节记科学立法、严格执法、<strong>公正司法</strong>、全民守法。五项原则记党的领导、人民主体、法律面前人人平等、依法治国和以德治国相结合、从中国实际出发。法治国家、法治政府、法治社会一体建设。 <a href="#q=mock-3-66">练“首先”判断</a> <a href="https://zgjjjc.ccdi.gov.cn/bqml/bqxx/201704/t20170417_97423.html" target="_blank" rel="noopener">十八届四中全会《决定》</a></li>
         <li class="knowledge-point"><span class="knowledge-label">十八届五中全会与“十三五”。</span>关键词是<strong>创新、协调、绿色、开放、共享</strong>。小康经济目标是到 2020 年<strong>国内生产总值和城乡居民人均收入比 2010 年翻一番</strong>。同题多选还考人民主体、深化改革、依法治国及党的领导。 <a href="#q=mock-5-45">练“十三五”发展原则</a></li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml" target="_blank" rel="noopener">中共中央党史和文献研究院《中国共产党一百年大事记》</a><a href="https://fuwu.12371.cn/2012/09/24/ARTI1348471241458943.shtml" target="_blank" rel="noopener">党的八大关于政治报告的决议</a></p>
@@ -568,7 +570,7 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">毛泽东思想。</span>是马克思主义中国化的<strong>第一次历史性飞跃</strong>，在<strong>抗日战争时期</strong>走向成熟。活的灵魂是<strong>实事求是、群众路线、独立自主</strong>。革命取胜的三大法宝是<strong>统一战线、武装斗争、党的建设</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">毛泽东思想的形成与确立。</span>1943 年<strong>王稼祥</strong>提出“毛泽东思想”这一科学概念，1945 年<strong>七大</strong>确立为指导思想。</li>
         <li class="knowledge-point"><span class="knowledge-label">新民主主义革命的性质和经济纲领。</span>这是无产阶级领导的、人民大众的反对<strong>帝国主义、封建主义、官僚资本主义</strong>的革命，性质仍属<strong>资产阶级民主革命</strong>，属于世界无产阶级革命的一部分。经济纲领记<strong>两个没收、一个保护</strong>。没收<strong>封建地主土地</strong>归农民，没收官僚资本归新民主主义国家，保护<strong>民族工商业</strong>。统一战线的根本问题是<strong>领导权</strong>。</li>
-        <li class="knowledge-point"><span class="knowledge-label">邓小平理论的主题和社会主义本质。</span>主题填空整句记“什么是社会主义、<strong>怎样建设社会主义</strong>”。本质按“生产力、剥削与分化、<strong>共同富裕</strong>”串背：<strong>解放生产力、发展生产力</strong>，<strong>消灭剥削、消除两极分化</strong>，最终达到共同富裕。</li>
+        <li class="knowledge-point"><span class="knowledge-label">邓小平理论的主题和社会主义本质。</span>主题填空记“什么是社会主义、<strong>怎样建设社会主义</strong>”。本质先记解放和发展生产力，再记消灭剥削、消除两极分化，最终达到<strong>共同富裕</strong>。 <a href="#q=mock-2-71">练理论主题填空</a></li>
         <li class="knowledge-point"><span class="knowledge-label">邓小平理论的形成。</span><strong>十一届三中全会</strong>是开始形成和发展的标志。<strong>1992 年南方谈话</strong>集中讲社会主义本质、计划与市场及“三个有利于”。<strong>十五大</strong>正式使用“邓小平理论”这一名称，并确立为指导思想。 <a href="#q=mock-1-80">练理论命名</a></li>
         <li class="knowledge-point"><span class="knowledge-label">改革得失的“三个有利于”。</span>有利于发展社会主义社会的<strong>生产力</strong>、增强社会主义国家的<strong>综合国力</strong>、提高<strong>人民的生活水平</strong>。中间一项记“综合国力”。“<strong>科学技术是第一生产力</strong>”也常与这一组同考。 <a href="#q=1-10707">练三项是否齐全</a></li>
         <li class="knowledge-point"><span class="knowledge-label">“三个代表”重要思想。</span>主题是<strong>建设什么样的党、怎样建设党</strong>。贯彻的关键是<strong>与时俱进</strong>，核心是<strong>坚持党的先进性</strong>，本质是<strong>坚持执政为民</strong>。最广大人民的根本利益是发展先进生产力、先进文化的目的和归宿。历史地位记<strong>立党之本、执政之基、力量之源</strong>。</li>
@@ -581,7 +583,7 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">两个确立与两个维护。</span>两个确立是确立习近平同志党中央的核心、<strong>全党的核心地位</strong>，确立习近平新时代中国特色社会主义思想的<strong>指导地位</strong>。两个维护是坚决维护习近平总书记党中央的核心、全党的核心地位，坚决维护<strong>党中央权威和集中统一领导</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">十四个坚持分四组回忆。</span>① 党对一切工作的领导、以人民为中心、全面深化改革、新发展理念。② 人民当家作主、全面依法治国、<strong>社会主义核心价值体系</strong>、在发展中保障和改善民生。③ 人与自然和谐共生、<strong>总体国家安全观</strong>、党对人民军队的<strong>绝对领导</strong>、“一国两制”和推进祖国统一。④ 推动构建人类命运共同体、全面从严治党。填空搭配：发展党内政治文化、<strong>净化党内政治生态</strong>；节约优先、保护优先、<strong>自然恢复为主</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">十九大报告常考词组。</span>法治体系题抓法律体系以<strong>宪法</strong>为核心，<strong>依法治国与依规治党</strong>有机统一。总体国家安全观以<strong>人民安全为宗旨、政治安全为根本</strong>。国际关系精神记<strong>民主、和睦、协作、共赢</strong>。 <a href="#q=1-8121">练安全观的宗旨</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">唯物史观看两对关系。</span><strong>生产力决定生产关系，经济基础决定上层建筑</strong>。经济生产及其社会结构是政治、精神生活的基础。<strong>人民群众</strong>是历史的创造者。 <a href="#q=mock-7-70">练两对关系判断</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">历史唯物主义看两对关系。</span>问结合改革开放和社会主义现代化建设实际学习运用什么，答<strong>历史唯物主义</strong>。生产力决定生产关系，经济基础决定上层建筑。<strong>人民群众</strong>是历史的创造者，经济生产及社会结构是政治、精神生活的基础。 <a href="#q=mock-5-13">练历史唯物主义</a> <a href="#q=mock-7-70">练两对关系判断</a></li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://news.12371.cn/2018/10/31/ARTI1540950310102294.shtml" target="_blank" rel="noopener">十九大报告</a><a href="https://sfj.beijing.gov.cn/sfj/sfdt/ztzl74/xxxcgcddesdjs/hyjs/326015605/index.html" target="_blank" rel="noopener">二十大报告</a></p>
     </section>
@@ -600,7 +602,7 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">根本任务、根本原则、最高理想。</span>社会主义建设的根本任务是进一步<strong>解放和发展生产力</strong>，<strong>逐步实现社会主义现代化</strong>，并改革生产关系和上层建筑中不适应生产力发展的方面和环节。中国特色社会主义的根本原则是<strong>共同富裕</strong>。党的最高理想和最终目标是<strong>实现共产主义</strong>，实现的前提是<strong>社会主义社会</strong>充分发展和高度发达。</li>
         <li class="knowledge-point"><span class="knowledge-label">社会基本矛盾与主要矛盾。</span>基本矛盾是<strong>生产力与生产关系、经济基础与上层建筑</strong>。主要矛盾问历史阶段：旧题是<strong>物质文化需要同落后的社会生产</strong>，新时代是<strong>美好生活需要同不平衡不充分的发展</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">中国梦问什么答什么。</span>主题 → 实现<strong>中华民族伟大复兴</strong>。内涵 → <strong>国家富强、民族振兴、人民幸福</strong>。路径 → 走<strong>中国道路</strong>、弘扬<strong>中国精神</strong>、凝聚<strong>中国力量</strong>。</li>
-        <li class="knowledge-point"><span class="knowledge-label">两个百年与两步走。</span>建党百年<strong>全面建成小康社会</strong>。新中国成立百年<strong>全面建成社会主义现代化强国</strong>。两步走分界是<strong>2035 年基本实现社会主义现代化</strong>，到<strong>本世纪中叶</strong>建成强国。十九大到二十大是历史交汇期。 <a href="#q=1-10634">练中叶目标判断</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">两个百年与两步走。</span>问“向两个一百年奋斗目标进军的时代号召”，答<strong>党的十八大</strong>。建党百年全面建成小康社会，新中国成立百年建成现代化强国。十九大报告在小康基础上分两步，先到<strong>2035 年基本实现社会主义现代化</strong>，再到本世纪中叶<strong>全面建成社会主义现代化强国</strong>。十九大到二十大是历史交汇期。 <a href="#q=mock-1-5">练时代号召</a> <a href="#q=mock-5-76">练第二步填空</a></li>
         <li class="knowledge-point"><span class="knowledge-label">小康阶段与“四个全面”。</span>十六大提出全面<strong>建设</strong>小康社会，十九大报告讲全面<strong>建成</strong>小康社会决胜期。<strong>十九大党章“四个全面”首项是全面建成小康社会</strong>，<strong>二十大党章首项是全面建设社会主义现代化国家</strong>。后三项是全面深化改革、全面依法治国、全面从严治党。 <a href="#q=1-10523">练“建设”与“建成”</a></li>
         <li class="knowledge-point"><span class="knowledge-label">三次党代会的小康经济指标。</span>十六大：2020 年<strong>国内生产总值</strong>力争比 2000 年翻两番。十七大：<strong>人均国内生产总值</strong>比 2000 年翻两番。十八大：<strong>国内生产总值和城乡居民人均收入</strong>比 2010 年<strong>翻一番</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">两套“五项”。</span>“五位一体”是<strong>经济、政治、文化、社会、生态文明</strong>建设。新发展理念是<strong>创新、协调、绿色、开放、共享</strong>。 <a href="#q=1-8090">练新发展理念换词</a></li>
@@ -618,10 +620,12 @@ const partyStudyKnowledge = {
     <section class="knowledge-chapter" id="knowledge-modernization" aria-labelledby="knowledge-modernization-heading">
       <div class="knowledge-heading"><h2 id="knowledge-modernization-heading">中国式现代化与近年全会</h2></div>
       <ul class="knowledge-facts">
-        <li class="knowledge-point"><span class="knowledge-label">十九届五中全会对应“十四五”。</span>2020 年通过“十四五”规划《建议》，提出到 <strong>2035 年基本实现社会主义现代化</strong>的远景目标。公报表述是经济总量和城乡居民人均收入再迈上新的大台阶。《建议》的说明把“经济总量或人均收入翻一番”表述为<strong>完全有可能</strong>。</li>
+        <li class="knowledge-point"><span class="knowledge-label">“十四五”加 2035 年远景目标。</span>题干同时出现这两项，答<strong>党的十九届五中全会</strong>。全会于 2020 年通过“十四五”规划《建议》，2035 年远景目标是<strong>基本实现社会主义现代化</strong>。公报说经济总量和城乡居民人均收入再迈上新台阶，《建议》的说明把“翻一番”表述为<strong>完全有可能</strong>。 <a href="#q=mock-3-23">练辨认会议</a> <a href="#q=mock-2-70">练“翻一番”判断</a></li>
         <li class="knowledge-point"><span class="knowledge-label">二十大问中心任务和首要任务。</span>中心任务抓全面建成社会主义现代化强国、实现<strong>第二个百年奋斗目标</strong>，以中国式现代化全面推进民族复兴。全面建设社会主义现代化国家的首要任务是<strong>高质量发展</strong>。新民主主义革命的胜利创造了<strong>根本社会条件</strong>。</li>
+        <li class="knowledge-point"><span class="knowledge-label">二十大报告回顾的三件大事。</span>迎来中国共产党成立<strong>一百周年</strong>，中国特色社会主义进入<strong>新时代</strong>，完成脱贫攻坚、全面建成小康社会，<strong>实现第一个百年奋斗目标</strong>。 <a href="#q=mock-5-16">练三件大事</a></li>
         <li class="knowledge-point"><span class="knowledge-label">中国式现代化的领导力量和落脚点。</span>定义抓<strong>中国共产党领导的社会主义现代化</strong>。出发点和落脚点是<strong>实现人民对美好生活的向往</strong>，本质是<strong>人的现代化</strong>。中国式现代化创造了<strong>人类文明新形态</strong>，拓展了发展中国家的现代化路径。 <a href="#q=mock-3-72">练领导力量填空</a></li>
         <li class="knowledge-point"><span class="knowledge-label">中国式现代化的五个中国特色。</span><strong>人口规模巨大、全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路</strong>。工业化、信息化、城镇化、农业现代化叠加发展，答<strong>并联式</strong>。 <a href="https://www.ndrc.gov.cn/xwdt/ztzl/NEW_srxxgcjjpjjsx/jjsxyjqk/zyjh/dt/202504/t20250408_1397100.html" target="_blank" rel="noopener">现代化发展论述</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">中国式现代化的本质要求。</span>抓党的领导和中国特色社会主义，再记高质量发展、<strong>全过程人民民主</strong>、丰富精神世界、共同富裕、人与自然和谐共生、人类命运共同体和<strong>人类文明新形态</strong>。 <a href="#q=mock-12-2">练“本质要求”填项</a></li>
         <li class="knowledge-point"><span class="knowledge-label">二十大推进现代化的五项重大原则。</span>坚持和加强<strong>党的全面领导</strong>，坚持<strong>中国特色社会主义道路</strong>，坚持<strong>以人民为中心</strong>，坚持<strong>深化改革开放</strong>，坚持<strong>发扬斗争精神</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">二十大报告中的 2035 年目标。</span>到 2035 年基本实现社会主义现代化，包括基本实现<strong>新型工业化、信息化、城镇化、农业现代化</strong>。本世纪中叶建成<strong>综合国力和国际影响力领先</strong>的社会主义现代化强国。 <a href="#q=mock-7-24">练中叶目标填项</a></li>
         <li class="knowledge-point"><span class="knowledge-label">三个“第一”填空。</span><strong>科技</strong>是第一生产力，<strong>人才</strong>是第一资源，<strong>创新</strong>是第一动力。十九大报告把创新称为建设现代化经济体系的战略支撑。</li>
@@ -630,19 +634,19 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">“十五五”发展的六项原则。</span>党的全面领导、人民至上、高质量发展、全面深化改革、<strong>有效市场和有为政府相结合</strong>、<strong>统筹发展和安全</strong>。发展环境是<strong>战略机遇和风险挑战并存</strong>。 <a href="#q=mock-2-16">练发展环境</a></li>
         <li class="knowledge-point"><span class="knowledge-label">“十五五”的主题、动力、目的和保障。</span>主题是<strong>推动高质量发展</strong>，根本动力是<strong>改革创新</strong>，根本目的是<strong>满足人民日益增长的美好生活需要</strong>，根本保障是<strong>全面从严治党</strong>。 <a href="#q=mock-2-25">练根本目的</a></li>
         <li class="knowledge-point"><span class="knowledge-label">“十五五”目标和 2035 年目标。</span>常见对应的措辞是<strong>科技自立自强水平大幅提高、社会文明程度明显提升、美丽中国建设取得新的重大进展</strong>。“再奋斗五年”到<strong>2035 年</strong>，人均国内生产总值达到<strong>中等发达国家水平</strong>。 <a href="#q=mock-5-42">练目标多选</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">二十届四中全会的基点、依托和保障。</span>新发展格局的战略基点是<strong>扩大内需</strong>。中国式现代化的战略依托是<strong>强大国内市场</strong>，重要保障是<strong>高水平社会主义市场经济体制</strong>，根本保证是<strong>坚持和加强党的全面领导</strong>。 <a href="#q=mock-7-13">练根本保证</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">内需怎么扩大。</span>把<strong>提振消费</strong>和<strong>扩大有效投资</strong>一起记。做强国内大循环、畅通国内国际双循环，还要把扩大内需同深化供给侧结构性改革结合起来。 <a href="#q=mock-1-15">练国内大循环</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">四中全会的基点、依托、保障。</span>新发展格局的<em>战略基点</em>答<strong>扩大内需</strong>。中国式现代化的<em>战略依托</em>答<strong>强大国内市场</strong>，<em>重要保障</em>答<strong>高水平社会主义市场经济体制</strong>，<em>根本保证</em>答<strong>坚持和加强党的全面领导</strong>。 <a href="#q=mock-2-39">练战略基点</a> <a href="#q=mock-3-6">练战略依托</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">内需怎么扩大。</span>记<strong>提振消费、扩大有效投资</strong>，同时深化供给侧结构性改革。供需互动填<strong>以新需求引领新供给、以新供给创造新需求</strong>。建设全国统一大市场要整治<strong>“内卷式”竞争</strong>。 <a href="#q=mock-12-36">练供需互动</a></li>
         <li class="knowledge-point"><span class="knowledge-label">高水平对外开放的四项举措。</span>开放四项为<strong>自主开放、贸易创新、双向投资、高质量共建“一带一路”</strong>。拓展国际循环要维护<strong>多边贸易体制</strong>。共建“一带一路”的“五通”是政策沟通、<strong>设施联通</strong>、贸易畅通、资金融通、民心相通。 <a href="#q=mock-6-77">练“五通”填空</a></li>
         <li class="knowledge-point"><span class="knowledge-label">“十五五”产业、乡村和城镇化。</span>公报的产业体系段列<strong>制造、质量、航天、交通、网络</strong>五类强国。农业强国是现代化强国的<strong>根基</strong>，解决好<strong>“三农”问题</strong>是全党工作重中之重。城镇化关键词是<strong>以人为本</strong>。 <a href="#q=mock-1-44">练产业体系多选</a></li>
         <li class="knowledge-point"><span class="knowledge-label">新兴产业与产业创新工程。</span>因地制宜发展<strong>新质生产力</strong>。产业创新工程将<strong>创新设施、技术研发、产品迭代</strong>贯通，新兴产业集群例子有<strong>新能源、新材料、航空航天、低空经济</strong>。 <a href="#q=mock-1-60">练产业集群判断</a></li>
         <li class="knowledge-point"><span class="knowledge-label">教育科技人才一体推进。</span>科技现代化支撑中国式现代化。抓<strong>原始创新、关键核心技术</strong>，推动科技创新与产业创新深度融合。教育、科技、人才要在规划、政策、资源和评价上协同。 <a href="#q=mock-7-68">练科教人才判断</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">农业农村现代化多选。</span>提升农业综合生产能力和<strong>质量效益</strong>，建设<strong>宜居宜业和美乡村</strong>，提高<strong>强农惠农富农</strong>政策效能，促进<strong>城乡融合</strong>发展。 <a href="#q=mock-3-50">练农业农村多选</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">区域、用地和县域治理。</span>区域布局抓<strong>重点区域增长极</strong>，对革命老区、民族地区、边疆地区等实行差异化政策支持。建设用地按规划期探索总量管控，统筹存量与增量供地。县域治理还包括土地综合整治和改善农村人居环境。 <a href="#q=mock-6-39">练区域增长极</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">乡村建设问目标。</span>新时代乡村建设的目标是<strong>宜居宜业和美乡村</strong>。农业农村现代化多选另抓提升农业综合生产能力和质量效益、提高强农惠农富农政策效能、促进城乡融合发展。 <a href="#q=mock-2-11">练乡村目标</a> <a href="#q=mock-3-50">练农业农村多选</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">区域、用地和县域治理。</span>中国式现代化的内在要求是<strong>区域协调发展</strong>，区域布局抓<strong>重点区域增长极</strong>。建设用地按规划期管控总量，统筹存量和增量。县域治理抓土地综合整治和人居环境。对革命老区、民族地区、边疆地区等实行差异化支持。 <a href="#q=mock-9-25">练区域协调发展</a></li>
         <li class="knowledge-point"><span class="knowledge-label">民生看“三性”，措施看两个“力”。</span>民生建设抓<strong>普惠性、基础性、兜底性</strong>，措施坚持<strong>尽力而为、量力而行</strong>。提高生活品质常考<strong>畅通社会流动渠道</strong>，人口方面考<strong>促进人口高质量发展</strong>。 <a href="#q=mock-1-36">练民生建设类型</a></li>
         <li class="knowledge-point"><span class="knowledge-label">文化强国的事业、产业和创作。</span>文化事业重在繁荣，文化产业重在发展。营造良好文化生态时，问精品创作前要提升什么，答<strong>文化原创能力</strong>。城乡精神文明建设要提升人民文明素养和社会文明程度。 <a href="#q=mock-3-38">练文化原创能力</a></li>
         <li class="knowledge-point"><span class="knowledge-label">传统文化教育与德育。</span>学校开展中华优秀传统文化教育通常答<strong>集中式、系统化、持续性</strong>。德育要贯穿<strong>智育、体育、美育、劳动教育</strong>全过程。 <a href="https://www.moe.gov.cn/jyb_xwfb/xw_zt/moe_357/s7865/s8417/xxgcxjp_2018/202610/t20261020_1455307.html" target="_blank" rel="noopener">全国教育大会讲话摘录</a> <a href="#q=mock-5-44">练德育多选</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">二十届四中全会的文化、港澳和党建。</span>坚持<strong>马克思主义</strong>在意识形态领域的指导地位。港澳方针记“一国两制”、“港人治港”、“澳人治澳”、高度自治，原则记“爱国者治港”、“爱国者治澳”。党建抓“以党的<strong>自我革命</strong>引领<strong>社会革命</strong>”，四种能力是政治领导力、思想引领力、群众组织力、社会号召力。</li>
-        <li class="knowledge-point"><span class="knowledge-label">绿色转型的牵引、协同和落脚点。</span>以<strong>碳达峰碳中和</strong>为牵引，协同<strong>降碳、减污、扩绿、增长</strong>，形成绿色生产生活方式。二十大报告把人与自然称为<strong>生命共同体</strong>。 <a href="#q=mock-1-7">练绿色牵引</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">二十届四中全会的文化、港澳和党建。</span>坚持<strong>马克思主义</strong>在意识形态领域的指导地位。港澳方针记“一国两制”、“港人治港”、“澳人治澳”、高度自治，原则是爱国者治港治澳。党建填空记<strong>以党的自我革命引领社会革命</strong>，对应政治领导力、思想引领力、群众组织力、社会号召力。 <a href="#q=mock-5-71">练党建填空</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">绿色转型的牵引、协同和落脚点。</span>以<strong>碳达峰碳中和</strong>为牵引，协同<strong>降碳、减污、扩绿、增长</strong>，形成绿色生产生活方式。能源领域问建设目标，答<strong>新型能源体系</strong>。二十大报告称人与自然是<strong>生命共同体</strong>。 <a href="#q=mock-1-7">练绿色牵引</a> <a href="#q=mock-8-29">练能源目标</a></li>
         <li class="knowledge-point"><span class="knowledge-label">建设平安中国的定位。</span><strong>建设平安中国</strong>是中国式现代化的重要内容。与推进国家安全体系和能力现代化联系起来复习。 <a href="#q=mock-1-79">练平安中国填空</a></li>
       </ul>
       <p class="knowledge-sources">原文　<a href="https://www.nia.gov.cn/n741440/n741547/c1361877/content.html" target="_blank" rel="noopener">十九届五中全会公报</a><a href="https://zhs.mofcom.gov.cn/swsswghzl/dzygwybs/art/2021/art_28d74fa0e3d742669a31d0265f17b5b5.html" target="_blank" rel="noopener">“十四五”规划《建议》的说明</a><a href="https://www.12371.cn/2022/10/25/ARTI1666705047474465.shtml" target="_blank" rel="noopener">党的二十大报告</a></p>
@@ -679,7 +683,7 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">纪委问职责和报告对象。</span>纪委是<strong>党内监督专责机关</strong>，职责是<strong>监督、执纪、问责</strong>，主要任务包括组织协调反腐败。地方、基层纪委受<strong>同级党委和上级纪委</strong>双重领导。需对同级党委委员立案，须同时报告这两方。涉及常委，<strong>报上一级纪委</strong>。 <a href="#q=6-432">练纪委报告判断</a></li>
         <li class="knowledge-point"><span class="knowledge-label">纪委的选举、设置与派驻。</span>中央纪委全会选出常委会、书记和副书记，报<strong>中央委员会批准</strong>。基层党委设纪委还是设纪检委员，由<strong>上一级党组织</strong>决定。中央和地方纪委向<strong>同级党和国家机关</strong>全面派驻纪检组。 <a href="#q=1-19622">练中央纪委选举</a></li>
         <li class="knowledge-point"><span class="knowledge-label">三大优良作风从例子找答案。</span>解决实际问题对应<strong>理论联系实际</strong>。听群众意见对应<strong>密切联系群众</strong>。“打扫房子、洗脸”对应<strong>批评和自我批评</strong>，记“团结—批评—团结”“<strong>惩前毖后、治病救人</strong>”。三大作风联系<strong>七大</strong>。</li>
-        <li class="knowledge-point"><span class="knowledge-label">两个务必与三个务必。</span><strong>七届二中全会</strong>的“两个务必”抓<strong>谦虚、谨慎、不骄、不躁和艰苦奋斗</strong>。二十大的“三个务必”抓<strong>不忘初心、牢记使命</strong>；谦虚谨慎、艰苦奋斗；<strong>敢于斗争、善于斗争</strong>。紧接着背“坚定历史自信，增强<strong>历史主动</strong>”。</li>
+        <li class="knowledge-point"><span class="knowledge-label">两个务必与三个务必。</span><strong>七届二中全会</strong>的“两个务必”抓谦虚谨慎、不骄不躁和艰苦奋斗。二十大的“三个务必”依次是不忘初心牢记使命、谦虚谨慎艰苦奋斗、敢于斗争善于斗争。紧接着背“坚定历史自信，增强<strong>历史主动</strong>”。 <a href="#q=mock-2-18">练“历史主动”</a></li>
         <li class="knowledge-point"><span class="knowledge-label">调查研究的两组固定搭配。</span>记<strong>先调查、再深化研究</strong>。没有调查就没有发言权，也没有<strong>决策权</strong>。题库有一道把调查和研究标反了。 <a href="https://www.12371.cn/2023/04/30/ARTI1682840464343743.shtml" target="_blank" rel="noopener">核对主题教育工作会议讲话</a> <a href="#q=mock-1-32">看题目说明</a></li>
         <li class="knowledge-point"><span class="knowledge-label">二十届中央纪委四次全会的三组用词。</span>政治监督要<strong>具体化、精准化、常态化</strong>。反对特权思想和特权现象，树牢正确的<strong>权力观、政绩观、事业观</strong>。惩治“蝇贪蚁腐”，聚焦<strong>县以下</strong>。 <a href="https://www.ccdi.gov.cn/toutiaon/202501/t20250108_399245.html" target="_blank" rel="noopener">中央纪委四次全会公报</a> <a href="https://www.ndcpa.gov.cn/jbkzzx/c100077/common/content/content_1876430792373686272.html" target="_blank" rel="noopener">全会讲话</a> <a href="#q=mock-3-41">练政治监督多选</a></li>
         <li class="knowledge-point"><span class="knowledge-label">党的建设基本要求。</span>二十大党章总纲列六项，记基本路线，解放思想、实事求是、与时俱进、求真务实，<strong>新时代党的组织路线</strong>，全心全意为人民服务，民主集中制，<strong>从严管党治党</strong>。党的建设以<strong>政治建设为统领</strong>，<strong>制度建设贯穿各项建设</strong>。</li>
@@ -709,7 +713,7 @@ const partyStudyKnowledge = {
         <div class="knowledge-practice"><a href="#topic=%E4%B8%AD%E5%9B%BD%E5%85%B1%E4%BA%A7%E5%85%9A%E5%8F%91%E5%B1%95%E5%85%9A%E5%91%98%E5%B7%A5%E4%BD%9C%E7%BB%86%E5%88%99">练入党程序</a></div>
       </div>
       <ul class="knowledge-facts">
-        <li class="knowledge-point"><span class="knowledge-label">总要求与基本原则。</span>现行总要求是<strong>控制总量、优化结构、提高质量、发挥作用</strong>。把<strong>政治标准</strong>放首位，经过党的支部，坚持<strong>入党自愿、个别吸收</strong>。旧方针题另记<strong>坚持标准、保证质量、改善结构、慎重发展</strong>。 <a href="#q=1-13999">练旧方针多选</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">总要求与基本原则。</span>把<strong>政治标准</strong>放首位，经过<strong>党的支部</strong>，坚持入党自愿、个别吸收。现行总要求是控制总量、优化结构、提高质量、发挥作用。旧方针另记坚持标准、保证质量、改善结构、慎重发展。 <a href="#q=mock-5-77">练首位标准填空</a> <a href="#q=1-13999">练旧方针多选</a></li>
         <li class="knowledge-point"><span class="knowledge-label">① 入党申请的条件。</span>年满<strong>18 周岁</strong>的中国工人、农民、军人、知识分子和其他社会阶层的先进分子，承认<strong>党的纲领和章程</strong>，愿意参加党的一个组织并积极工作、执行党的决议、按期交纳党费，可提出申请。</li>
         <li class="knowledge-point"><span class="knowledge-label">申请递到哪里。</span>一般向<strong>工作、学习单位党组织</strong>申请。单位未建党组织，可向<strong>单位所在地、主管部门或居住地党组织</strong>申请；没有工作、学习单位的，向居住地党组织申请。流动人员还可以向<strong>流动党员党组织</strong>申请。 <a href="#q=1-14335">练申请地点</a></li>
         <li class="knowledge-point"><span class="knowledge-label">② 积极分子的确定和考察。</span>党员推荐或群团组织推优，支委会研究决定，<strong>报上级党委备案</strong>。培养联系人是<strong>1～2 名正式党员</strong>，党支部<strong>每半年考察一次</strong>。思想汇报频次按组织安排，题库有“每三个月一篇”的问法。</li>
@@ -723,8 +727,8 @@ const partyStudyKnowledge = {
         <li class="knowledge-point"><span class="knowledge-label">谁能接收，谁能审批。</span>支部党员大会<strong>讨论接收</strong>，具审批权限的<strong>党委审批</strong>。党总支和乡镇、街道党委所属的基层党委<strong>只审议</strong>，党组无审批权。特殊情况下党的中央和<strong>省级党委</strong>可以直接接收。</li>
         <li class="knowledge-point"><span class="knowledge-label">两个“3 个月”跟什么节点。</span>发展对象未来 <strong>3 个月内</strong>将离开工作、学习单位的，一般不办理接收预备党员手续。党委收到支部报批的接收决议后，通常应在 <strong>3 个月内审批</strong>，特殊情形<strong>最长 6 个月</strong>。 <a href="#q=1-14597">练离开单位期限</a></li>
         <li class="knowledge-point"><span class="knowledge-label">宣誓和预备期教育。</span>批准后编入<strong>党支部和党小组</strong>，面向党旗宣誓。誓词起句是拥护党的纲领、<strong>遵守党的章程</strong>。预备期教育考察抓组织生活、本人汇报、谈心、培训、实践、志愿服务。 <a href="#q=mock-2-26">练誓词填项</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">入党时间、预备期与党龄。</span>预备党员<strong>已有党籍</strong>。入党时间和一年预备期均从<strong>支部党员大会通过接收之日</strong>起算。党龄从<strong>预备期满转为正式党员之日</strong>起算。期满仍须履行转正程序。 <a href="#q=1-14770">练预备期起算</a></li>
-        <li class="knowledge-point"><span class="knowledge-label">⑤ 转正程序看细则版本。</span>本人交<strong>书面转正申请</strong>。2026 年细则是<strong>党支部征求党小组、党员和群众意见</strong> → 支委会审查 → 支部党员大会表决 → <strong>上级党委审批</strong>。2014 版把<strong>党小组提意见</strong>单列为一步。 <a href="#q=mock-2-78">练书面转正申请</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">入党时间、预备期与党龄。</span>预备党员已有党籍。入党时间和一年预备期从<strong>支部党员大会通过接收之日</strong>起算。党龄从<strong>预备期满转为正式党员之日</strong>起算。 <a href="#q=1-14770">练预备期起算</a> <a href="#q=mock-3-76">练党龄填空</a></li>
+        <li class="knowledge-point"><span class="knowledge-label">⑤ 转正谁讨论、谁审批。</span>期满由<strong>党的支部及时讨论</strong>，转正决议报<strong>上级党委审批</strong>。本人交书面申请，现行细则由党支部征求党小组、党员和群众意见，再经支委会审查和支部党员大会表决。2014 版把党小组提意见单列。 <a href="#q=mock-2-22">练期满讨论主体</a> <a href="#q=mock-2-78">练书面申请</a></li>
         <li class="knowledge-point"><span class="knowledge-label">接收和转正表决细节。</span>无法到会的有表决权党员，<strong>会前正式提交的书面意见</strong>计入票数。接收多人时，支部大会逐个讨论表决，党委也要<strong>逐个审议表决</strong>。转正表决门槛与接收相同，党委收到转正决议后<strong>3 个月内审批</strong>。</li>
         <li class="knowledge-point"><span class="knowledge-label">转正的三种处理和材料归档。</span>具备条件<strong>按期转正</strong>。继续考察可<strong>延长一次，半年至一年</strong>。不符合条件应<strong>取消预备党员资格</strong>。三种均由支部大会讨论通过、报上级党组织批准。转正材料交党委归入人事档案，无人事档案的<strong>建立党员档案</strong>。 <a href="#q=1-14555">练三种处理的共同程序</a></li>
         <li class="knowledge-point"><span class="knowledge-label">转入后的转正讨论和培养时间。</span>对<strong>转入的预备党员</strong>，预备期满必要时可推迟讨论转正，<strong>最长 6 个月</strong>。最终转正的，时间仍从<strong>预备期满之日</strong>算。积极分子换单位并移交培养材料，培养时间<strong>可以连续计算</strong>。</li>

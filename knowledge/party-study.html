@@ -16,11 +16,14 @@
 <div class="toolbar">
 <label class="search"><span id="search-label">搜索题干或考点</span><input id="search" type="search" autocomplete="off" placeholder="例如 七届二中、科学发展观"></label>
 <label id="topic-chapter" hidden>专题<select id="chapter"></select></label>
+<label class="question-filter">题库<select id="bank"><option value="">全部题库</option><option value="legacy">旧题库</option><option value="current">本次题库</option></select></label>
 <label class="question-filter">题型<select id="kind"><option value="">全部题型</option><option>单选题</option><option>多选题</option><option>判断题</option><option>填空题</option></select></label>
-<label class="question-filter">排序<select id="sort"><option value="">按题库顺序</option><option value="rate">易错率从高到低</option></select></label>
-<label class="check question-filter"><input id="merge" type="checkbox" checked>合并同题</label>
+<label class="question-filter">排序<select id="sort"><option value="">按题库顺序</option><option value="rate">易错率从高到低</option><option value="frequency" hidden disabled>按出现频率排序</option></select></label>
+<label class="check question-filter" id="show-variants-control" title="展开归在同一组的题目版本"><input id="show-variants" type="checkbox">展开同题版本</label>
+<label class="check question-filter" id="attempt-stats-control" hidden><input id="attempt-stats" type="checkbox">作答统计</label>
 <button class="outline question-filter" id="random">随机抽题</button>
 </div>
+<p class="meta" id="attempt-summary" hidden aria-live="polite"></p>
 <div id="active-filter" hidden></div>
 <div class="layout">
 <section class="pane index" aria-labelledby="list-title"><div class="pane-title"><h2 id="list-title">题目列表</h2><span class="meta" id="result-count" aria-live="polite"></span></div><div id="results" class="list"></div><div id="pagination" class="pages"></div></section>
@@ -32,7 +35,8 @@
 <p id="storage-alert" class="meta" hidden>浏览器限制了网页存储。此次进度、错题和收藏仅保留到此页面关闭。</p>
 </main>
 <dialog id="notes" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">复习笔记</h2><form method="dialog"><button class="outline">关闭</button></form></div><article></article></dialog>
-<script defer src="party-study/questions.js"></script>
+<script defer src="party-study/questions-legacy.js"></script>
+<script defer src="party-study/questions-current.js"></script>
 <script defer src="party-study/knowledge.js"></script>
 <script defer src="party-study/app.js"></script>
 </html>

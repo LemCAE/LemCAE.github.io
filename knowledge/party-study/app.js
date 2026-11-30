@@ -1,9 +1,27 @@
 "use strict";
 
-const { records: questionList, groups: questionGroups } = partyStudyQuestions;
+const questionList = [...partyStudyLegacyQuestions.records, ...partyStudyCurrentQuestions.records];
+const { attempts, answerStats } = partyStudyCurrentQuestions;
+const attemptTotals = attempts.reduce((totals, attempt) => ({
+  correct: totals.correct + attempt.correct,
+  wrong: totals.wrong + attempt.wrong,
+  unanswered: totals.unanswered + attempt.unanswered,
+}), { correct: 0, wrong: 0, unanswered: 0 });
+const questionBanks = new Map([
+  ["", questionList],
+  ["legacy", partyStudyLegacyQuestions.records],
+  ["current", partyStudyCurrentQuestions.records],
+]);
+const bankById = new Map([
+  ...partyStudyLegacyQuestions.records.map(record => [record.id, "legacy"]),
+  ...partyStudyCurrentQuestions.records.map(record => [record.id, "current"]),
+]);
 const { areas, topics: topicList } = partyStudyKnowledge;
 const $ = selector => document.querySelector(selector);
-const search = $("#search"), kind = $("#kind"), sort = $("#sort"), merge = $("#merge"), chapter = $("#chapter");
+const search = $("#search"), bank = $("#bank"), kind = $("#kind"), sort = $("#sort"), chapter = $("#chapter");
+const frequencySort = sort.querySelector('[value="frequency"]');
+const showVariants = $("#show-variants");
+const attemptStats = $("#attempt-stats"), attemptSummary = $("#attempt-summary");
 const results = $("#results"), question = $("#question-pane"), context = $("#context-pane"), notes = $("#notes");
 const practiceView = $("#practice-view"), knowledgeView = $("#knowledge-view");
 knowledgeView.innerHTML = partyStudyKnowledge.chapters;
@@ -12,7 +30,15 @@ const knowledgeSearch = $("#knowledge-search");
 const records = new Map(questionList.map(record => [record.id, record]));
 const topics = new Map(topicList.map(topic => [topic.name, topic]));
 const canonicalIds = new Map();
-for (const group of questionGroups) for (const id of group) canonicalIds.set(id, group[0]);
+for (const { groups } of [partyStudyLegacyQuestions, partyStudyCurrentQuestions]) {
+  for (const group of groups) for (const id of group) canonicalIds.set(id, group[0]);
+}
+const groupCount = new Set(canonicalIds.values()).size;
+const banksWithVariants = new Set();
+for (const [name, entries] of questionBanks) {
+  if (new Set(entries.map(record => canonicalIds.get(record.id))).size < entries.length) banksWithVariants.add(name);
+}
+const expandsVariants = () => banksWithVariants.has(bank.value) && showVariants.checked;
 const normalize = value => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const knowledgeLinks = new Map([...knowledgeView.querySelectorAll(".knowledge-nav a")].map(link => [link.hash.slice(1), link]));
 const knowledgeIndex = new Map([...knowledgeView.querySelectorAll(".knowledge-chapter")].map(section => [
@@ -26,6 +52,8 @@ const corpus = new Map(questionList.map(record => [record.id,
   [record.text, ...Object.values(record.options), ...record.tags].map(normalize).join(" ")
 ]));
 const number = new Intl.NumberFormat("zh-CN");
+const rateNumber = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
+const showAttemptStats = () => bank.value === "current" && attemptStats.checked;
 const pageSize = 23;
 const storageKey = "party-course-study-v1";
 let progress = { saved: {}, wrong: {}, done: {}, resume: null };
@@ -53,7 +81,7 @@ function readProgress() {
 function showProgress() {
   $("#wrong-count").textContent = Object.keys(progress.wrong).length || "";
   $("#saved-count").textContent = Object.keys(progress.saved).length || "";
-  $("#study-count").textContent = "已做 " + number.format(Object.keys(progress.done).length) + " / " + number.format(questionGroups.length) + " 组";
+  $("#study-count").textContent = "已做 " + number.format(Object.keys(progress.done).length) + " / " + number.format(groupCount) + " 组";
 }
 function updateProgress(change) {
   try { progress = readProgress(); }
@@ -67,7 +95,7 @@ function rememberPosition() {
   if (state.mode === "topics" || !records.has(state.selected)) return;
   const resume = {
     id: state.selected, mode: state.mode, tag: state.filterTag, query: search.value,
-    kind: kind.value, sort: sort.value, merge: merge.checked,
+    bank: bank.value, kind: kind.value, sort: sort.value, merge: !showVariants.checked, showAttemptStats: attemptStats.checked,
   };
   if (JSON.stringify(progress.resume) !== JSON.stringify(resume)) {
     updateProgress(value => { value.resume = resume; });
@@ -85,14 +113,44 @@ function answerText(record) {
     ? record.key.split("|").join(" / ")
     : [...record.key].map(letter => letter + "　" + record.options[letter]).join(" / ");
 }
+function formatAttempts({ correct, wrong, unanswered }) {
+  return '答对 ' + number.format(correct) + ' · 答错 ' + number.format(wrong) + ' · 未答 ' + number.format(unanswered);
+}
+function appearanceCount(record) {
+  const counts = answerStats[record.id];
+  return counts ? counts.correct + counts.wrong + counts.unanswered : 0;
+}
+function errorRate(record) {
+  if (bank.value !== "current") return record.rate;
+  const counts = answerStats[record.id];
+  if (!counts) return null;
+  const answered = counts.correct + counts.wrong;
+  return answered ? counts.wrong * 100 / answered : null;
+}
+const hasUnanswered = record => (answerStats[record.id]?.unanswered ?? 0) > 0;
+function compareErrorRate(a, b) {
+  const left = errorRate(a) ?? -1;
+  const right = errorRate(b) ?? -1;
+  const rateOrder = right - left;
+  if (bank.value !== "current") return rateOrder;
+  if (left <= 0 && right <= 0) {
+    const unansweredOrder = Number(hasUnanswered(b)) - Number(hasUnanswered(a));
+    return unansweredOrder || rateOrder;
+  }
+  return rateOrder || answerStats[b.id].wrong - answerStats[a.id].wrong;
+}
 
-function filter(preferred = "") {
+function filter(preferred = "", keepSelection = true) {
+  const hasFrequency = bank.value === "current";
+  if (!hasFrequency && sort.value === "frequency") sort.value = "";
+  frequencySort.hidden = !hasFrequency;
+  frequencySort.disabled = !hasFrequency;
   const terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
   if (state.mode === "topics") {
     state.items = topicList.filter(topic => (chapter.value === "" || Number(chapter.value) === topic.chapter) &&
       terms.every(term => normalize(topic.name + topic.memo).includes(term))).map(topic => topic.name);
   } else {
-    const matching = questionList.filter(record => {
+    const matching = questionBanks.get(bank.value).filter(record => {
       const group = canonical(record);
       return (state.mode !== "saved" || progress.saved[group]) &&
         (state.mode !== "wrong" || progress.wrong[group]) &&
@@ -100,8 +158,9 @@ function filter(preferred = "") {
         (!state.filterTag || record.tags.includes(state.filterTag)) &&
         terms.every(term => corpus.get(record.id).includes(term));
     });
-    if (sort.value === "rate") matching.sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1));
-    if (merge.checked) {
+    if (sort.value === "rate") matching.sort(compareErrorRate);
+    if (sort.value === "frequency") matching.sort((a, b) => appearanceCount(b) - appearanceCount(a));
+    if (!expandsVariants()) {
       const chosen = new Map();
       for (const record of matching) {
         const group = canonical(record);
@@ -112,7 +171,8 @@ function filter(preferred = "") {
       state.items = matching.map(record => record.id);
     }
   }
-  const current = preferred && state.items.includes(preferred) ? preferred : state.selected;
+  const previous = keepSelection ? state.selected : "";
+  const current = preferred && state.items.includes(preferred) ? preferred : previous;
   const next = state.items.includes(current) ? current : state.items[0] || "";
   if (state.selected !== next) resetAnswer();
   state.selected = next;
@@ -124,6 +184,10 @@ function render() {
   const isTopics = state.mode === "topics";
   updateNavigation();
   document.querySelectorAll(".question-filter").forEach(element => element.hidden = isTopics);
+  $("#show-variants-control").hidden = isTopics || !banksWithVariants.has(bank.value);
+  $("#attempt-stats-control").hidden = isTopics || bank.value !== "current";
+  attemptSummary.hidden = isTopics || !showAttemptStats();
+  attemptSummary.textContent = '平台作答合计 · ' + number.format(attempts.length) + ' 套 · ' + formatAttempts(attemptTotals);
   $("#topic-chapter").hidden = !isTopics;
   $("#list-title").textContent = isTopics ? "考点列表" : "题目列表";
   $("#random").disabled = isTopics || !state.items.some(id => id !== state.selected && records.get(id).key);
@@ -138,16 +202,25 @@ function render() {
 }
 function renderList() {
   const isTopics = state.mode === "topics";
-  $("#result-count").textContent = number.format(state.items.length) + (isTopics ? " 个考点" : merge.checked ? " 组题" : " 条记录");
+  const showRate = bank.value !== "current" || sort.value === "rate" || showAttemptStats();
+  const isCurrentRateOrder = !isTopics && bank.value === "current" && sort.value === "rate";
+  const showFrequency = !isTopics && sort.value === "frequency";
+  const unit = banksWithVariants.has(bank.value) ? (expandsVariants() ? " 条记录" : " 组题") : " 道题";
+  $("#result-count").textContent = number.format(state.items.length) + (isTopics ? " 个考点" : unit);
   const entries = state.items.slice(state.page * pageSize, (state.page + 1) * pageSize);
   results.innerHTML = entries.length ? entries.map(id => {
     const item = isTopics ? topics.get(id) : records.get(id);
-    const detail = isTopics ? item.n + " 条原题" : item.kind + (item.rate === null ? "" : " · 易错率 " + item.rate + "%");
+    const rate = !isTopics && showRate ? errorRate(item) : null;
+    const detail = isTopics ? item.n + " 条原题" : item.kind + (rate === null ? "" : " · 易错率 " + rateNumber.format(rate) + "%");
+    const pending = isCurrentRateOrder && (rate ?? 0) === 0 && hasUnanswered(item) ? " · 有未答" : "";
+    const frequency = showFrequency ? " · 出现 " + number.format(appearanceCount(item)) + " 次" : "";
     const key = isTopics ? "" : canonical(item);
+    const counts = !isTopics && showAttemptStats() ? answerStats[id] : null;
     return '<button data-item="' + esc(id) + '" aria-current="' + (id === state.selected) + '"><span>' +
-      esc(isTopics ? item.name : item.text) + '</span><small>' + esc(detail) +
+      esc(isTopics ? item.name : item.text) + '</span><small>' + esc(detail + pending + frequency) +
       (key && progress.done[key] ? '　<b class="done">已做</b>' : '') +
-      (key && progress.wrong[key] ? '<b class="wrong-mark">错题</b>' : '') + '</small></button>';
+      (key && progress.wrong[key] ? '<b class="wrong-mark">错题</b>' : '') + '</small>' +
+      (counts ? '<small class="platform-counts">' + formatAttempts(counts) + '</small>' : '') + '</button>';
   }).join("") : '<p class="empty">当前筛选没有结果。</p>';
   const selected = results.querySelector('[aria-current="true"]');
   if (selected) {
@@ -168,7 +241,7 @@ function renderContent() {
   context.hidden = !state.selected;
   if (!state.selected) {
     const messages = {
-      bank: "试着缩短关键词，或清除题型和考点筛选。",
+      bank: "试着缩短关键词，或恢复全部题库、全部题型并清除考点筛选。",
       wrong: "做错的题会自动收录到这里。也可以清除筛选查看已有错题。",
       saved: "点击题目右上角的“收藏”，就能在这里集中复习。",
       topics: "试着缩短关键词，或选择全部专题。"
@@ -201,6 +274,7 @@ function link(url) {
 function renderQuestion(record) {
   const key = canonical(record);
   const saved = Boolean(progress.saved[key]);
+  const counts = answerStats[record.id];
   const choices = Object.entries(record.options).map(([letter, label]) => {
     const picked = state.picks.has(letter);
     const css = state.reveal && record.key
@@ -223,6 +297,7 @@ function renderQuestion(record) {
     (progress.done[key] ? '<span class="done">已做</span>' : '') +
     '</div><button class="outline" data-action="saved" aria-pressed="' + saved + '">' + (saved ? "已收藏" : "收藏") +
     '</button></div><h2>' + esc(record.text) + '</h2>' +
+    (showAttemptStats() ? '<p class="meta attempt-detail">平台作答 · ' + (counts ? formatAttempts(counts) : '暂无作答明细') + '</p>' : '') +
     (choices || '<label class="fill-label">输入答案 <input class="fill" id="fill" value="' + esc(state.fill) + '" autocomplete="off"' +
       (state.reveal ? " readonly" : "") + '></label>') +
     (record.kind === "多选题" && !state.reveal ? '<p class="meta">可选择多个选项。</p>' : '') +
@@ -342,6 +417,7 @@ function activate(mode, tag = "", id = "") {
   state.selected = "";
   resetAnswer();
   for (const input of [search, kind, sort, chapter]) input.value = "";
+  if (id && bank.value && bankById.get(id) !== bank.value) bank.value = bankById.get(id);
   results.scrollTop = 0;
   filter(id);
   $("#random").disabled = state.items.length <= 1;
@@ -393,9 +469,11 @@ function resumePractice() {
   state.mode = ["bank", "wrong", "saved"].includes(last.mode) ? last.mode : "bank";
   state.filterTag = topics.has(last.tag) ? last.tag : "";
   search.value = last.query || "";
+  bank.value = last.bank || "";
   kind.value = last.kind || "";
   sort.value = last.sort || "";
-  merge.checked = last.merge !== false;
+  showVariants.checked = last.merge === false;
+  attemptStats.checked = last.showAttemptStats === true;
   filter(last.id);
   if (state.selected !== last.id) activate("bank", "", last.id);
 }
@@ -476,15 +554,20 @@ function action(name) {
 
 chapter.add(new Option("全部专题", ""));
 areas.forEach(([name], i) => chapter.add(new Option(name, i)));
-function changeFilter() {
+function changeFilter(event) {
   clearQuestionLink();
   results.scrollTop = 0;
-  filter();
+  const sortedOrderChanged = event.target === sort || (event.target === bank && sort.value !== "");
+  filter("", !sortedOrderChanged);
   $("#random").disabled = state.items.length <= 1;
 }
 search.addEventListener("input", changeFilter);
 knowledgeSearch.addEventListener("input", filterKnowledge);
-for (const control of [kind, sort, merge, chapter]) control.addEventListener("change", changeFilter);
+for (const control of [bank, kind, sort, showVariants, chapter]) control.addEventListener("change", changeFilter);
+attemptStats.addEventListener("change", () => {
+  rememberPosition();
+  render();
+});
 $("#open-notes").addEventListener("click", () => openNotes());
 $("#random").addEventListener("click", () => {
   const eligible = state.items.filter(id => id !== state.selected && records.get(id).key);
