@@ -14,11 +14,10 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.getElementById('theme-toggle');
-    const label = document.getElementById('theme-label');
 
     function update() {
       toggle.setAttribute('aria-pressed', String(theme === 'light'));
-      label.textContent = theme === 'dark' ? '浅色模式' : '深色模式';
+      toggle.title = theme === 'dark' ? '切换至浅色模式' : '切换至深色模式';
     }
 
     update();

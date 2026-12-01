@@ -166,8 +166,9 @@ dialog::backdrop { background: var(--backdrop); }
   .telemetry dl div:nth-child(4) { border-left: 0; }
 }
 @media (max-width: 440px) {
-  .scene-controls select { max-width: 100%; }
-  .scene-controls label { width: 100%; }
+  .scene-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; }
+  .scene-controls select { grid-area: 2 / 1 / 3 / -1; width: 100%; min-width: 0; }
+  .scene-controls #settings { grid-area: 1 / 2; }
   .view-heading { padding-inline: 10px; }
   .gesture { margin-left: 0; width: 100%; }
   .telemetry dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }

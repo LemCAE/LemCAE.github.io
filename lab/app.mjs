@@ -55,7 +55,7 @@ function mount(view, moveFocus = true) {
 
 function setTheme(theme) {
   html.dataset.theme = theme;
-  themeButton.textContent = theme === 'dark' ? '浅色模式' : '深色模式';
+  themeButton.title = theme === 'dark' ? '切换至浅色模式' : '切换至深色模式';
   themeButton.setAttribute('aria-pressed', String(theme === 'light'));
 }
 

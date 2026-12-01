@@ -13,9 +13,9 @@
         ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     } catch {}
   </script>
-  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/home.css?v=2">
   <link rel="stylesheet" href="./lab.css">
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./app.mjs?v=2"></script>
 </head>
 <body>
   <div class="page-shell lab-shell">
@@ -26,8 +26,8 @@
       </a>
       <nav class="topbar-actions" aria-label="研究中心">
         <a class="icon-btn" href="./">测试大厅</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅色主题">浅色模式</button>
       </nav>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题"></button>
     </header>
     <main id="lab" aria-busy="true">
       <p class="card" role="status">正在读取测试档案…</p>

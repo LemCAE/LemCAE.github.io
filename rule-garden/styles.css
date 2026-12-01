@@ -60,7 +60,11 @@ footer { padding: 17px 0 32px; color: var(--text-secondary); font-size: .875rem;
 }
 @media (max-width: 460px) {
   #field { height: 315px; }
-  .bar, .stats div { padding-inline: 8px; }
+  .bar { padding-inline: 8px; }
+  .toolbar .group { gap: 4px; }
+  .toolbar button { padding-inline: 6px; }
+  .stats div { padding-inline: 6px; }
+  .stats dt { font-size: .8125rem; }
   .speed { width: 100%; margin: 2px 0 0; }
   .speed input { flex: 1; }
   aside { display: block; }

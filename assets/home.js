@@ -4,7 +4,6 @@
   const siteRoot = new URL('../', document.currentScript.src);
   const html = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
-  const themeLabel = document.getElementById('theme-label');
   const filterBar = document.getElementById('filter-pills');
   const projectList = document.getElementById('project-list');
   const toolList = document.getElementById('tool-list');
@@ -26,10 +25,8 @@
     } catch (err) {
       console.warn('Failed to save the theme:', err);
     }
-    if (themeLabel) {
-      themeLabel.textContent = theme === 'dark' ? '浅色模式' : '深色模式';
-    }
     if (themeBtn) {
+      themeBtn.title = theme === 'dark' ? '切换至浅色模式' : '切换至深色模式';
       themeBtn.setAttribute('aria-pressed', String(theme === 'light'));
     }
   }

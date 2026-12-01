@@ -1,4 +1,4 @@
-@import url("./site-theme.css");
+@import url("./site-theme.css?v=2");
 
 html {
   scroll-behavior: smooth;

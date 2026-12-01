@@ -136,7 +136,6 @@
 @media (max-width: 600px) {
   .project-page { --project-width: calc(100% - 24px); }
   .project-page .topbar { padding-top: 14px; margin-bottom: 12px; }
-  .project-page .topbar .icon-btn { min-height: 44px; }
   .project-panel, :where(.project-page) .pane, .project-masthead { border-radius: var(--radius-md); }
   .project-masthead { margin-bottom: 12px; }
 }

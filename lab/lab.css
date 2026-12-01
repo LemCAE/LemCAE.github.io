@@ -630,7 +630,6 @@ html[data-theme="light"] #lab [data-test-theme] {
 
 @media (max-width: 380px) {
   .lab-shell { padding-inline: 10px; }
-  .lab-shell .topbar { flex-wrap: wrap; }
   .report-fields { grid-template-columns: minmax(0, 1fr); }
 }
 

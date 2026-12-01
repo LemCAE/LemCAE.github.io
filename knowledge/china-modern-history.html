@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="../img/favicon.ico">
   <title>中国近现代史纲要复习台</title>
-  <script src="../assets/project-theme.js"></script>
-  <link rel="stylesheet" href="../assets/site-theme.css">
+  <script src="../assets/project-theme.js?v=2"></script>
+  <link rel="stylesheet" href="../assets/site-theme.css?v=2">
   <link rel="stylesheet" href="../assets/project-page.css">
   <style>
 h1, h2, h3, p { margin: 0; }
@@ -33,10 +33,17 @@ a { color: var(--project-accent); text-underline-offset: .22em; }
 }
 .muted { color: var(--text-secondary); font-size: .85rem; }
 
-.toolbar { padding: 9px 12px; }
-.toolbar-inner { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1rem; }
+.toolbar { container: toolbar / inline-size; padding: 9px 12px; }
+.toolbar-inner {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 25rem);
+  justify-content: space-between;
+  align-items: center;
+  gap: .45rem 1rem;
+}
+.tabs { flex-wrap: nowrap; }
 .search {
-  flex: 0 1 25rem;
+  min-width: 0;
   position: relative;
   display: flex;
   align-items: center;
@@ -62,6 +69,7 @@ a { color: var(--project-accent); text-underline-offset: .22em; }
 }
 .search input {
   width: 100%;
+  min-width: 0;
   min-height: 2.65rem;
   padding: .5rem 2.6rem .5rem 2.3rem;
   border: 1px solid var(--control-border);
@@ -272,12 +280,17 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
   .reader { grid-column: 2; grid-row: 1 / span 2; }
   .study { grid-column: 1; }
 }
+@container toolbar (max-width: 38rem) {
+  .toolbar-inner { grid-template-columns: minmax(0, 1fr); }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
+  .tabs button { min-height: 2.75rem; padding-inline: .125rem; font-size: .875rem; }
+}
+@container toolbar (max-width: 16rem) {
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .toolbar { padding: .45rem; }
-  .toolbar-inner { display: grid; gap: .45rem; }
-  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
-  .tabs button { min-height: 2.75rem; padding-inline: .25rem; white-space: normal; }
-  .search input { min-height: 2.75rem; padding-right: .8rem; font-size: 1rem; }
+  .search input { min-height: 2.75rem; padding-right: .45rem; font-size: 1rem; }
   .search input:has(+ .clear-search:not([hidden])) { padding-right: 3rem; }
   .clear-search { right: 0; width: 2.75rem; height: 2.75rem; }
   .clear-search:focus-visible { outline-offset: -3px; }
@@ -316,7 +329,7 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
   .markdown td:nth-child(-n+3), .markdown th { white-space: normal; }
 }
 @media (max-width: 760px) and (min-height: 500px) {
-  html { scroll-padding-top: 6.6rem; }
+  html { scroll-padding-top: var(--toolbar-height, 6.6rem); }
   .toolbar { position: sticky; z-index: 1; top: 0; }
 }
 </style>
@@ -328,13 +341,7 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
       <span class="brand-dot" aria-hidden="true"></span>
       <span>lemcae.github.io/<wbr>knowledge</span>
     </a>
-    <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-      <span id="theme-label">浅色模式</span>
-    </button>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题"></button>
   </header>
   <div class="toolbar project-shell project-panel">
     <div class="toolbar-inner">
@@ -347,7 +354,7 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
       <div class="search">
         <label class="sr-only" for="search">搜索全部知识点</label>
         <span class="search-symbol" aria-hidden="true"></span>
-        <input type="search" id="search" placeholder="搜索知识点，如 洋务运动" autocomplete="off" maxlength="80">
+        <input type="search" id="search" placeholder="搜索知识点，如洋务运动" autocomplete="off" maxlength="80">
         <button id="clear-search" class="clear-search" type="button" aria-label="清空搜索" hidden>×</button>
       </div>
     </div>
@@ -382,7 +389,7 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
   </div>
   <p id="announcement" class="sr-only" aria-live="polite"></p>
   <noscript><p class="project-shell">请启用 JavaScript 后打开复习台。</p></noscript>
-  <script src="china-modern-history/knowledge.js"></script>
+  <script src="china-modern-history/knowledge.js?v=2"></script>
   <script>"use strict";
 
 if (typeof chinaModernHistoryData === "undefined") {
@@ -411,6 +418,10 @@ const toolbar = document.querySelector(".toolbar");
 const search = document.querySelector("#search");
 const clearSearch = document.querySelector("#clear-search");
 const announcement = document.querySelector("#announcement");
+
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--toolbar-height", `${toolbar.offsetHeight}px`);
+}).observe(toolbar);
 const storageNote = document.querySelector("#storage-note");
 const mobileLayout = matchMedia("(max-width: 760px)");
 const storageKey = "modern-china-review:1";
