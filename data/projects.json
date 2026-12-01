@@ -1,14 +1,11 @@
 {
-  "projects": [
+  "tools": [
     {
       "id": "ip-lookup",
       "title": "IP 地址定位",
       "subtitle": "公网归属地与局域网识别",
       "description": "输入 IPv4 或 IPv6，查询公网地址的大致归属地。常见私有、回环和链路本地地址会直接标出用途与地址段。",
       "url": "./ip-lookup/",
-      "tag": "小工具",
-      "year": "2026",
-      "featured": false,
       "accent": "cyan",
       "highlights": ["IPv4 / IPv6", "私有地址识别"]
     },
@@ -18,9 +15,6 @@
       "subtitle": "从 IP 和前缀长度计算网段",
       "description": "输入 IPv4 或 IPv6 CIDR，查看网络前缀、地址范围和总量。IPv4 还可查看子网掩码及可用主机范围。",
       "url": "./tools/cidr/",
-      "tag": "小工具",
-      "year": "2026",
-      "featured": false,
       "accent": "cyan",
       "highlights": ["IPv4 / IPv6", "CIDR 范围"]
     },
@@ -30,9 +24,6 @@
       "subtitle": "时间戳和日期时间双向换算",
       "description": "在 Unix 秒、毫秒和日期时间之间转换，对照 UTC 与东八区时间，也可直接读取当前时间。",
       "url": "./tools/timestamp/",
-      "tag": "小工具",
-      "year": "2026",
-      "featured": false,
       "accent": "amber",
       "highlights": ["秒 / 毫秒", "UTC / 东八区"]
     },
@@ -42,19 +33,18 @@
       "subtitle": "整理、压缩和校验 JSON",
       "description": "粘贴 JSON 后选择缩进或压缩，检查语法并复制结果。数字、字符串和键的原始写法会保留。",
       "url": "./tools/json-format/",
-      "tag": "小工具",
-      "year": "2026",
-      "featured": false,
       "accent": "emerald",
       "highlights": ["格式化 / 压缩", "语法校验"]
-    },
+    }
+  ],
+  "projects": [
     {
       "id": "rule-garden",
       "title": "Rule Garden · 规则花园",
       "subtitle": "二维元胞自动机实验室",
       "description": "在培养皿上绘制细胞，切换规则和边界，观察稳定结构、振荡器和滑翔机。可复用随机种子，也可保存和交换图案。",
       "url": "./rule-garden/",
-      "tag": "科学模拟",
+      "tag": "模拟游戏",
       "year": "2026",
       "featured": false,
       "accent": "emerald",
@@ -66,7 +56,7 @@
       "subtitle": "城市道路与信号配时沙盒",
       "description": "铺设单向或双向道路，调整信号与出行需求，观察车辆寻路、排队和拥堵。在高峰、瓶颈及拥堵挑战中比较方案。",
       "url": "./city-traffic/",
-      "tag": "科学模拟",
+      "tag": "模拟游戏",
       "year": "2026",
       "featured": false,
       "accent": "amber",
@@ -78,7 +68,7 @@
       "subtitle": "二维牛顿引力模拟器",
       "description": "设置天体的质量、初始位置和速度，观察引力系统如何演化。可直接运行双星、恒星与行星及三体八字轨道，并查看能量、动量和质心。",
       "url": "./pocket-universe/",
-      "tag": "科学模拟",
+      "tag": "模拟游戏",
       "year": "2026",
       "featured": false,
       "accent": "cyan",

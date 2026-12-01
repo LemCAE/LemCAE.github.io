@@ -1,23 +1,41 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在规则花园画下初始图案，自定生存与诞生条件，观察二维元胞自动机的演化。">
   <title>Rule Garden · 规则花园 | LemCAE</title>
   <link rel="icon" href="../img/favicon.ico">
+  <script src="../assets/project-theme.js"></script>
+  <link rel="stylesheet" href="../assets/site-theme.css">
+  <link rel="stylesheet" href="../assets/project-page.css">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/main.mjs"></script>
 </head>
-<body>
-  <main>
-    <header class="masthead">
-      <div class="topline"><a href="../">LemCAE</a><span>二维元胞自动机实验室</span></div>
-      <h1>Rule Garden <span>规则花园</span></h1>
-      <p>Give simple rules a world to grow.</p>
+<body class="project-page" data-project-accent="emerald">
+  <header class="topbar project-shell">
+    <a class="brand" href="../" aria-label="返回 LemCAE 首页">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>lemcae.github.io/<wbr>rule-garden</span>
+    </a>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span id="theme-label">浅色模式</span>
+    </button>
+  </header>
+  <main class="project-shell">
+    <header class="masthead project-masthead">
+      <div>
+        <h1 class="project-heading">Rule Garden <span>规则花园</span></h1>
+        <p class="project-subtitle">Give simple rules a world to grow.</p>
+      </div>
+      <span class="masthead-label">二维元胞自动机实验室</span>
     </header>
     <div class="workbench">
-      <section class="observation" aria-label="培养皿">
+      <section class="observation project-panel" aria-label="培养皿">
         <div class="bar view-head"><h2>培养皿</h2><span id="state" class="state">已暂停</span><span id="field-size"></span></div>
         <canvas id="field" tabindex="0" aria-label="细胞网格。方向键移动光标，空格应用当前工具。"></canvas>
         <div class="bar toolbar" aria-label="绘图工具">
@@ -44,7 +62,7 @@
           <canvas id="chart" role="img" aria-label="活细胞数量变化曲线"></canvas>
         </section>
       </section>
-      <aside aria-label="实验设置">
+      <aside class="project-panel" aria-label="实验设置">
         <section class="settings">
           <h2>生长规则</h2>
           <label class="field">预设<select id="preset"></select></label>

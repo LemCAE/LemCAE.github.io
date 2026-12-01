@@ -1,6 +1,6 @@
 import { Clock, parseRule, randomSource, rules, World } from "./model.mjs";
 import { patterns, stamp, starter } from "./patterns.mjs";
-import { GardenView, plot } from "./view.mjs";
+import { drawPatternPreview, GardenView, plot } from "./view.mjs";
 
 const $ = id => document.getElementById(id);
 const canvas = $("field");
@@ -262,7 +262,7 @@ $("random").onclick = () => {
   notice("已按种子和密度生成图案。");
 };
 
-for (const item of patterns) {
+const previews = patterns.map(item => {
   const button = document.createElement("button");
   button.dataset.pattern = item.name;
   button.setAttribute("aria-pressed", "false");
@@ -270,12 +270,7 @@ for (const item of patterns) {
   preview.width = 192;
   preview.height = 58;
   preview.setAttribute("aria-hidden", "true");
-  const ctx = preview.getContext("2d");
-  const size = Math.min(8, 184 / item.width, 54 / item.height);
-  const left = (192 - item.width * size) / 2;
-  const top = (58 - item.height * size) / 2;
-  ctx.fillStyle = "#305c3f";
-  for (const [x, y] of item.live) ctx.fillRect(left + x * size, top + y * size, size - .6, size - .6);
+  drawPatternPreview(preview, item);
   const name = document.createElement("span");
   name.textContent = item.name;
   const behavior = document.createElement("small");
@@ -289,7 +284,8 @@ for (const item of patterns) {
     }
   };
   $("patterns").append(button);
-}
+  return preview;
+});
 
 $("save").onclick = () => {
   try {
@@ -331,6 +327,11 @@ $("file").onchange = async event => {
   }
 };
 document.addEventListener("visibilitychange", () => { if (document.hidden) clock.pause(); });
+document.addEventListener("lemcae-theme-change", () => {
+  renderField();
+  plot($("chart"), history);
+  previews.forEach((preview, index) => drawPatternPreview(preview, patterns[index]));
+});
 const observer = new ResizeObserver(() => { renderField(); plot($("chart"), history); });
 observer.observe(canvas);
 observer.observe($("chart"));

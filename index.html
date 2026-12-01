@@ -34,12 +34,6 @@
         <span>lemcae.github.io</span>
       </a>
       <div class="topbar-actions">
-        <a class="icon-btn" href="./notes/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-          </svg>
-          <span>笔记专栏</span>
-        </a>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
@@ -121,14 +115,20 @@
         </div>
       </section>
 
-      <!-- 4. 作品筛选栏 -->
-      <section class="card section-bar span-4" aria-label="作品与小网页筛选">
-        <div class="section-title">
-          <h2>小网页 &amp; 作品集</h2>
-          <span>点击卡片直接体验</span>
-        </div>
-        <div class="filter-pills" id="filter-pills" role="group" aria-label="按标签筛选"></div>
-      </section>
+      <!-- 4. 小工具入口与作品筛选 -->
+      <div class="showcase-header span-4">
+        <a class="card card-interactive tools-entry" href="./tools/" aria-labelledby="tools-entry-title">
+          <h2 id="tools-entry-title">小工具</h2>
+          <p>IP 定位、子网计算、时间戳转换与 JSON 格式化</p>
+        </a>
+        <section class="card section-bar" aria-label="作品与小网页筛选">
+          <div class="section-title">
+            <h2>小网页 &amp; 作品集</h2>
+            <span>点击卡片直接体验</span>
+          </div>
+          <div class="filter-pills" id="filter-pills" role="group" aria-label="按标签筛选"></div>
+        </section>
+      </div>
 
       <div class="project-list span-4" id="project-list"></div>
 

@@ -1,23 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在城市交通规划局铺设道路、设置交通信号和出行需求，观察真实模型推演出的排队和拥堵。">
   <title>City Traffic Planning Office · 城市交通规划局 | LemCAE</title>
   <link rel="icon" href="../img/favicon.ico">
+  <script src="../assets/project-theme.js"></script>
+  <link rel="stylesheet" href="../assets/site-theme.css">
+  <link rel="stylesheet" href="../assets/project-page.css">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/main.mjs"></script>
 </head>
-<body>
-  <main>
-    <header class="masthead">
-      <div class="heading"><a class="home" href="../">LemCAE</a><h1>城市交通规划局</h1><p>City Traffic Planning Office</p></div>
+<body class="project-page" data-project-accent="amber">
+  <header class="topbar project-shell">
+    <a class="brand" href="../" aria-label="返回 LemCAE 首页">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>lemcae.github.io/<wbr>city-traffic</span>
+    </a>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span id="theme-label">浅色模式</span>
+    </button>
+  </header>
+  <main class="project-shell">
+    <header class="masthead project-masthead">
+      <div><h1 class="project-heading">城市交通规划局</h1><p class="project-subtitle">City Traffic Planning Office</p></div>
       <div class="brief"><p>Design the roads. Control the flow.</p><label for="scenario">模拟场景</label><select id="scenario"></select></div>
     </header>
-    <div class="scene-brief"><p id="brief"></p><output id="objective"></output></div>
+    <div class="scene-brief project-panel"><p id="brief"></p><output id="objective"></output></div>
     <div class="workspace">
-      <section class="board" aria-label="交通地图工作台">
+      <section class="board project-panel" aria-label="交通地图工作台">
         <div class="transport">
           <div class="tools"><button id="play" class="primary">开始</button><button id="step">单步</button><button id="reset">重置</button></div>
           <label class="time-rate">播放倍速<select id="playback"><option value="1">1×</option><option value="4">4×</option><option value="8" selected>8×</option><option value="16">16×</option><option value="30">30×</option></select></label>
@@ -49,7 +65,7 @@
           <canvas id="chart" role="img" aria-label="最近 180 个模拟秒的吞吐量趋势"></canvas>
         </section>
       </section>
-      <aside aria-label="地图操作与出行需求">
+      <aside class="project-panel" aria-label="地图操作与出行需求">
         <section class="inspector" id="inspector">
           <h2 id="editor-title">道路编辑</h2>
           <p class="hint" id="editor-hint"></p>

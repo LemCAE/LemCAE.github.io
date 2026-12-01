@@ -1,19 +1,45 @@
 <!doctype html>
-<html lang="zh-CN">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>党课题库复习台</title>
-<link rel="stylesheet" href="party-study/style.css">
-<header><div class="shell"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>党课题库复习台</h1></div><button class="outline" id="open-notes">速背笔记</button></div></header>
-<div class="navigation"><nav class="shell" aria-label="复习方式">
-<button data-mode="bank" aria-pressed="true">查题与练习</button><button data-mode="topics" aria-pressed="false">考点目录</button>
-<button data-mode="knowledge" aria-pressed="false" aria-controls="knowledge-view">知识点</button>
-<button data-mode="wrong" aria-pressed="false">错题本 <span id="wrong-count"></span></button><button data-mode="saved" aria-pressed="false">收藏 <span id="saved-count"></span></button>
-<span class="meta study-count" id="study-count" aria-live="polite"></span>
-</nav></div>
-<main class="shell">
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>党课题库复习台</title>
+  <link rel="icon" href="../img/favicon.ico">
+  <script src="../assets/project-theme.js"></script>
+  <link rel="stylesheet" href="../assets/site-theme.css">
+  <link rel="stylesheet" href="../assets/project-page.css">
+  <link rel="stylesheet" href="party-study/style.css">
+</head>
+<body class="project-page" data-project-accent="amber">
+  <header class="topbar project-shell">
+    <a class="brand" href="../" aria-label="返回 LemCAE 首页">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>lemcae.github.io/<wbr>knowledge</span>
+    </a>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深浅色主题">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span id="theme-label">浅色模式</span>
+    </button>
+  </header>
+  <div class="navigation project-shell project-panel">
+    <nav class="project-tabs" aria-label="复习方式">
+      <button data-mode="bank" aria-pressed="true">查题与练习</button>
+      <button data-mode="topics" aria-pressed="false">考点目录</button>
+      <button data-mode="knowledge" aria-pressed="false" aria-controls="knowledge-view">知识点</button>
+      <button data-mode="wrong" aria-pressed="false">错题本 <span id="wrong-count"></span></button>
+      <button data-mode="saved" aria-pressed="false">收藏 <span id="saved-count"></span></button>
+    </nav>
+    <div class="navigation-actions">
+      <button type="button" class="icon-btn" id="open-notes">速背笔记</button>
+      <span class="meta study-count" id="study-count" aria-live="polite"></span>
+    </div>
+  </div>
+<main class="project-shell">
 <div id="practice-view">
-<div class="toolbar">
+<div class="toolbar project-panel">
 <label class="search"><span id="search-label">搜索题干或考点</span><input id="search" type="search" autocomplete="off" placeholder="例如 七届二中、科学发展观"></label>
 <label id="topic-chapter" hidden>专题<select id="chapter"></select></label>
 <label class="question-filter">题库<select id="bank"><option value="">全部题库</option><option value="legacy">旧题库</option><option value="current">本次题库</option></select></label>
@@ -34,9 +60,10 @@
 <section id="knowledge-view" class="knowledge-layout" aria-label="知识点" hidden></section>
 <p id="storage-alert" class="meta" hidden>浏览器限制了网页存储。此次进度、错题和收藏仅保留到此页面关闭。</p>
 </main>
-<dialog id="notes" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">复习笔记</h2><form method="dialog"><button class="outline">关闭</button></form></div><article></article></dialog>
+<dialog class="project-panel" id="notes" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">复习笔记</h2><form method="dialog"><button class="outline">关闭</button></form></div><article></article></dialog>
 <script defer src="party-study/questions-legacy.js"></script>
 <script defer src="party-study/questions-current.js"></script>
 <script defer src="party-study/knowledge.js"></script>
 <script defer src="party-study/app.js"></script>
+</body>
 </html>

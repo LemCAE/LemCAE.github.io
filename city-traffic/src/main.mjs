@@ -379,6 +379,10 @@ canvas.addEventListener("keydown", event => {
 canvas.addEventListener("blur", () => { state.cursor = null; render(); });
 document.addEventListener("visibilitychange", () => clock.suspend());
 loadScene("sandbox");
+document.addEventListener("lemcae-theme-change", () => {
+  if (!running) render();
+  drawChart($("chart"), history);
+});
 const observer = new ResizeObserver(() => { render(); drawChart($("chart"), history); });
 observer.observe(canvas);
 observer.observe($("chart"));

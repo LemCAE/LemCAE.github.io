@@ -1,3 +1,22 @@
+const palettes = {
+  dark: { margin: '#0b0e14', field: '#131b23', grid: '#2a3947', live: '#34d399', cursor: '#fbbf24', preview: '#fbbf2488', label: '#9aa5b8' },
+  light: { margin: '#e6edf3', field: '#f8fafc', grid: '#cdd8df', live: '#047857', cursor: '#92400e', preview: '#92400e88', label: '#475569' }
+};
+
+function palette() {
+  return document.documentElement.dataset.theme === 'light' ? palettes.light : palettes.dark;
+}
+
+export function drawPatternPreview(canvas, pattern) {
+  const ctx = canvas.getContext('2d');
+  const size = Math.min(8, (canvas.width - 8) / pattern.width, (canvas.height - 4) / pattern.height);
+  const left = (canvas.width - pattern.width * size) / 2;
+  const top = (canvas.height - pattern.height * size) / 2;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = palette().live;
+  for (const [x, y] of pattern.live) ctx.fillRect(left + x * size, top + y * size, size - .6, size - .6);
+}
+
 export function canvasSize(canvas, context) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -67,20 +86,21 @@ export class GardenView {
 
   render(world, cursor, pattern) {
     const ctx = this.context;
+    const colors = palette();
     const { width, height } = canvasSize(this.canvas, ctx);
     const { x, y, cell } = this.layout(world);
     const firstCol = Math.max(0, Math.floor(-x / cell));
     const lastCol = Math.min(world.width, Math.ceil((width - x) / cell));
     const firstRow = Math.max(0, Math.floor(-y / cell));
     const lastRow = Math.min(world.height, Math.ceil((height - y) / cell));
-    ctx.fillStyle = "#e5ecda";
+    ctx.fillStyle = colors.margin;
     ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = "#f6f8ef";
+    ctx.fillStyle = colors.field;
     ctx.fillRect(x, y, world.width * cell, world.height * cell);
     if (cell >= 4) {
       ctx.beginPath();
       ctx.lineWidth = .6;
-      ctx.strokeStyle = "#dbe4d3";
+      ctx.strokeStyle = colors.grid;
       for (let col = firstCol; col <= lastCol; col++) {
         ctx.moveTo(x + col * cell, y);
         ctx.lineTo(x + col * cell, y + world.height * cell);
@@ -92,7 +112,7 @@ export class GardenView {
       ctx.stroke();
     }
     const gap = cell >= 5 ? Math.min(1, cell * .11) : 0;
-    ctx.fillStyle = "#305c3f";
+    ctx.fillStyle = colors.live;
     for (let row = firstRow; row < lastRow; row++) {
       for (let col = firstCol; col < lastCol; col++) {
         if (world.cells[row * world.width + col]) {
@@ -101,11 +121,11 @@ export class GardenView {
       }
     }
     if (!cursor) return;
-    ctx.strokeStyle = "#a3652d";
+    ctx.strokeStyle = colors.cursor;
     ctx.lineWidth = 1.5;
     ctx.strokeRect(x + cursor.x * cell, y + cursor.y * cell, cell, cell);
     if (!pattern) return;
-    ctx.fillStyle = "#a3652d88";
+    ctx.fillStyle = colors.preview;
     for (const [dx, dy] of pattern.live) {
       const col = world.wrap ? (cursor.x + dx) % world.width : cursor.x + dx;
       const row = world.wrap ? (cursor.y + dy) % world.height : cursor.y + dy;
@@ -117,17 +137,18 @@ export class GardenView {
 
 export function plot(canvas, samples) {
   const ctx = canvas.getContext("2d");
+  const colors = palette();
   const { width, height } = canvasSize(canvas, ctx);
   const high = Math.max(1, ...samples);
   const left = 39;
   const top = 12;
   const bottom = height - 14;
   ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "#546654";
+  ctx.fillStyle = colors.label;
   ctx.font = "11px system-ui";
   ctx.fillText(String(high), 0, top + 4);
   ctx.fillText("0", 0, bottom + 4);
-  ctx.strokeStyle = "#d1dcc8";
+  ctx.strokeStyle = colors.grid;
   for (const y of [top, bottom]) {
     ctx.beginPath();
     ctx.moveTo(left, y);
@@ -141,10 +162,10 @@ export function plot(canvas, samples) {
   ctx.beginPath();
   ctx.moveTo(...points[0]);
   for (const point of points.slice(1)) ctx.lineTo(...point);
-  ctx.strokeStyle = "#305c3f";
+  ctx.strokeStyle = colors.live;
   ctx.lineWidth = 1.5;
   ctx.stroke();
-  ctx.fillStyle = "#305c3f";
+  ctx.fillStyle = colors.live;
   ctx.beginPath();
   ctx.arc(...points.at(-1), 2.5, 0, Math.PI * 2);
   ctx.fill();

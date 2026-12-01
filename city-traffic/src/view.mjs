@@ -1,6 +1,22 @@
 import { COLS, ROWS, adjacent, coordinates, nodeId, signalPhase } from "./network.mjs";
 
-const colors = { clear: "#476f80", busy: "#b66b27", jam: "#a12f49", blue: "#234f78" };
+const congestionColors = { clear: "#476f80", busy: "#b66b27", jam: "#a12f49" };
+const palettes = {
+  dark: {
+    land: "#0b0e14", park: "#142622", block: "#171e2b", river: "#17384f", riverLabel: "#a5d6ef",
+    curb: "#334155", roadbed: "#253144", node: "#7b9cac", emptyNode: "#64748b",
+    selection: "#7dd3fc", zoneLabel: "#d8ecf8", chartLabel: "#9aa5b8", chartGrid: "#334155", chartLine: "#fbbf24"
+  },
+  light: {
+    land: "#dce7e9", park: "#cbdcd7", block: "#e9eeeb", river: "#aacee0", riverLabel: "#315f7a",
+    curb: "#c3d2d9", roadbed: "#edf2f5", node: "#567988", emptyNode: "#79919f",
+    selection: "#144d86", zoneLabel: "#254862", chartLabel: "#475569", chartGrid: "#c9d6df", chartLine: "#92400e"
+  }
+};
+
+function palette() {
+  return document.documentElement.dataset.theme === "light" ? palettes.light : palettes.dark;
+}
 
 function setup(canvas, context) {
   const width = canvas.clientWidth;
@@ -140,15 +156,16 @@ export class CityView {
 
   render(sim, state, progress = 1) {
     const ctx = this.ctx;
+    const colors = palette();
     const { width, height } = setup(this.canvas, ctx);
     const { step, project } = this.geometry();
-    ctx.fillStyle = "#dce7e9";
+    ctx.fillStyle = colors.land;
     ctx.fillRect(0, 0, width, height);
     const p = (x, y) => project({ x, y });
     for (let row = 0; row < ROWS - 1; row++) {
       for (let col = 0; col < COLS - 1; col++) {
         const [x, y] = p(col + .16, row + .16);
-        ctx.fillStyle = (row * 7 + col) % 4 === 0 ? "#cbdcd7" : "#e9eeeb";
+        ctx.fillStyle = (row * 7 + col) % 4 === 0 ? colors.park : colors.block;
         ctx.fillRect(x, y, step * .68, step * .68);
       }
     }
@@ -158,11 +175,11 @@ export class CityView {
     ctx.bezierCurveTo(...p(4.4, 6.9), ...p(4.7, 6.9), ...p(4.85, 6.85));
     ctx.bezierCurveTo(...p(5.7, 3.9), ...p(5.05, 1.8), ...p(4.95, -.85));
     ctx.closePath();
-    ctx.fillStyle = "#aacee0";
+    ctx.fillStyle = colors.river;
     ctx.fill();
     if (step > 44) {
       ctx.font = "12px system-ui";
-      ctx.fillStyle = "#315f7a";
+      ctx.fillStyle = colors.riverLabel;
       ctx.fillText("滨河", ...p(4.51, .4));
     }
 
@@ -176,15 +193,15 @@ export class CityView {
       connected.add(edge.to);
       const [x1, y1] = project(coordinates(edge.from));
       const [x2, y2] = project(coordinates(edge.to));
-      line(ctx, x1, y1, x2, y2, Math.max(6, step * .28), "#c3d2d9");
-      line(ctx, x1, y1, x2, y2, Math.max(3, step * .21), "#edf2f5");
+      line(ctx, x1, y1, x2, y2, Math.max(6, step * .28), colors.curb);
+      line(ctx, x1, y1, x2, y2, Math.max(3, step * .21), colors.roadbed);
     }
     for (const lane of sim.lanes.values()) {
       const { edge, congestion } = lane;
       const points = lanePoints(edge);
       const [x1, y1] = p(points.x, points.y);
       const [x2, y2] = p(points.x + points.dx * points.length, points.y + points.dy * points.length);
-      const color = congestion >= .64 ? colors.jam : congestion >= .29 ? colors.busy : colors.clear;
+      const color = congestion >= .64 ? congestionColors.jam : congestion >= .29 ? congestionColors.busy : congestionColors.clear;
       line(ctx, x1, y1, x2, y2, Math.max(2, step * .10), color);
       if (!sim.network.nodes.get(edge.to).outgoing.has(edge.from)) {
         const [mx, my] = p(points.x + points.dx * .45, points.y + points.dy * .45);
@@ -205,18 +222,18 @@ export class CityView {
       const [x1, y1] = project(coordinates(state.road[0]));
       const [x2, y2] = project(coordinates(state.road[1]));
       ctx.setLineDash([4, 4]);
-      line(ctx, x1, y1, x2, y2, 1.7, "#144d86");
+      line(ctx, x1, y1, x2, y2, 1.7, colors.selection);
       ctx.setLineDash([]);
     }
     for (let id = 0; id < COLS * ROWS; id++) {
       const node = sim.network.nodes.get(id);
       const [x, y] = project(coordinates(id));
       if (!node) {
-        if (state.tool === "road") disk(ctx, x, y, 2, "#79919f");
+        if (state.tool === "road") disk(ctx, x, y, 2, colors.emptyNode);
         continue;
       }
-      if (connected.has(id)) disk(ctx, x, y, Math.max(2.6, step * .085), "#567988");
-      else disk(ctx, x, y, 2, "#79919f");
+      if (connected.has(id)) disk(ctx, x, y, Math.max(2.6, step * .085), colors.node);
+      else disk(ctx, x, y, 2, colors.emptyNode);
       if (node.zone) {
         const radius = Math.max(3.5, Math.min(5.2, step * .10));
         ctx.save();
@@ -232,9 +249,9 @@ export class CityView {
           const left = Math.max(3, Math.min(width - size - 5, x - size / 2));
           const top = y - 12;
           ctx.lineWidth = 3;
-          ctx.strokeStyle = "#eef4f5";
+          ctx.strokeStyle = colors.land;
           ctx.strokeText(label, left, top);
-          ctx.fillStyle = "#254862";
+          ctx.fillStyle = colors.zoneLabel;
           ctx.fillText(label, left, top);
         }
       }
@@ -276,7 +293,7 @@ export class CityView {
       ctx.beginPath();
       ctx.arc(x, y, Math.max(5, step * .12), 0, Math.PI * 2);
       ctx.lineWidth = 1.6;
-      ctx.strokeStyle = "#144d86";
+      ctx.strokeStyle = colors.selection;
       ctx.stroke();
     }
   }
@@ -284,6 +301,7 @@ export class CityView {
 
 export function drawChart(canvas, history) {
   const ctx = canvas.getContext("2d");
+  const colors = palette();
   const { width, height } = setup(canvas, ctx);
   ctx.clearRect(0, 0, width, height);
   const high = Math.max(10, Math.ceil(Math.max(...history) / 10) * 10);
@@ -291,10 +309,10 @@ export function drawChart(canvas, history) {
   const bottom = height - 18;
   const top = 10;
   ctx.font = "11px system-ui";
-  ctx.fillStyle = "#465f71";
+  ctx.fillStyle = colors.chartLabel;
   for (const [label, y] of [[high, top], [0, bottom]]) {
     ctx.fillText(String(label), 2, y + 3);
-    line(ctx, left, y, width - 2, y, 1, "#c9d6df");
+    line(ctx, left, y, width - 2, y, 1, colors.chartGrid);
   }
   const positions = history.map((sample, i) => [
     left + i * (width - 2 - left) / Math.max(1, history.length - 1),
@@ -303,8 +321,8 @@ export function drawChart(canvas, history) {
   ctx.beginPath();
   ctx.moveTo(...positions[0]);
   for (const point of positions.slice(1)) ctx.lineTo(...point);
-  ctx.strokeStyle = colors.blue;
+  ctx.strokeStyle = colors.chartLine;
   ctx.lineWidth = 2;
   ctx.stroke();
-  disk(ctx, ...positions.at(-1), 2.5, colors.blue);
+  disk(ctx, ...positions.at(-1), 2.5, colors.chartLine);
 }

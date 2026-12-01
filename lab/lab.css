@@ -618,7 +618,6 @@ html[data-theme="light"] #lab [data-test-theme] {
   .lab-shell .topbar { gap: 9px; }
   .lab-shell .topbar-actions { gap: 5px; }
   .lab-shell .topbar-actions .icon-btn { padding-inline: 8px; }
-  .lab-shell .brand { gap: 5px; font-size: .78rem; }
   .lab-test-card,
   .lab-intro,
   .certificate-main,

@@ -1,11 +1,13 @@
 (() => {
   const THEME_KEY = 'lemcae-theme';
   const LUCK_SEED_KEY = 'lemcae-luck-seed';
+  const siteRoot = new URL('../', document.currentScript.src);
   const html = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
   const filterBar = document.getElementById('filter-pills');
   const projectList = document.getElementById('project-list');
+  const toolList = document.getElementById('tool-list');
   const notesMount = document.getElementById('note-list');
   const projectCountEl = document.getElementById('project-count');
   const noteCountEl = document.getElementById('note-count');
@@ -99,27 +101,30 @@
     return svg;
   }
 
-  function createProjectCard(project) {
+  function createProjectCard(project, headingTag) {
     const card = document.createElement('a');
-    card.href = project.url;
+    card.href = new URL(project.url, siteRoot);
     card.className = `card card-interactive project-card${project.featured ? ' project-card-featured' : ''}`;
     card.dataset.accent = project.accent || 'emerald';
 
-    const top = document.createElement('div');
-    top.className = 'project-top';
+    if (project.tag || project.year) {
+      const top = document.createElement('div');
+      top.className = 'project-top';
 
-    const badge = document.createElement('span');
-    badge.className = 'tag-badge';
-    badge.textContent = project.tag || '实验';
+      const badge = document.createElement('span');
+      badge.className = 'tag-badge';
+      badge.textContent = project.tag || '实验';
 
-    const year = document.createElement('span');
-    year.className = 'project-year';
-    year.textContent = project.year || '';
+      const year = document.createElement('span');
+      year.className = 'project-year';
+      year.textContent = project.year || '';
 
-    top.append(badge, year);
+      top.append(badge, year);
+      card.appendChild(top);
+    }
 
     const body = document.createElement('div');
-    const title = document.createElement('h3');
+    const title = document.createElement(headingTag);
     title.className = 'project-title';
     title.textContent = project.title;
 
@@ -150,8 +155,15 @@
     arrow.appendChild(createArrowIcon());
 
     bottom.append(highlights, arrow);
-    card.append(top, body, bottom);
+    card.append(body, bottom);
     return card;
+  }
+
+  function showListMessage(list, message) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = message;
+    list.replaceChildren(empty);
   }
 
   function renderProjects() {
@@ -162,14 +174,20 @@
       : allProjects.filter((item) => item.tag === activeTag);
 
     if (filtered.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-state';
-      empty.textContent = '这个分类下还没有小网页。';
-      projectList.replaceChildren(empty);
+      showListMessage(projectList, '这个分类下还没有小网页。');
       return;
     }
 
-    projectList.replaceChildren(...filtered.map(createProjectCard));
+    projectList.replaceChildren(...filtered.map((project) => createProjectCard(project, 'h3')));
+  }
+
+  function renderTools(tools) {
+    if (!toolList) return;
+    if (tools.length === 0) {
+      showListMessage(toolList, '暂未收录小工具。');
+      return;
+    }
+    toolList.replaceChildren(...tools.map((tool) => createProjectCard(tool, 'h2')));
   }
 
   function renderFilterPills() {
@@ -214,24 +232,26 @@
 
   async function loadManifest() {
     try {
-      const res = await fetch('./data/projects.json', { cache: 'no-cache' });
+      const res = await fetch(new URL('data/projects.json', siteRoot), { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       allProjects = Array.isArray(data.projects) ? data.projects : [];
+      const tools = Array.isArray(data.tools) ? data.tools : [];
       const notes = Array.isArray(data.notes) ? data.notes : [];
 
-      if (projectCountEl) projectCountEl.textContent = String(allProjects.length);
+      if (projectCountEl) projectCountEl.textContent = String(allProjects.length + tools.length);
       if (noteCountEl) noteCountEl.textContent = String(notes.length);
 
       renderFilterPills();
       renderProjects();
+      renderTools(tools);
       renderNotes(notes);
     } catch (err) {
       if (projectList) {
-        const fallback = document.createElement('div');
-        fallback.className = 'empty-state';
-        fallback.textContent = '暂时无法加载作品列表，请刷新页面重试。';
-        projectList.replaceChildren(fallback);
+        showListMessage(projectList, '暂时无法加载作品列表，请刷新页面重试。');
+      }
+      if (toolList) {
+        showListMessage(toolList, '暂时无法加载小工具列表，请刷新页面重试。');
       }
       console.error('Failed to load projects.json:', err);
     }
@@ -249,7 +269,7 @@
       updateDailyLuck(new Date());
     });
   }
-  if (projectList || notesMount) {
+  if (projectList || toolList || notesMount) {
     loadManifest();
   }
 })();

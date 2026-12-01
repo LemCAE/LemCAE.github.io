@@ -6,7 +6,9 @@
 
 - `index.html` / `about/` / `assets/`：极简 Bento 网格主页、关于页与深浅色主题切换
 - `notes/`：与主页同风格的 Markdown 笔记列表页（`notes/index.html`）、阅读器（`notes/view.html`）与文章源文件（`notes/posts/*.md`）
-- `data/projects.json`：首页与笔记页共享的数据清单
+- `data/projects.json`：作品、小工具和笔记的清单
+- `tools/`：小工具入口及子网计算、时间戳转换和 JSON 格式化页面
+- `ip-lookup/`：IP 地址定位页面，由小工具入口链接
 - `C-ppt/`：C 语言知识点复习交互式 Web 课件
 - `knowledge/`：中国近现代史纲要复习台、党课题库复习台等交互式学习网页
 - `lab/`：非正常人类研究中心、趣味人格测试大厅与通用引擎（[测试开发指南](lab/README.md)）
@@ -28,7 +30,7 @@
   "subtitle": "一句话副标题",
   "description": "简单介绍一下这个小网页怎么玩。",
   "url": "./toys/pixel-clock/",
-  "tag": "小工具",
+  "tag": "趣味实验",
   "year": "2026",
   "featured": false,
   "accent": "emerald",
@@ -39,6 +41,8 @@
 - `featured`: 设为 `true` 时在桌面端占据两列宽度。
 - `accent`: 可选 `emerald`、`cyan`、`amber`。
 - `tag`: 自动同步生成首页顶部的筛选标签。
+
+小工具登记在同一文件的 `tools` 数组中，会显示在 `/tools/`。`url` 从站点根目录开始填写，小工具条目可省略 `tag`、`year` 和 `featured`。
 
 ## 如何添加新的笔记
 
