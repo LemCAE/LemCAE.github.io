@@ -215,19 +215,75 @@ a { color: var(--project-accent); text-underline-offset: .22em; }
 .markdown tr:nth-child(even) { background: var(--surface-elevated); }
 .markdown td:nth-child(-n+3), .markdown th { white-space: nowrap; }
 
-.recall {
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--warning);
-  border-radius: var(--radius-md);
-  background: var(--amber-soft);
+.practice-summary {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .7rem;
-  flex-wrap: wrap;
-  padding: .85rem 1rem;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .62rem .85rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--project-tint);
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--text);
 }
-.recall + .markdown { margin-top: 1.1rem; }
+.practice-summary p { min-width: 0; flex: 1; }
+.practice-summary-tag {
+  flex: none;
+  padding: .08rem .42rem;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--project-accent);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.markdown.practice-mask [data-mask-item] {
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+.markdown.practice-mask :is(p, h2)[data-mask-item] {
+  padding: .28rem .55rem;
+  margin-inline: -.55rem;
+}
+.markdown.practice-mask h3[data-mask-item] {
+  border-radius: 0 6px 6px 0;
+  padding: .28rem .55rem .28rem .65rem;
+  margin-inline: 0;
+}
+.markdown.practice-mask li[data-mask-item] {
+  padding: .2rem .45rem;
+  margin-inline: -.45rem 0;
+}
+.markdown.practice-mask [data-mask-item]:focus:not(:focus-visible) {
+  outline: none;
+}
+.markdown.practice-mask [data-mask-item][data-masked="true"] {
+  background: var(--surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.markdown.practice-mask [data-mask-item][data-masked="true"]:hover,
+.markdown.practice-mask [data-mask-item][data-masked="true"]:focus-visible {
+  background: var(--project-tint);
+  box-shadow: inset 0 0 0 1px var(--control-border);
+}
+.markdown.practice-mask [data-mask-item][data-masked="true"] a {
+  pointer-events: none;
+}
+.markdown.practice-mask [data-mask-item] .mask-content {
+  transition: filter .2s ease, opacity .2s ease;
+}
+.markdown.practice-mask [data-mask-item][data-masked="true"] .mask-content {
+  filter: blur(6.5px);
+  opacity: .72;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+.markdown.practice-mask [data-mask-item][data-masked="false"]:hover {
+  background: var(--project-tint);
+}
 .reader-footer {
   display: flex;
   gap: .6rem;
@@ -509,7 +565,7 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
   </div>
   <p id="announcement" class="sr-only" aria-live="polite"></p>
   <noscript><p class="project-shell">请启用 JavaScript 后打开复习台。</p></noscript>
-  <script src="china-modern-history/knowledge.js?v=2"></script>
+  <script src="china-modern-history/knowledge.js?v=4"></script>
   <script src="china-modern-history/quizzes.js?v=1"></script>
   <script>"use strict";
 
@@ -608,6 +664,7 @@ const state = {
   mode: "topic",
   topic: topicById.get(record.last) ?? topics[0],
   revealed: false,
+  revealedItems: new Set(),
   anchor: "",
   savedOpen: false,
   quiz: quizById.get(quizRecord.last) ?? quizzes[0] ?? null,
@@ -616,6 +673,8 @@ const state = {
   quizFilter: "all",
   quizKind: "",
   quizStudyMode: false,
+  quizWrongShuffle: false,
+  quizWrongOrder: new Map(),
   quizPicks: new Set(),
   quizOutcome: "",
   quizReveal: false,
@@ -685,6 +744,7 @@ function applyRoute(moveFocus = false) {
     saveQuizProgress();
   }
   state.revealed = false;
+  state.revealedItems.clear();
   saveProgress();
   render();
   if (moveFocus) {
@@ -733,9 +793,19 @@ function reviewSequence() {
   return topics;
 }
 
+function reshuffleWrongOrder() {
+  state.quizWrongOrder.clear();
+  const ids = Object.keys(quizRecord.wrong);
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  ids.forEach((id, idx) => state.quizWrongOrder.set(id, idx));
+}
+
 function filteredQuizzes(overrideScope = state.quizScope, overrideFilter = state.quizFilter) {
   const chapterId = state.quizChapter;
-  return quizzes.filter(q => {
+  const result = quizzes.filter(q => {
     if (overrideScope === "chapter" && q.chapter !== chapterId) return false;
     if (state.quizKind && q.kind !== state.quizKind) return false;
     if (overrideFilter === "todo" && quizRecord.done[q.id]) return false;
@@ -743,6 +813,15 @@ function filteredQuizzes(overrideScope = state.quizScope, overrideFilter = state
     if (overrideFilter === "saved" && !quizRecord.saved[q.id]) return false;
     return true;
   });
+  if (overrideFilter === "wrong" && state.quizWrongShuffle && result.length > 1) {
+    for (const q of result) {
+      if (!state.quizWrongOrder.has(q.id)) {
+        state.quizWrongOrder.set(q.id, Math.random() * result.length);
+      }
+    }
+    result.sort((a, b) => state.quizWrongOrder.get(a.id) - state.quizWrongOrder.get(b.id));
+  }
+  return result;
 }
 
 function button(title, action, options = {}) {
@@ -865,6 +944,162 @@ function renderOutline(chapter) {
       (record.mastered.has(topic.id) ? '<span class="check" aria-label="已掌握">✓</span>' : "") + "</a>").join("") + "</div>";
 }
 
+function computeLeadCount(el) {
+  const raw = (el.textContent ?? "").trim();
+  const len = raw.replace(/\s+/gu, "").length;
+  if (len <= 1) return 0;
+  if (el.tagName === "H3" && /^[一二三四五]、/u.test(raw)) return 2;
+  const target = /^\d{4}\s*年/u.test(raw) ? 5 : 4;
+  return Math.min(target, Math.floor(len / 2));
+}
+
+function splitFragmentByChars(node, remaining) {
+  if (remaining.count <= 0) return [null, node];
+  if (node.nodeType === Node.TEXT_NODE) {
+    const text = node.nodeValue ?? "";
+    let nonSpaceSeen = 0;
+    let splitPos = 0;
+    for (const ch of text) {
+      if (!/\s/u.test(ch)) nonSpaceSeen++;
+      splitPos += ch.length;
+      if (nonSpaceSeen >= remaining.count) break;
+    }
+    if (nonSpaceSeen === 0) return [node, null];
+    if (nonSpaceSeen < remaining.count || splitPos >= text.length) {
+      remaining.count -= nonSpaceSeen;
+      return [node, null];
+    }
+    remaining.count = 0;
+    return [document.createTextNode(text.slice(0, splitPos)), document.createTextNode(text.slice(splitPos))];
+  }
+  if (node.nodeType === Node.ELEMENT_NODE) {
+    const leadClone = node.cloneNode(false);
+    const restClone = node.cloneNode(false);
+    for (const child of [...node.childNodes]) {
+      const [leadPart, restPart] = splitFragmentByChars(child, remaining);
+      if (leadPart) leadClone.appendChild(leadPart);
+      if (restPart) restClone.appendChild(restPart);
+    }
+    return [leadClone.hasChildNodes() ? leadClone : null, restClone.hasChildNodes() ? restClone : null];
+  }
+  return [null, node];
+}
+
+function startsWithStrong(el) {
+  if (el.tagName !== "LI") return false;
+  for (const node of el.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE && !(node.nodeValue ?? "").trim()) continue;
+    return node.nodeType === Node.ELEMENT_NODE && node.tagName === "STRONG";
+  }
+  return false;
+}
+
+function buildStrongCueMask(el) {
+  const strongs = [...el.querySelectorAll("strong")];
+  const lastStrong = strongs[strongs.length - 1];
+  const children = [...el.childNodes];
+  const splitIdx = children.indexOf(lastStrong);
+  if (splitIdx === -1) return false;
+
+  const prefixWrap = document.createElement("span");
+  prefixWrap.className = "mask-content";
+  for (let i = 0; i <= splitIdx; i++) prefixWrap.appendChild(children[i]);
+
+  const afterNodes = children.slice(splitIdx + 1);
+  if (afterNodes.length && afterNodes[0].nodeType === Node.TEXT_NODE) {
+    const rawAfter = afterNodes[0].nodeValue ?? "";
+    const connMatch = rawAfter.match(/^([，。、：；\s]*体现在|[，。、：；\s]+)/u);
+    if (connMatch && connMatch[0].length < rawAfter.length) {
+      prefixWrap.appendChild(document.createTextNode(connMatch[0]));
+      afterNodes[0].nodeValue = rawAfter.slice(connMatch[0].length);
+    }
+  }
+
+  const afterText = afterNodes.map(n => n.textContent ?? "").join("").replace(/\s+/gu, "");
+  const cueCount = Math.min(7, Math.floor(afterText.length / 2));
+  const leadWrap = document.createElement("span");
+  leadWrap.className = "mask-lead";
+  const tailWrap = document.createElement("span");
+  tailWrap.className = "mask-content";
+
+  const remaining = { count: cueCount };
+  for (const child of afterNodes) {
+    const [leadPart, restPart] = splitFragmentByChars(child, remaining);
+    if (leadPart) leadWrap.appendChild(leadPart);
+    if (restPart) tailWrap.appendChild(restPart);
+  }
+
+  el.textContent = "";
+  el.appendChild(prefixWrap);
+  if (leadWrap.hasChildNodes()) el.appendChild(leadWrap);
+  if (tailWrap.hasChildNodes()) el.appendChild(tailWrap);
+  return true;
+}
+
+function buildPracticeHtml(rawHtml) {
+  const tpl = document.createElement("template");
+  tpl.innerHTML = rawHtml;
+  const targets = tpl.content.querySelectorAll("h2, h3, p, li");
+  let index = 0;
+  for (const el of targets) {
+    if (el.closest("blockquote")) continue;
+    const itemIndex = index++;
+    const revealed = state.revealed || state.revealedItems.has(itemIndex);
+    el.dataset.maskItem = String(itemIndex);
+    el.dataset.masked = revealed ? "false" : "true";
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-expanded", String(revealed));
+    el.setAttribute("aria-label", revealed ? "点击重新遮罩此段" : "点击查看此段");
+
+    if (startsWithStrong(el) && buildStrongCueMask(el)) continue;
+
+    const leadWrap = document.createElement("span");
+    leadWrap.className = "mask-lead";
+    const restWrap = document.createElement("span");
+    restWrap.className = "mask-content";
+    const remaining = { count: computeLeadCount(el) };
+    const children = [...el.childNodes];
+    el.textContent = "";
+    for (const child of children) {
+      const [leadPart, restPart] = splitFragmentByChars(child, remaining);
+      if (leadPart) leadWrap.appendChild(leadPart);
+      if (restPart) restWrap.appendChild(restPart);
+    }
+    if (leadWrap.hasChildNodes()) el.appendChild(leadWrap);
+    el.appendChild(restWrap);
+  }
+  return { html: tpl.innerHTML, total: index };
+}
+
+function updateMaskUI() {
+  const items = [...reader.querySelectorAll("[data-mask-item]")];
+  for (const el of items) {
+    const idx = Number(el.dataset.maskItem);
+    const revealed = state.revealed || state.revealedItems.has(idx);
+    el.dataset.masked = revealed ? "false" : "true";
+    el.setAttribute("aria-expanded", String(revealed));
+    el.setAttribute("aria-label", revealed ? "点击重新遮罩此段" : "点击查看此段");
+  }
+  const revealBtn = reader.querySelector('[data-action="reveal"]');
+  if (revealBtn) revealBtn.textContent = state.revealed ? "重新遮罩" : "全部显示";
+}
+
+function toggleMaskItem(el) {
+  const items = reader.querySelectorAll("[data-mask-item]");
+  const idx = Number(el.dataset.maskItem);
+  if (Number.isNaN(idx)) return;
+  if (state.revealedItems.has(idx)) {
+    state.revealedItems.delete(idx);
+    state.revealed = false;
+  } else {
+    state.revealedItems.add(idx);
+    if (items.length && state.revealedItems.size >= items.length) state.revealed = true;
+  }
+  updateMaskUI();
+  announcement.textContent = state.revealedItems.has(idx) ? "已显示该段内容" : "已重新遮罩该段";
+}
+
 function renderTopic() {
   const topic = state.topic;
   const chapter = currentChapter();
@@ -873,18 +1108,28 @@ function renderTopic() {
   const saved = record.saved.has(topic.id);
   const sequence = reviewSequence();
   const index = sequence.indexOf(topic);
-  const showAnswer = !studying || state.revealed;
   const chapterQuizzes = quizzesByChapter.get(chapter.id) ?? [];
 
+  let bodyHtml = topic.html;
+  if (studying) {
+    const built = buildPracticeHtml(topic.html);
+    bodyHtml = built.html;
+    if (state.revealed) {
+      for (let i = 0; i < built.total; i++) state.revealedItems.add(i);
+    }
+  }
   const heading = '<div class="reader-head"><p class="chapter-kicker">' +
     escapeHTML(chapter.label + " " + chapter.name) + '</p><h1>' + escapeHTML(topic.title) +
     '</h1><div class="reader-actions">' +
     button(saved ? "已收藏" : "收藏", "save", { pressed: saved }) +
-    button(mastered ? "已掌握" : "标为已掌握", "master", { pressed: mastered }) + "</div></div>";
-  const challenge = studying ? '<div class="recall"><p>' +
-    (state.revealed ? "对照要点检查刚才的回忆。" : "先试着复述要点，再展开核对。") + "</p>" +
-    button(state.revealed ? "收起要点" : "查看要点", "reveal", { style: "primary" }) + "</div>" : "";
-  const body = showAnswer ? '<article class="markdown">' + topic.html + "</article>" : "";
+    button(mastered ? "已掌握" : "标为已掌握", "master", { pressed: mastered }) +
+    (studying ? button(state.revealed ? "重新遮罩" : "全部显示", "reveal", { style: "primary" }) : "") +
+    "</div></div>";
+  const summaryHtml = studying && topic.summary
+    ? '<div class="practice-summary"><span class="practice-summary-tag">大纲概括</span><p>' +
+      escapeHTML(topic.summary) + "</p></div>"
+    : "";
+  const body = '<article class="markdown' + (studying ? " practice-mask" : "") + '">' + bodyHtml + "</article>";
   const previous = button("上一个", "prev", { disabled: index === 0 });
   const next = button("下一个", "next", { disabled: index === sequence.length - 1 });
   const extra = studying
@@ -894,7 +1139,7 @@ function renderTopic() {
     ? '<a class="button quiet" href="' + route("quiz", chapterQuizzes[0].id) + '">本章测验（' + chapterQuizzes.length + ' 题）</a>'
     : "";
 
-  reader.innerHTML = heading + '<div class="reader-body">' + challenge + body +
+  reader.innerHTML = heading + '<div class="reader-body">' + summaryHtml + body +
     '</div><div class="reader-footer"><div>' + previous + next + "</div><div>" + quizShortcut + extra + "</div></div>";
 }
 
@@ -922,6 +1167,10 @@ function renderQuiz() {
     '<select id="quiz-scope" aria-label="出题范围"><option value="chapter"' + (state.quizScope === "chapter" ? " selected" : "") + '>当前章</option><option value="all"' + (state.quizScope === "all" ? " selected" : "") + '>全书 (' + quizzes.length + '题)</option></select>' +
     '<select id="quiz-kind" aria-label="题型筛选"><option value="">全部题型</option><option value="单选题"' + (state.quizKind === "单选题" ? " selected" : "") + '>单选题</option><option value="多选题"' + (state.quizKind === "多选题" ? " selected" : "") + '>多选题</option></select>' +
     '<label class="quiz-check"><input type="checkbox" id="quiz-study-mode"' + (state.quizStudyMode ? " checked" : "") + '>背题模式</label>' +
+    (state.quizFilter === "wrong"
+      ? '<label class="quiz-check"><input type="checkbox" id="quiz-wrong-shuffle"' + (state.quizWrongShuffle ? " checked" : "") + '>题目乱序</label>' +
+        (state.quizWrongShuffle ? '<button type="button" class="quiz-chip" data-action="quiz-wrong-reshuffle">重排</button>' : '')
+      : '') +
     '</div></div>';
 
   if (!list.length || !q) {
@@ -1155,6 +1404,14 @@ function handleQuizAction(action) {
     else render();
     return;
   }
+  if (action === "quiz-wrong-reshuffle") {
+    reshuffleWrongOrder();
+    const list = filteredQuizzes();
+    if (list.length) openQuiz(list[0], false);
+    else render();
+    announcement.textContent = "已重新打乱错题顺序";
+    return;
+  }
   if (!q) return;
 
   if (action === "quiz-save") {
@@ -1193,11 +1450,15 @@ function handleQuizAction(action) {
     return;
   }
   if (action === "quiz-remove-wrong") {
+    const beforeList = filteredQuizzes();
+    const prevIndex = beforeList.indexOf(q);
     delete quizRecord.wrong[q.id];
+    state.quizWrongOrder.delete(q.id);
     saveQuizProgress();
     const list = filteredQuizzes();
     if (state.quizFilter === "wrong" && list.length) {
-      openQuiz(list[0], false);
+      const nextTarget = list[Math.min(Math.max(prevIndex, 0), list.length - 1)] ?? list[0];
+      openQuiz(nextTarget, false);
     } else render();
     announcement.textContent = "已移出错题本";
     return;
@@ -1230,10 +1491,15 @@ function handleAction(action) {
     return;
   }
   if (action === "reveal") {
+    const items = reader.querySelectorAll("[data-mask-item]");
     state.revealed = !state.revealed;
-    renderTopic();
-    reader.querySelector('[data-action="reveal"]').focus({ preventScroll: true });
-    announcement.textContent = state.revealed ? "已展开知识点" : "已收起知识点";
+    state.revealedItems.clear();
+    if (state.revealed) {
+      for (let i = 0; i < items.length; i++) state.revealedItems.add(i);
+    }
+    updateMaskUI();
+    reader.querySelector('[data-action="reveal"]')?.focus({ preventScroll: true });
+    announcement.textContent = state.revealed ? "已全部显示知识点" : "已全部重新遮罩";
     return;
   }
   const sequence = reviewSequence();
@@ -1297,6 +1563,16 @@ document.addEventListener("click", event => {
   const control = event.target.closest("[data-action]");
   if (control) return handleAction(control.dataset.action);
 
+  const maskItem = event.target.closest("[data-mask-item]");
+  if (maskItem && state.mode === "practice") {
+    if (maskItem.dataset.masked === "false" && event.target.closest("a")) {
+      // 已揭晓段落中的链接交由下方链接路由逻辑处理
+    } else if (!window.getSelection()?.toString().trim()) {
+      toggleMaskItem(maskItem);
+      return;
+    }
+  }
+
   const link = event.target.closest('a[href^="#"]');
   if (link?.classList.contains("skip-link")) {
     event.preventDefault();
@@ -1304,6 +1580,16 @@ document.addEventListener("click", event => {
   } else if (link && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {
     event.preventDefault();
     openRoute(link.getAttribute("href"));
+  }
+});
+
+reader.addEventListener("keydown", event => {
+  if ((event.key === "Enter" || event.key === " ") && state.mode === "practice") {
+    const maskItem = event.target.closest("[data-mask-item]");
+    if (maskItem && event.target === maskItem) {
+      event.preventDefault();
+      toggleMaskItem(maskItem);
+    }
   }
 });
 
@@ -1321,6 +1607,18 @@ reader.addEventListener("change", event => {
   } else if (event.target.id === "quiz-study-mode") {
     state.quizStudyMode = event.target.checked;
     renderQuiz();
+  } else if (event.target.id === "quiz-wrong-shuffle") {
+    state.quizWrongShuffle = event.target.checked;
+    if (state.quizWrongShuffle) {
+      reshuffleWrongOrder();
+      const list = filteredQuizzes();
+      if (list.length) openQuiz(list[0], false);
+      else render();
+      announcement.textContent = "已开启错题题目乱序";
+    } else {
+      render();
+      announcement.textContent = "已恢复错题默认顺序";
+    }
   }
 });
 
