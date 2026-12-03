@@ -786,7 +786,7 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
   <noscript><p class="project-shell">请启用 JavaScript 后打开复习台。</p></noscript>
   <script src="china-modern-history/knowledge.js?v=4"></script>
   <script src="china-modern-history/quizzes.js?v=1"></script>
-  <script src="../assets/gist-sync.js?v=1"></script>
+  <script src="../assets/gist-sync.js?v=2"></script>
   <script>"use strict";
 
 if (typeof chinaModernHistoryData === "undefined") {
@@ -2365,6 +2365,42 @@ window.addEventListener("hashchange", () => {
   search.value = "";
   applyRoute(true);
 });
+function validateSyncData(remoteMap) {
+  const isPlainObj = v => Boolean(v && typeof v === "object" && !Array.isArray(v));
+  if (storageKey in remoteMap) {
+    const rev = remoteMap[storageKey];
+    if (!isPlainObj(rev)) return "复习进度格式无效。";
+    if ("saved" in rev && !Array.isArray(rev.saved)) return "复习收藏字段格式无效。";
+    if ("mastered" in rev && !Array.isArray(rev.mastered)) return "已掌握字段格式无效。";
+  }
+  if (quizStorageKey in remoteMap) {
+    const qz = remoteMap[quizStorageKey];
+    if (!isPlainObj(qz)) return "测验记录格式无效。";
+    for (const field of ["done", "wrong", "saved"]) {
+      if (field in qz && !isPlainObj(qz[field])) return "测验记录子字段格式无效。";
+    }
+  }
+  if (notesStorageKey in remoteMap) {
+    const nt = remoteMap[notesStorageKey];
+    if (!isPlainObj(nt)) return "高亮与批注格式无效。";
+    for (const entry of Object.values(nt)) {
+      if (!isPlainObj(entry)) return "知识点笔记项格式无效。";
+      if ("highlights" in entry && !Array.isArray(entry.highlights)) return "高亮列表格式无效。";
+      if ("topicNote" in entry && typeof entry.topicNote !== "string") return "整节批注格式无效。";
+    }
+  }
+  return true;
+}
+
+function appendDistinctLines(baseText, extraText) {
+  const base = (baseText ?? "").trim();
+  const extra = (extraText ?? "").trim();
+  if (!extra) return base;
+  if (!base) return extra;
+  if (base === extra || base.includes(extra)) return base;
+  return base + "\n\n" + extra;
+}
+
 function mergeSyncData(localMap, remoteMap) {
   const lRev = localMap[storageKey] ?? {};
   const rRev = remoteMap[storageKey] ?? {};
@@ -2390,18 +2426,37 @@ function mergeSyncData(localMap, remoteMap) {
   for (const tid of topicIds) {
     const ln = lNotes[tid] ?? { highlights: [], topicNote: "" };
     const rn = rNotes[tid] ?? { highlights: [], topicNote: "" };
-    const seenIds = new Set();
     const hlList = [];
+    const conflictNoteSnippets = [];
+
     for (const h of [...(ln.highlights ?? []), ...(rn.highlights ?? [])]) {
-      if (!h || seenIds.has(h.id)) continue;
-      if (hlList.some(x => x.start < h.end && x.end > h.start)) continue;
-      seenIds.add(h.id);
-      hlList.push(h);
+      if (!h) continue;
+      const cloned = { ...h };
+      const sameId = hlList.find(x => x.id === cloned.id);
+      if (sameId) {
+        sameId.note = appendDistinctLines(sameId.note, cloned.note);
+        continue;
+      }
+      const overlap = hlList.find(x => x.start < cloned.end && x.end > cloned.start);
+      if (overlap) {
+        const noteText = (cloned.note ?? "").trim();
+        if (noteText) {
+          if (overlap.start === cloned.start && overlap.end === cloned.end) {
+            overlap.note = appendDistinctLines(overlap.note, noteText);
+          } else {
+            const snippet = (cloned.quote ?? "").slice(0, 28) + ((cloned.quote ?? "").length > 28 ? "…" : "");
+            conflictNoteSnippets.push(`[冲突高亮保留]「${snippet}」：${noteText}`);
+          }
+        }
+        continue;
+      }
+      hlList.push(cloned);
     }
     hlList.sort((a, b) => a.start - b.start);
-    const lText = (ln.topicNote ?? "").trim();
-    const rText = (rn.topicNote ?? "").trim();
-    const topicNote = !lText ? (rn.topicNote ?? "") : !rText || lText === rText ? (ln.topicNote ?? "") : (ln.topicNote + "\n\n" + rn.topicNote);
+    let topicNote = appendDistinctLines(ln.topicNote, rn.topicNote);
+    for (const line of conflictNoteSnippets) {
+      topicNote = appendDistinctLines(topicNote, line);
+    }
     if (hlList.length || topicNote.trim()) {
       mergedNotes[tid] = { highlights: hlList, topicNote };
     }
@@ -2427,6 +2482,7 @@ window.LemcaeGistSync?.init({
   appId: "china-modern-history",
   label: "中国近现代史纲要",
   keys: [storageKey, quizStorageKey, notesStorageKey],
+  validate: validateSyncData,
   merge: mergeSyncData,
   onApplied: reloadFromStorage,
 });
