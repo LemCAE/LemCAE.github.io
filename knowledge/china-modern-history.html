@@ -275,18 +275,137 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
 .empty { padding: 1.25rem clamp(1.25rem, 3.4vw, 3rem); }
 .storage-note { grid-column: 1 / -1; color: var(--danger); }
 
+/* 章节测验（参考 party-study 交互） */
+.quiz-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem .8rem;
+  padding: .75rem clamp(1.25rem, 3.4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.quiz-filters, .quiz-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.quiz-chip {
+  min-height: 2.15rem;
+  padding: .28rem .68rem;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font-size: .82rem;
+  font-weight: 600;
+}
+.quiz-chip:hover { background: var(--project-tint); color: var(--text); }
+.quiz-chip[aria-pressed="true"] {
+  background: var(--project-tint);
+  border-color: var(--selected-border);
+  color: var(--project-accent);
+}
+.quiz-tools select {
+  min-height: 2.15rem;
+  padding: .24rem .55rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  font-size: .82rem;
+}
+.quiz-check {
+  display: inline-flex;
+  align-items: center;
+  gap: .36rem;
+  font-size: .82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.quiz-check input { width: .95rem; height: .95rem; }
+.quiz-kicker-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-bottom: .55rem; }
+.quiz-kicker-row .chapter-kicker { margin-bottom: 0; }
+.quiz-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--project-accent);
+  font-size: .76rem;
+  font-weight: 700;
+}
+.quiz-pill.done { background: var(--success-soft); color: var(--success); }
+.quiz-pill.wrong { background: var(--danger-soft); color: var(--danger); }
+.reader h1.quiz-stem { font-size: clamp(1.14rem, 1.85vw, 1.44rem); line-height: 1.56; }
+.quiz-options { display: grid; gap: .55rem; }
+.quiz-option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.65rem 1fr;
+  gap: .65rem;
+  align-items: baseline;
+  text-align: left;
+  min-height: 2.85rem;
+  padding: .58rem .78rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  font-size: .97rem;
+  line-height: 1.6;
+}
+.quiz-option:hover:not(:disabled) { background: var(--project-tint); }
+.quiz-option span:first-child { color: var(--project-accent); font-weight: 700; text-align: center; }
+.quiz-option[aria-pressed="true"] { background: var(--project-tint); border-color: var(--selected-border); }
+.quiz-option.right { background: var(--success-soft); border-color: var(--border-hover); }
+.quiz-option.wrong { background: var(--danger-soft); border-color: var(--danger); }
+.quiz-option:disabled { opacity: 1; }
+.quiz-hint { margin-top: .55rem; color: var(--text-secondary); font-size: .84rem; }
+.quiz-answer {
+  margin-top: 1rem;
+  padding: .78rem .95rem;
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius-md);
+  background: var(--success-soft);
+  overflow-wrap: anywhere;
+}
+.quiz-answer.wrong { background: var(--danger-soft); border-color: var(--danger); }
+.quiz-answer p + p { margin-top: .32rem; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.05rem; }
+.workbench[data-view="quiz"] .outline-list { max-height: 31rem; overflow-y: auto; }
+.outline-list a.quiz-outline-item { align-items: flex-start; }
+.outline-list a.quiz-outline-item .outline-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  flex: 1;
+}
+.quiz-mark { margin-left: auto; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.quiz-mark.ok { color: var(--success); }
+.quiz-mark.err { color: var(--danger); }
+.quiz-mark.fav { color: var(--warning); }
+.result-section {
+  padding: .65rem clamp(1.25rem, 3.4vw, 3rem);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
 @media (max-width: 1100px) {
   .workbench { grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); }
   .reader { grid-column: 2; grid-row: 1 / span 2; }
   .study { grid-column: 1; }
 }
-@container toolbar (max-width: 38rem) {
+@container toolbar (max-width: 44rem) {
   .toolbar-inner { grid-template-columns: minmax(0, 1fr); }
-  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
-  .tabs button { min-height: 2.75rem; padding-inline: .125rem; font-size: .875rem; }
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; }
+  .tabs button { min-height: 2.75rem; padding-inline: .25rem; font-size: .875rem; }
 }
-@container toolbar (max-width: 16rem) {
-  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container toolbar (max-width: 28rem) {
+  .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tabs button:nth-child(-n+3) { grid-column: span 2; }
+  .tabs button:nth-child(n+4) { grid-column: span 3; }
 }
 @media (max-width: 760px) {
   .toolbar { padding: .45rem; }
@@ -348,13 +467,14 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
       <nav class="tabs project-tabs" aria-label="复习方式">
         <button type="button" data-mode="topic" aria-pressed="true">知识点</button>
         <button type="button" data-mode="practice" aria-pressed="false">背诵自测</button>
+        <button type="button" data-mode="quiz" aria-pressed="false">章节测验</button>
         <button type="button" data-mode="saved" aria-pressed="false">收藏</button>
         <button type="button" data-mode="exam" aria-pressed="false">考试要求</button>
       </nav>
       <div class="search">
-        <label class="sr-only" for="search">搜索全部知识点</label>
+        <label class="sr-only" for="search">搜索全部知识点和测验题</label>
         <span class="search-symbol" aria-hidden="true"></span>
-        <input type="search" id="search" placeholder="搜索知识点，如洋务运动" autocomplete="off" maxlength="80">
+        <input type="search" id="search" placeholder="搜索知识点或测验题，如洋务运动" autocomplete="off" maxlength="80">
         <button id="clear-search" class="clear-search" type="button" aria-label="清空搜索" hidden>×</button>
       </div>
     </div>
@@ -368,28 +488,29 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
       <div class="chapter-mobile">
         <label for="mobile-chapter">章节</label>
         <select id="mobile-chapter"></select>
-        <label for="mobile-topic">知识点</label>
+        <label id="mobile-topic-label" for="mobile-topic">知识点</label>
         <select id="mobile-topic"></select>
       </div>
       <div id="saved-directory" hidden>
         <div class="pane-head"><h2>收藏目录</h2><span id="saved-count" class="muted"></span></div>
         <nav id="saved-list" class="outline-list" aria-label="按章查看收藏"></nav>
         <div class="saved-mobile">
-          <label class="sr-only" for="saved-topic">跳转到已收藏知识点</label>
+          <label class="sr-only" for="saved-topic">跳转到已收藏内容</label>
           <select id="saved-topic"></select>
         </div>
       </div>
     </aside>
     <main id="reading" class="reader pane" tabindex="-1" aria-label="复习内容"></main>
-    <aside class="study" aria-label="进度与本章知识点">
+    <aside class="study" aria-label="进度与本章列表">
       <section id="progress" class="pane progress" aria-label="复习进度"></section>
-      <section id="outline" class="pane outline" aria-label="本章知识点"></section>
+      <section id="outline" class="pane outline" aria-label="本章列表"></section>
     </aside>
     <p id="storage-note" class="storage-note" hidden>此浏览器限制本地存储，关闭页面后本次进度将丢失。</p>
   </div>
   <p id="announcement" class="sr-only" aria-live="polite"></p>
   <noscript><p class="project-shell">请启用 JavaScript 后打开复习台。</p></noscript>
   <script src="china-modern-history/knowledge.js?v=2"></script>
+  <script src="china-modern-history/quizzes.js?v=1"></script>
   <script>"use strict";
 
 if (typeof chinaModernHistoryData === "undefined") {
@@ -402,11 +523,16 @@ const chapters = data.chapters;
 const topics = chapters.flatMap(chapter => chapter.topics);
 const chapterById = new Map(chapters.map(chapter => [chapter.id, chapter]));
 const topicById = new Map(topics.map(topic => [topic.id, topic]));
+const quizzes = typeof chinaModernHistoryQuizzes !== "undefined" ? chinaModernHistoryQuizzes.records : [];
+const quizById = new Map(quizzes.map(q => [q.id, q]));
+const quizzesByChapter = new Map(chapters.map(ch => [ch.id, quizzes.filter(q => q.chapter === ch.id)]));
+
 const workbench = document.querySelector(".workbench");
 const chapterPane = document.querySelector(".chapters");
 const reader = document.querySelector("#reading");
 const chapterList = document.querySelector("#chapter-list");
 const mobileChapter = document.querySelector("#mobile-chapter");
+const mobileTopicLabel = document.querySelector("#mobile-topic-label");
 const mobileTopic = document.querySelector("#mobile-topic");
 const savedDirectory = document.querySelector("#saved-directory");
 const savedList = document.querySelector("#saved-list");
@@ -425,7 +551,8 @@ new ResizeObserver(() => {
 const storageNote = document.querySelector("#storage-note");
 const mobileLayout = matchMedia("(max-width: 760px)");
 const storageKey = "modern-china-review:1";
-const modes = new Set(["topic", "practice", "saved", "exam"]);
+const quizStorageKey = "modern-china-quiz:1";
+const modes = new Set(["topic", "practice", "quiz", "saved", "exam"]);
 
 const escapeMap = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const escapeHTML = text => String(text).replace(/[&<>"']/g, char => escapeMap[char]);
@@ -438,6 +565,10 @@ for (const topic of topics) {
   topic.text = template.content.textContent.trim().replace(/\s+/gu, " ");
   topic.index = searchable(topic.title + " " + topic.text);
 }
+for (const q of quizzes) {
+  q.index = searchable([q.text, ...Object.values(q.options), q.quizTitle].join(" "));
+}
+
 function readProgress() {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) ?? "{}") ?? {};
@@ -449,13 +580,45 @@ function readProgress() {
   }
 }
 
+function readQuizProgress() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(quizStorageKey) ?? "{}") ?? {};
+    const pickMap = obj => {
+      const out = {};
+      if (obj && typeof obj === "object") {
+        for (const [k, v] of Object.entries(obj)) if (quizById.has(k) && v) out[k] = v;
+      }
+      return out;
+    };
+    return {
+      done: pickMap(stored.done),
+      wrong: pickMap(stored.wrong),
+      saved: pickMap(stored.saved),
+      last: quizById.has(stored.last) ? stored.last : "",
+    };
+  } catch {
+    storageNote.hidden = false;
+    return { done: {}, wrong: {}, saved: {}, last: "" };
+  }
+}
+
 const record = readProgress();
+const quizRecord = readQuizProgress();
 const state = {
   mode: "topic",
   topic: topicById.get(record.last) ?? topics[0],
   revealed: false,
   anchor: "",
   savedOpen: false,
+  quiz: quizById.get(quizRecord.last) ?? quizzes[0] ?? null,
+  quizChapter: (quizById.get(quizRecord.last) ?? quizzes[0])?.chapter ?? chapters[0].id,
+  quizScope: "chapter",
+  quizFilter: "all",
+  quizKind: "",
+  quizStudyMode: false,
+  quizPicks: new Set(),
+  quizOutcome: "",
+  quizReveal: false,
 };
 
 function saveProgress() {
@@ -468,6 +631,25 @@ function saveProgress() {
   } catch {
     storageNote.hidden = false;
   }
+}
+
+function saveQuizProgress() {
+  try {
+    localStorage.setItem(quizStorageKey, JSON.stringify({
+      done: quizRecord.done,
+      wrong: quizRecord.wrong,
+      saved: quizRecord.saved,
+      last: state.quiz?.id ?? "",
+    }));
+  } catch {
+    storageNote.hidden = false;
+  }
+}
+
+function resetQuizInteraction() {
+  state.quizPicks.clear();
+  state.quizOutcome = "";
+  state.quizReveal = false;
 }
 
 function route(mode, id = "", anchor = "") {
@@ -492,6 +674,15 @@ function applyRoute(moveFocus = false) {
   state.savedOpen = next.mode === "saved" && record.saved.has(next.id);
   if ((next.mode === "topic" || next.mode === "practice" || state.savedOpen) && topicById.has(next.id)) {
     state.topic = topicById.get(next.id);
+  }
+  if (next.mode === "quiz") {
+    const targetQuiz = quizById.get(next.id) ?? state.quiz ?? quizzes[0] ?? null;
+    if (targetQuiz) {
+      if (!state.quiz || state.quiz.id !== targetQuiz.id) resetQuizInteraction();
+      state.quiz = targetQuiz;
+      state.quizChapter = targetQuiz.chapter;
+    }
+    saveQuizProgress();
   }
   state.revealed = false;
   saveProgress();
@@ -523,7 +714,16 @@ function openTopic(topic, mode = "topic") {
   openRoute(route(mode, topic.id));
 }
 
+function openQuiz(q, moveFocus = true) {
+  if (!q) return;
+  resetQuizInteraction();
+  state.quiz = q;
+  state.quizChapter = q.chapter;
+  openRoute(route("quiz", q.id), moveFocus);
+}
+
 function currentChapter() {
+  if (state.mode === "quiz") return chapterById.get(state.quizChapter) ?? chapters[0];
   return chapterById.get(state.topic.chapter);
 }
 
@@ -531,6 +731,18 @@ function reviewSequence() {
   if (state.mode === "practice") return currentChapter().topics;
   if (state.mode === "saved") return topics.filter(topic => record.saved.has(topic.id));
   return topics;
+}
+
+function filteredQuizzes(overrideScope = state.quizScope, overrideFilter = state.quizFilter) {
+  const chapterId = state.quizChapter;
+  return quizzes.filter(q => {
+    if (overrideScope === "chapter" && q.chapter !== chapterId) return false;
+    if (state.quizKind && q.kind !== state.quizKind) return false;
+    if (overrideFilter === "todo" && quizRecord.done[q.id]) return false;
+    if (overrideFilter === "wrong" && !quizRecord.wrong[q.id]) return false;
+    if (overrideFilter === "saved" && !quizRecord.saved[q.id]) return false;
+    return true;
+  });
 }
 
 function button(title, action, options = {}) {
@@ -541,27 +753,54 @@ function button(title, action, options = {}) {
 }
 
 function progressBar(count, total) {
-  const percentage = Math.round(count / total * 100);
-  return '<div class="progress-track" role="progressbar" aria-label="掌握进度" aria-valuenow="' + count +
+  const percentage = total ? Math.round(count / total * 100) : 0;
+  return '<div class="progress-track" role="progressbar" aria-label="进度" aria-valuenow="' + count +
     '" aria-valuemax="' + total + '"><span style="width:' + percentage + '%"></span></div>';
 }
 
 function renderChapterList(active) {
+  const isQuiz = state.mode === "quiz";
   chapterList.innerHTML = chapters.map(chapter => {
-    const count = chapter.topics.filter(topic => record.mastered.has(topic.id)).length;
+    const items = isQuiz ? (quizzesByChapter.get(chapter.id) ?? []) : chapter.topics;
+    const count = isQuiz
+      ? items.filter(q => quizRecord.done[q.id]).length
+      : items.filter(topic => record.mastered.has(topic.id)).length;
+    const label = isQuiz ? "已做 " + count + " 题，共 " + items.length + " 题" : "已掌握 " + count + " 个，共 " + items.length + " 个";
     return '<button type="button" class="chapter-item" data-chapter="' + chapter.id + '"' +
       (chapter.id === active.id ? ' aria-current="true"' : "") + '><span class="chapter-no">' +
       chapter.id + '</span><span class="chapter-name">' + escapeHTML(chapter.name) +
-      '</span><span class="chapter-progress" aria-label="已掌握 ' + count + ' 个，共 ' +
-      chapter.topics.length + ' 个">' + count + "/" + chapter.topics.length + "</span></button>";
+      '</span><span class="chapter-progress" aria-label="' + label + '">' + count + "/" + items.length + "</span></button>";
   }).join("");
   mobileChapter.value = active.id;
-  mobileTopic.innerHTML = active.topics.map(topic => '<option value="' + escapeHTML(topic.id) + '">' +
-    escapeHTML(topic.title) + "</option>").join("");
-  mobileTopic.value = state.topic.id;
+  if (isQuiz) {
+    mobileTopicLabel.textContent = "题目";
+    const list = filteredQuizzes();
+    const activeList = list.length ? list : (quizzesByChapter.get(active.id) ?? []);
+    mobileTopic.innerHTML = activeList.map((q, i) => '<option value="' + escapeHTML(q.id) + '">' +
+      (i + 1) + ". " + escapeHTML(q.text.slice(0, 32) + (q.text.length > 32 ? "…" : "")) + "</option>").join("");
+    if (state.quiz && activeList.some(q => q.id === state.quiz.id)) mobileTopic.value = state.quiz.id;
+  } else {
+    mobileTopicLabel.textContent = "知识点";
+    mobileTopic.innerHTML = active.topics.map(topic => '<option value="' + escapeHTML(topic.id) + '">' +
+      escapeHTML(topic.title) + "</option>").join("");
+    mobileTopic.value = state.topic.id;
+  }
 }
 
 function renderProgress(chapter) {
+  if (state.mode === "quiz") {
+    const doneCount = Object.keys(quizRecord.done).length;
+    const wrongCount = Object.keys(quizRecord.wrong).length;
+    const savedQuizCount = Object.keys(quizRecord.saved).length;
+    const chapterItems = quizzesByChapter.get(chapter.id) ?? [];
+    const chapterDone = chapterItems.filter(q => quizRecord.done[q.id]).length;
+    progress.innerHTML = '<div class="pane-head"><h2>测验进度</h2></div><div class="progress-body">' +
+      '<p class="progress-numbers"><strong>' + doneCount + '</strong><span> / ' + quizzes.length +
+      ' 已作答</span></p>' + progressBar(doneCount, quizzes.length) +
+      '<div class="progress-details"><span>本章 ' + chapterDone + "/" + chapterItems.length +
+      "</span><span>错题 " + wrongCount + " · 收藏 " + savedQuizCount + "</span></div></div>";
+    return;
+  }
   const count = record.mastered.size;
   const chapterCount = chapter.topics.filter(topic => record.mastered.has(topic.id)).length;
   progress.innerHTML = '<div class="pane-head"><h2>复习进度</h2></div><div class="progress-body">' +
@@ -576,13 +815,18 @@ function renderSavedDirectory() {
     label: chapter.label,
     topics: chapter.topics.filter(topic => record.saved.has(topic.id)),
   })).filter(group => group.topics.length);
+  const savedQuizzes = quizzes.filter(q => quizRecord.saved[q.id]);
   const activeId = state.savedOpen ? state.topic.id : "";
-  savedCount.textContent = record.saved.size + " 个";
+  savedCount.textContent = (record.saved.size + savedQuizzes.length) + " 项";
   savedList.innerHTML = '<a href="#saved"' + (activeId ? "" : ' aria-current="page"') +
-    ">全部收藏</a>" + groups.map(group => '<p class="saved-group">' + escapeHTML(group.label) + "</p>" +
-    group.topics.map(topic => '<a href="' + route("saved", topic.id) + '"' +
-      (topic.id === activeId ? ' aria-current="page"' : "") + ">" + escapeHTML(topic.title) + "</a>").join("")
-  ).join("");
+    ">全部收藏</a>" +
+    groups.map(group => '<p class="saved-group">' + escapeHTML(group.label) + " 知识点</p>" +
+      group.topics.map(topic => '<a href="' + route("saved", topic.id) + '"' +
+        (topic.id === activeId ? ' aria-current="page"' : "") + ">" + escapeHTML(topic.title) + "</a>").join("")
+    ).join("") +
+    (savedQuizzes.length ? '<p class="saved-group">章节测验收藏</p>' +
+      savedQuizzes.map(q => '<a href="' + route("quiz", q.id) + '">' + escapeHTML(q.quizTitle + " · " + q.text.slice(0, 24)) +
+        (q.text.length > 24 ? "…" : "") + "</a>").join("") : "");
   savedTopic.innerHTML = '<option value="">全部收藏</option>' + groups.map(group =>
     '<optgroup label="' + escapeHTML(group.label) + '">' + group.topics.map(topic =>
       '<option value="' + escapeHTML(topic.id) + '">' + escapeHTML(topic.title) + "</option>"
@@ -592,6 +836,26 @@ function renderSavedDirectory() {
 }
 
 function renderOutline(chapter) {
+  if (state.mode === "quiz") {
+    const list = filteredQuizzes();
+    const title = state.quizScope === "all" ? "全书题目" : "本章题目";
+    outline.innerHTML = '<div class="pane-head"><h2>' + title + '</h2><span class="muted">' +
+      list.length + ' 题</span></div><div class="outline-list">' +
+      (list.length ? list.map((q, index) => {
+        const status = quizRecord.wrong[q.id]
+          ? '<span class="quiz-mark err" aria-label="错题">✗</span>'
+          : quizRecord.done[q.id] === "right"
+            ? '<span class="quiz-mark ok" aria-label="答对">✓</span>'
+            : quizRecord.saved[q.id]
+              ? '<span class="quiz-mark fav" aria-label="已收藏">★</span>'
+              : "";
+        return '<a data-route class="quiz-outline-item" href="' + route("quiz", q.id) + '"' +
+          (state.quiz && q.id === state.quiz.id ? ' aria-current="page"' : "") +
+          '><span class="outline-no">' + (index + 1) + '</span><span class="outline-text">' +
+          escapeHTML(q.text) + '</span>' + status + '</a>';
+      }).join("") : '<p class="empty">当前筛选暂无题目。</p>') + "</div>";
+    return;
+  }
   outline.innerHTML = '<div class="pane-head"><h2>本章知识点</h2><span class="muted">' +
     chapter.topics.length + '</span></div><div class="outline-list">' +
     chapter.topics.map((topic, index) => '<a data-route href="' +
@@ -610,6 +874,7 @@ function renderTopic() {
   const sequence = reviewSequence();
   const index = sequence.indexOf(topic);
   const showAnswer = !studying || state.revealed;
+  const chapterQuizzes = quizzesByChapter.get(chapter.id) ?? [];
 
   const heading = '<div class="reader-head"><p class="chapter-kicker">' +
     escapeHTML(chapter.label + " " + chapter.name) + '</p><h1>' + escapeHTML(topic.title) +
@@ -625,9 +890,118 @@ function renderTopic() {
   const extra = studying
     ? button("随机抽背", "random", { disabled: sequence.length < 2 })
     : button("背诵此知识点", "practice", { style: "quiet" });
+  const quizShortcut = chapterQuizzes.length
+    ? '<a class="button quiet" href="' + route("quiz", chapterQuizzes[0].id) + '">本章测验（' + chapterQuizzes.length + ' 题）</a>'
+    : "";
 
   reader.innerHTML = heading + '<div class="reader-body">' + challenge + body +
-    '</div><div class="reader-footer"><div>' + previous + next + "</div>" + extra + "</div>";
+    '</div><div class="reader-footer"><div>' + previous + next + "</div><div>" + quizShortcut + extra + "</div></div>";
+}
+
+function quizAnswerText(q) {
+  return [...q.key].map(letter => letter + "　" + q.options[letter]).join(" / ");
+}
+
+function renderQuiz() {
+  const list = filteredQuizzes();
+  if (list.length && (!state.quiz || !list.some(q => q.id === state.quiz.id))) {
+    state.quiz = list[0];
+    resetQuizInteraction();
+  }
+  const q = state.quiz;
+  const wrongCount = Object.keys(quizRecord.wrong).length;
+  const savedCountQuiz = Object.keys(quizRecord.saved).length;
+  const todoCount = quizzes.filter(item => !quizRecord.done[item.id]).length;
+
+  const filterBar = '<div class="quiz-bar"><div class="quiz-filters" role="group" aria-label="题目筛选">' +
+    '<button type="button" class="quiz-chip" data-quiz-filter="all" aria-pressed="' + (state.quizFilter === "all") + '">全部</button>' +
+    '<button type="button" class="quiz-chip" data-quiz-filter="todo" aria-pressed="' + (state.quizFilter === "todo") + '">未做 ' + todoCount + '</button>' +
+    '<button type="button" class="quiz-chip" data-quiz-filter="wrong" aria-pressed="' + (state.quizFilter === "wrong") + '">错题本 ' + wrongCount + '</button>' +
+    '<button type="button" class="quiz-chip" data-quiz-filter="saved" aria-pressed="' + (state.quizFilter === "saved") + '">已收藏 ' + savedCountQuiz + '</button>' +
+    '</div><div class="quiz-tools">' +
+    '<select id="quiz-scope" aria-label="出题范围"><option value="chapter"' + (state.quizScope === "chapter" ? " selected" : "") + '>当前章</option><option value="all"' + (state.quizScope === "all" ? " selected" : "") + '>全书 (' + quizzes.length + '题)</option></select>' +
+    '<select id="quiz-kind" aria-label="题型筛选"><option value="">全部题型</option><option value="单选题"' + (state.quizKind === "单选题" ? " selected" : "") + '>单选题</option><option value="多选题"' + (state.quizKind === "多选题" ? " selected" : "") + '>多选题</option></select>' +
+    '<label class="quiz-check"><input type="checkbox" id="quiz-study-mode"' + (state.quizStudyMode ? " checked" : "") + '>背题模式</label>' +
+    '</div></div>';
+
+  if (!list.length || !q) {
+    const emptyMsg = state.quizFilter === "wrong"
+      ? "当前范围还没有错题记录。"
+      : state.quizFilter === "saved"
+        ? "当前范围还没有收藏的测验题。"
+        : state.quizFilter === "todo"
+          ? "当前范围已全部作答完毕！"
+          : "当前筛选条件没有匹配的题目。";
+    reader.innerHTML = filterBar + '<div class="reader-head"><h1>章节测验</h1></div>' +
+      '<div class="reader-body"><p class="muted">' + emptyMsg + '</p><div class="quiz-actions">' +
+      (state.quizScope === "chapter" ? '<button type="button" class="button" data-action="quiz-all-scope">查看全书范围</button>' : '') +
+      '<button type="button" class="button primary" data-action="quiz-reset-filter">恢复全部题目</button></div></div>';
+    return;
+  }
+
+  const chapter = chapterById.get(q.chapter);
+  const index = list.indexOf(q);
+  const isSaved = Boolean(quizRecord.saved[q.id]);
+  const isDone = Boolean(quizRecord.done[q.id]);
+  const isWrong = Boolean(quizRecord.wrong[q.id]);
+  const revealed = state.quizStudyMode || state.quizReveal;
+  const canSubmit = state.quizPicks.size > 0;
+  const firstTopic = chapter?.topics[0];
+
+  const badges = '<div class="quiz-kicker-row"><p class="chapter-kicker">' +
+    escapeHTML(q.quizTitle + " · " + (chapter?.name ?? "")) + ' · 第 ' + (index + 1) + ' / ' + list.length + ' 题</p>' +
+    '<span class="quiz-pill">' + escapeHTML(q.kind) + '</span>' +
+    (isDone ? '<span class="quiz-pill done">已做</span>' : '') +
+    (isWrong ? '<span class="quiz-pill wrong">错题</span>' : '') +
+    '</div>';
+
+  const head = '<div class="reader-head">' + badges + '<h1 class="quiz-stem">' + escapeHTML(q.text) + '</h1>' +
+    '<div class="reader-actions">' +
+    button(isSaved ? "已收藏" : "收藏本题", "quiz-save", { pressed: isSaved }) +
+    (firstTopic ? '<a class="button quiet" href="' + route("topic", firstTopic.id) + '">复习本章知识点</a>' : '') +
+    '</div></div>';
+
+  const optionsHtml = '<div class="quiz-options">' + Object.entries(q.options).map(([letter, label]) => {
+    const picked = state.quizPicks.has(letter);
+    const css = revealed
+      ? (q.key.includes(letter) ? " right" : (picked && state.quizOutcome === "wrong" ? " wrong" : ""))
+      : "";
+    return '<button type="button" class="quiz-option' + css + '" data-quiz-option="' + escapeHTML(letter) +
+      '" aria-pressed="' + picked + '"' + (revealed ? " disabled" : "") + '><span>' +
+      escapeHTML(letter) + '</span><span>' + escapeHTML(label) + '</span></button>';
+  }).join("") + '</div>';
+
+  const hintHtml = !revealed && q.kind === "多选题"
+    ? '<p class="quiz-hint">可选择多个选项，选好后点击“提交作答”。</p>'
+    : "";
+
+  const outcomeTitle = state.quizOutcome === "right"
+    ? "答对了"
+    : state.quizOutcome === "wrong"
+      ? "答错了（已记入错题本）"
+      : "参考答案";
+  const answerHtml = revealed
+    ? '<div role="status" class="quiz-answer' + (state.quizOutcome === "wrong" ? " wrong" : "") + '">' +
+      '<p><strong>' + outcomeTitle + '</strong></p>' +
+      '<p>' + escapeHTML(quizAnswerText(q)) + '</p>' +
+      (q.analysis ? '<p class="muted">解析：' + escapeHTML(q.analysis) + '</p>' : '') +
+      '</div>'
+    : "";
+
+  const actionRow = '<div class="quiz-actions">' +
+    (!revealed
+      ? button("提交作答", "quiz-submit", { style: "primary", disabled: !canSubmit }) +
+        button("查看答案", "quiz-reveal")
+      : (!state.quizStudyMode ? button("重做本题", "quiz-retry") : "")) +
+    (isWrong ? button("移出错题本", "quiz-remove-wrong") : "") +
+    '</div>';
+
+  const footer = '<div class="reader-footer"><div>' +
+    button("上一题", "quiz-prev", { disabled: index <= 0 }) +
+    button("下一题", "quiz-next", { disabled: index >= list.length - 1 }) +
+    '</div>' + button("随机一题", "quiz-random", { disabled: list.length < 2 }) + '</div>';
+
+  reader.innerHTML = filterBar + head + '<div class="reader-body">' + optionsHtml + hintHtml + answerHtml + actionRow + '</div>' + footer;
 }
 
 function renderExam() {
@@ -649,18 +1023,38 @@ function excerpt(topic, terms) {
     (end < text.length ? "…" : "");
 }
 
-function renderResults(results, terms) {
+function renderResults(results, terms, quizResults = []) {
   const searching = terms.length > 0;
   const title = searching ? "搜索结果" : "收藏";
-  const empty = searching ? "没有找到相关知识点。试试更短的关键词。" : "你还没有收藏知识点。";
+  const empty = searching ? "没有找到相关知识点或测验题。试试更短的关键词。" : "你还没有收藏知识点或测验题。";
+  const totalCount = results.length + quizResults.length;
+  const countLabel = searching
+    ? (results.length + " 个知识点 · " + quizResults.length + " 道测验题")
+    : (results.length + " 个知识点" + (quizResults.length ? " · " + quizResults.length + " 道测验题" : ""));
+
+  const topicHtml = results.map(topic => {
+    const chapter = chapterById.get(topic.chapter);
+    return '<a class="result" href="' + route(searching ? "topic" : "saved", topic.id) + '"><span class="result-chapter">' +
+      escapeHTML(chapter.label) + "</span><strong>" + escapeHTML(topic.title) +
+      '</strong><span class="result-copy">' + excerpt(topic, terms) + "</span></a>";
+  }).join("");
+
+  const quizHtml = quizResults.map(q => {
+    const opts = Object.entries(q.options).map(([k, v]) => k + ". " + v).join("　");
+    return '<a class="result" href="' + route("quiz", q.id) + '"><span class="result-chapter">' +
+      escapeHTML(q.quizTitle + " · " + q.kind) + "</span><strong>" + escapeHTML(q.text) +
+      '</strong><span class="result-copy">' + escapeHTML(opts.slice(0, 110) + (opts.length > 110 ? "…" : "")) + "</span></a>";
+  }).join("");
+
+  const blocks = searching && state.mode === "quiz"
+    ? (quizResults.length ? '<div class="result-section">章节测验（' + quizResults.length + ' 题）</div>' + quizHtml : "") +
+      (results.length ? '<div class="result-section">知识点（' + results.length + ' 个）</div>' + topicHtml : "")
+    : (results.length ? (quizResults.length ? '<div class="result-section">知识点（' + results.length + ' 个）</div>' : '') + topicHtml : "") +
+      (quizResults.length ? '<div class="result-section">章节测验（' + quizResults.length + ' 题）</div>' + quizHtml : "");
+
   reader.innerHTML = '<div class="reader-head result-head"><h1>' + title + '</h1><p class="muted">' +
-    results.length + ' 个知识点</p></div><div class="results">' +
-    (results.length ? results.map(topic => {
-      const chapter = chapterById.get(topic.chapter);
-      return '<a class="result" href="' + route(searching ? "topic" : "saved", topic.id) + '"><span class="result-chapter">' +
-        escapeHTML(chapter.label) + "</span><strong>" + escapeHTML(topic.title) +
-        '</strong><span class="result-copy">' + excerpt(topic, terms) + "</span></a>";
-    }).join("") : '<p class="empty">' + empty + "</p>") + "</div>";
+    countLabel + '</p></div><div class="results">' +
+    (totalCount ? blocks : '<p class="empty">' + empty + "</p>") + "</div>";
 }
 
 function render() {
@@ -684,12 +1078,15 @@ function render() {
   if (view !== "exam") renderProgress(chapter);
 
   if (terms.length) {
-    const results = topics.filter(topic => terms.every(term => topic.index.includes(term)));
-    renderResults(results, terms);
-    announcement.textContent = "找到 " + results.length + " 个知识点";
+    const topicResults = topics.filter(topic => terms.every(term => topic.index.includes(term)));
+    const quizResults = quizzes.filter(q => terms.every(term => q.index.includes(term)));
+    renderResults(topicResults, terms, quizResults);
+    announcement.textContent = "找到 " + topicResults.length + " 个知识点和 " + quizResults.length + " 道测验题";
   } else if (state.mode === "exam") renderExam();
-  else if (favorites && !state.savedOpen) renderResults(reviewSequence(), []);
-  else renderTopic();
+  else if (state.mode === "quiz") renderQuiz();
+  else if (favorites && !state.savedOpen) {
+    renderResults(reviewSequence(), [], quizzes.filter(q => quizRecord.saved[q.id]));
+  } else renderTopic();
 }
 
 function renderSearch() {
@@ -701,6 +1098,24 @@ function renderSearch() {
 
 function selectChapter(id, moveFocus = true) {
   const chapter = chapterById.get(id);
+  if (state.mode === "quiz") {
+    state.quizChapter = id;
+    state.quizScope = "chapter";
+    let list = filteredQuizzes("chapter", state.quizFilter);
+    if (!list.length) {
+      state.quizFilter = "all";
+      state.quizKind = "";
+      list = quizzesByChapter.get(id) ?? [];
+    }
+    const firstTodo = list.find(q => !quizRecord.done[q.id]);
+    const target = firstTodo ?? list[0];
+    if (target) {
+      resetQuizInteraction();
+      state.quiz = target;
+      openRoute(route("quiz", target.id), moveFocus);
+    } else render();
+    return;
+  }
   const practicing = state.mode === "practice";
   const firstUnmastered = chapter.topics.find(topic => !record.mastered.has(topic.id));
   const topic = practicing ? firstUnmastered ?? chapter.topics[0] : chapter.topics[0];
@@ -723,7 +1138,89 @@ function updateTopicStatus(action) {
     : (removed ? "已取消掌握" : "已标为掌握");
 }
 
+function handleQuizAction(action) {
+  const q = state.quiz;
+  if (action === "quiz-all-scope") {
+    state.quizScope = "all";
+    const list = filteredQuizzes();
+    if (list.length) openQuiz(list[0], false);
+    else render();
+    return;
+  }
+  if (action === "quiz-reset-filter") {
+    state.quizFilter = "all";
+    state.quizKind = "";
+    const list = filteredQuizzes();
+    if (list.length) openQuiz(list[0], false);
+    else render();
+    return;
+  }
+  if (!q) return;
+
+  if (action === "quiz-save") {
+    if (quizRecord.saved[q.id]) delete quizRecord.saved[q.id];
+    else quizRecord.saved[q.id] = true;
+    saveQuizProgress();
+    render();
+    reader.querySelector('[data-action="quiz-save"]')?.focus({ preventScroll: true });
+    announcement.textContent = quizRecord.saved[q.id] ? "已收藏本题" : "已取消收藏";
+    return;
+  }
+  if (action === "quiz-submit") {
+    if (!state.quizPicks.size || state.quizReveal) return;
+    const right = [...state.quizPicks].sort().join("") === [...q.key].sort().join("");
+    state.quizOutcome = right ? "right" : "wrong";
+    state.quizReveal = true;
+    quizRecord.done[q.id] = right ? "right" : "wrong";
+    if (!right) quizRecord.wrong[q.id] = true;
+    saveQuizProgress();
+    render();
+    reader.querySelector('[data-action="quiz-retry"]')?.focus({ preventScroll: true });
+    announcement.textContent = right ? "回答正确" : "回答错误，已记入错题本";
+    return;
+  }
+  if (action === "quiz-reveal") {
+    state.quizReveal = true;
+    render();
+    reader.querySelector('[data-action="quiz-retry"]')?.focus({ preventScroll: true });
+    announcement.textContent = "已显示参考答案";
+    return;
+  }
+  if (action === "quiz-retry") {
+    resetQuizInteraction();
+    render();
+    reader.querySelector('[data-quiz-option]')?.focus({ preventScroll: true });
+    return;
+  }
+  if (action === "quiz-remove-wrong") {
+    delete quizRecord.wrong[q.id];
+    saveQuizProgress();
+    const list = filteredQuizzes();
+    if (state.quizFilter === "wrong" && list.length) {
+      openQuiz(list[0], false);
+    } else render();
+    announcement.textContent = "已移出错题本";
+    return;
+  }
+
+  const list = filteredQuizzes();
+  const index = list.indexOf(q);
+  if (action === "quiz-random") {
+    const rest = list.filter(item => item !== q);
+    const unfinished = rest.filter(item => !quizRecord.done[item.id]);
+    const choice = unfinished.length ? unfinished : rest;
+    if (choice.length) openQuiz(choice[Math.floor(Math.random() * choice.length)]);
+  } else if (action === "quiz-prev" || action === "quiz-next") {
+    const candidate = list[index + (action === "quiz-prev" ? -1 : 1)];
+    if (candidate) openQuiz(candidate);
+  }
+}
+
 function handleAction(action) {
+  if (action.startsWith("quiz-")) {
+    handleQuizAction(action);
+    return;
+  }
   if (action === "save" || action === "master") {
     updateTopicStatus(action);
     return;
@@ -760,7 +1257,39 @@ document.addEventListener("click", event => {
   const tab = event.target.closest("[data-mode]");
   if (tab) {
     const mode = tab.dataset.mode;
-    openRoute(route(mode, mode === "topic" || mode === "practice" ? state.topic.id : ""));
+    const id = mode === "topic" || mode === "practice"
+      ? state.topic.id
+      : mode === "quiz"
+        ? (state.quiz?.id ?? "")
+        : "";
+    openRoute(route(mode, id));
+    return;
+  }
+  const quizFilterBtn = event.target.closest("[data-quiz-filter]");
+  if (quizFilterBtn) {
+    const nextFilter = quizFilterBtn.dataset.quizFilter;
+    state.quizFilter = nextFilter;
+    let list = filteredQuizzes(state.quizScope, nextFilter);
+    if (!list.length && state.quizScope === "chapter" && nextFilter !== "all") {
+      const allList = filteredQuizzes("all", nextFilter);
+      if (allList.length) {
+        state.quizScope = "all";
+        list = allList;
+      }
+    }
+    if (list.length && (!state.quiz || !list.some(q => q.id === state.quiz.id))) {
+      openQuiz(list[0], false);
+    } else render();
+    return;
+  }
+  const optBtn = event.target.closest("[data-quiz-option]");
+  if (optBtn && state.quiz && !state.quizStudyMode && !state.quizReveal) {
+    const letter = optBtn.dataset.quizOption;
+    if (state.quiz.kind !== "多选题") state.quizPicks.clear();
+    if (state.quizPicks.has(letter)) state.quizPicks.delete(letter);
+    else state.quizPicks.add(letter);
+    renderQuiz();
+    reader.querySelector('[data-quiz-option="' + letter + '"]')?.focus({ preventScroll: true });
     return;
   }
   const chapter = event.target.closest("[data-chapter]");
@@ -778,9 +1307,31 @@ document.addEventListener("click", event => {
   }
 });
 
+reader.addEventListener("change", event => {
+  if (event.target.id === "quiz-scope") {
+    state.quizScope = event.target.value;
+    const list = filteredQuizzes();
+    if (list.length && (!state.quiz || !list.some(q => q.id === state.quiz.id))) openQuiz(list[0], false);
+    else render();
+  } else if (event.target.id === "quiz-kind") {
+    state.quizKind = event.target.value;
+    const list = filteredQuizzes();
+    if (list.length && (!state.quiz || !list.some(q => q.id === state.quiz.id))) openQuiz(list[0], false);
+    else render();
+  } else if (event.target.id === "quiz-study-mode") {
+    state.quizStudyMode = event.target.checked;
+    renderQuiz();
+  }
+});
+
 mobileChapter.addEventListener("change", () => selectChapter(mobileChapter.value, false));
 mobileTopic.addEventListener("change", () => {
-  openTopic(topicById.get(mobileTopic.value), state.mode === "practice" ? "practice" : "topic");
+  if (state.mode === "quiz") {
+    const q = quizById.get(mobileTopic.value);
+    if (q) openQuiz(q, false);
+  } else {
+    openTopic(topicById.get(mobileTopic.value), state.mode === "practice" ? "practice" : "topic");
+  }
 });
 savedTopic.addEventListener("change", () => openRoute(route("saved", savedTopic.value)));
 search.addEventListener("input", renderSearch);
