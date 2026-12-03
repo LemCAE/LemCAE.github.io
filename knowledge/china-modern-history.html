@@ -786,6 +786,7 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
   <noscript><p class="project-shell">请启用 JavaScript 后打开复习台。</p></noscript>
   <script src="china-modern-history/knowledge.js?v=4"></script>
   <script src="china-modern-history/quizzes.js?v=1"></script>
+  <script src="../assets/gist-sync.js?v=1"></script>
   <script>"use strict";
 
 if (typeof chinaModernHistoryData === "undefined") {
@@ -912,9 +913,9 @@ function readNotes() {
   return out;
 }
 
-const record = readProgress();
-const quizRecord = readQuizProgress();
-const notesRecord = readNotes();
+let record = readProgress();
+let quizRecord = readQuizProgress();
+let notesRecord = readNotes();
 const state = {
   mode: "topic",
   topic: topicById.get(record.last) ?? topics[0],
@@ -2364,6 +2365,72 @@ window.addEventListener("hashchange", () => {
   search.value = "";
   applyRoute(true);
 });
+function mergeSyncData(localMap, remoteMap) {
+  const lRev = localMap[storageKey] ?? {};
+  const rRev = remoteMap[storageKey] ?? {};
+  const mergedReview = {
+    saved: [...new Set([...(Array.isArray(lRev.saved) ? lRev.saved : []), ...(Array.isArray(rRev.saved) ? rRev.saved : [])])],
+    mastered: [...new Set([...(Array.isArray(lRev.mastered) ? lRev.mastered : []), ...(Array.isArray(rRev.mastered) ? rRev.mastered : [])])],
+    last: lRev.last || rRev.last || "",
+  };
+
+  const lQuiz = localMap[quizStorageKey] ?? {};
+  const rQuiz = remoteMap[quizStorageKey] ?? {};
+  const mergedQuiz = {
+    done: { ...(rQuiz.done ?? {}), ...(lQuiz.done ?? {}) },
+    wrong: { ...(rQuiz.wrong ?? {}), ...(lQuiz.wrong ?? {}) },
+    saved: { ...(rQuiz.saved ?? {}), ...(lQuiz.saved ?? {}) },
+    last: lQuiz.last || rQuiz.last || "",
+  };
+
+  const lNotes = localMap[notesStorageKey] ?? {};
+  const rNotes = remoteMap[notesStorageKey] ?? {};
+  const mergedNotes = {};
+  const topicIds = new Set([...Object.keys(lNotes), ...Object.keys(rNotes)]);
+  for (const tid of topicIds) {
+    const ln = lNotes[tid] ?? { highlights: [], topicNote: "" };
+    const rn = rNotes[tid] ?? { highlights: [], topicNote: "" };
+    const seenIds = new Set();
+    const hlList = [];
+    for (const h of [...(ln.highlights ?? []), ...(rn.highlights ?? [])]) {
+      if (!h || seenIds.has(h.id)) continue;
+      if (hlList.some(x => x.start < h.end && x.end > h.start)) continue;
+      seenIds.add(h.id);
+      hlList.push(h);
+    }
+    hlList.sort((a, b) => a.start - b.start);
+    const lText = (ln.topicNote ?? "").trim();
+    const rText = (rn.topicNote ?? "").trim();
+    const topicNote = !lText ? (rn.topicNote ?? "") : !rText || lText === rText ? (ln.topicNote ?? "") : (ln.topicNote + "\n\n" + rn.topicNote);
+    if (hlList.length || topicNote.trim()) {
+      mergedNotes[tid] = { highlights: hlList, topicNote };
+    }
+  }
+
+  return {
+    [storageKey]: mergedReview,
+    [quizStorageKey]: mergedQuiz,
+    [notesStorageKey]: mergedNotes,
+  };
+}
+
+function reloadFromStorage() {
+  record = readProgress();
+  quizRecord = readQuizProgress();
+  notesRecord = readNotes();
+  state.quizWrongOrder.clear();
+  if (state.quizWrongShuffle) reshuffleWrongOrder();
+  applyRoute(false);
+}
+
+window.LemcaeGistSync?.init({
+  appId: "china-modern-history",
+  label: "中国近现代史纲要",
+  keys: [storageKey, quizStorageKey, notesStorageKey],
+  merge: mergeSyncData,
+  onApplied: reloadFromStorage,
+});
+
 applyRoute();
 </script>
 </body>
