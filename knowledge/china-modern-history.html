@@ -143,7 +143,15 @@ a { color: var(--project-accent); text-underline-offset: .22em; }
 .chapter-item[aria-current="true"] .chapter-no { background: var(--surface); }
 .chapter-name { font-size: .88rem; line-height: 1.5; overflow-wrap: anywhere; }
 .chapter-item[aria-current="true"] .chapter-name { font-weight: 700; color: var(--project-accent); }
-.chapter-progress { color: var(--text-secondary); font: 500 .77rem/1.75 var(--font-sans); }
+.chapter-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: .28rem;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font: 500 .77rem/1.75 var(--font-sans);
+}
+.chapter-core { color: var(--project-accent); font-size: .72rem; font-weight: 650; }
 .chapter-mobile, .saved-mobile { display: none; }
 .workbench[data-view="saved"] :is(.chapter-desktop, .chapter-mobile),
 .workbench[data-view="exam"] :is(.chapters, .study) { display: none; }
@@ -178,6 +186,39 @@ a { color: var(--project-accent); text-underline-offset: .22em; }
 .button:hover:not(:disabled) { background: var(--project-tint); }
 .button[aria-pressed="true"] { background: var(--success-soft); border-color: var(--border-hover); color: var(--success); }
 .button[data-action="save"][aria-pressed="true"] { background: var(--amber-soft); border-color: var(--control-border); color: var(--warning); }
+.mastery-group {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 2.5rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  overflow: hidden;
+}
+.mastery-group[data-stage="core"] { border-color: var(--selected-border); }
+.mastery-group[data-stage="detail"] { border-color: var(--border-hover); }
+.mastery-group .button {
+  min-height: 0;
+  padding: .42rem .72rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.mastery-group .button + .button { border-left: 1px solid var(--control-border); }
+.mastery-group .button:focus-visible { outline-offset: -3px; }
+.mastery-group .button[data-action="master-core"][aria-pressed="true"] {
+  background: var(--project-tint);
+  color: var(--project-accent);
+}
+.mastery-group .button[data-action="master-core"][data-passed="true"] {
+  background: var(--success-soft);
+  color: var(--success);
+  opacity: .82;
+}
+.mastery-group .button[data-action="master-detail"][aria-pressed="true"] {
+  background: var(--success-soft);
+  color: var(--success);
+}
 .button.primary { color: var(--action-text); background: var(--action-bg); border-color: var(--action-bg); }
 .button.primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
 .button.quiet { background: transparent; border-color: transparent; }
@@ -516,9 +557,10 @@ mark.user-hl.flash {
 .progress-body { padding: .72rem 1rem .95rem; }
 .progress-numbers { display: flex; align-items: baseline; gap: .3rem; color: var(--text-secondary); font-size: .88rem; }
 .progress-numbers strong { font: 700 2.1rem/1.12 var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums; }
-.progress-track { height: 5px; margin-block: .65rem .75rem; border-radius: 4px; background: var(--pill-bg); overflow: hidden; }
-.progress-track span { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
-.progress-details { display: flex; justify-content: space-between; gap: .4rem; color: var(--text-secondary); font-size: .8rem; }
+.progress-track { display: flex; height: 5px; margin-block: .65rem .75rem; border-radius: 4px; background: var(--pill-bg); overflow: hidden; }
+.progress-track span { display: block; height: 100%; background: var(--accent); }
+.progress-track span.core { background: var(--project-accent); opacity: .78; }
+.progress-details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; color: var(--text-secondary); font-size: .8rem; }
 .outline-list { padding: .35rem .5rem; }
 .outline-list a {
   display: flex;
@@ -534,7 +576,8 @@ mark.user-hl.flash {
 .outline-list a[aria-current] { background: var(--project-tint); color: var(--project-accent); font-weight: 700; }
 .saved-group { padding: .65rem .47rem .1rem; color: var(--text-secondary); font-size: .8rem; }
 .outline-no { min-width: .85rem; color: var(--text-secondary); font-size: .77rem; font-variant-numeric: tabular-nums; }
-.check { margin-left: auto; color: var(--success); font-weight: 700; }
+.check { margin-left: auto; color: var(--success); font-weight: 700; white-space: nowrap; }
+.check.core { color: var(--project-accent); font-size: .74rem; font-weight: 650; }
 
 .result-head { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem; flex-wrap: wrap; }
 .result { display: block; padding: 1rem clamp(1.25rem, 3.4vw, 3rem); border-bottom: 1px solid var(--border); text-decoration: none; }
@@ -709,7 +752,8 @@ mark { background: var(--amber-soft); border-radius: 2px; color: var(--text); }
   .reader h1 { font-size: clamp(1.35rem, 5.5vw, 1.85rem); }
   .reader-head, .reader-body, .reader-footer, .result, .empty { padding-inline: clamp(.75rem, 3.6vw, 1.3rem); }
   .reader-actions { margin-top: .7rem; }
-  .button, .outline-list a { min-height: 2.75rem; }
+  .button, .mastery-group, .outline-list a { min-height: 2.75rem; }
+  .mastery-group .button { min-height: 0; }
   .outline-list a { align-items: center; }
   .reader-footer, .reader-footer > div { gap: .4rem; }
   .study { gap: .7rem; }
@@ -852,11 +896,20 @@ function readProgress() {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) ?? "{}") ?? {};
     const ids = list => new Set(Array.isArray(list) ? list.filter(id => topicById.has(id)) : []);
-    return { saved: ids(stored.saved), mastered: ids(stored.mastered), last: stored.last };
+    const mastered = ids(stored.mastered);
+    const coreMastered = ids(stored.coreMastered);
+    for (const id of mastered) coreMastered.delete(id);
+    return { saved: ids(stored.saved), coreMastered, mastered, last: stored.last };
   } catch {
     storageNote.hidden = false;
-    return { saved: new Set(), mastered: new Set() };
+    return { saved: new Set(), coreMastered: new Set(), mastered: new Set() };
   }
+}
+
+function getMasteryStage(topicId) {
+  if (record.mastered.has(topicId)) return "detail";
+  if (record.coreMastered.has(topicId)) return "core";
+  return "";
 }
 
 function readQuizProgress() {
@@ -944,6 +997,7 @@ function saveProgress() {
   try {
     localStorage.setItem(storageKey, JSON.stringify({
       saved: [...record.saved],
+      coreMastered: [...record.coreMastered],
       mastered: [...record.mastered],
       last: state.topic.id,
     }));
@@ -1123,10 +1177,12 @@ function button(title, action, options = {}) {
     (disabled ? " disabled" : "") + ">" + escapeHTML(title) + "</button>";
 }
 
-function progressBar(count, total) {
-  const percentage = total ? Math.round(count / total * 100) : 0;
-  return '<div class="progress-track" role="progressbar" aria-label="进度" aria-valuenow="' + count +
-    '" aria-valuemax="' + total + '"><span style="width:' + percentage + '%"></span></div>';
+function progressBar(count, total, coreCount = 0) {
+  const detailPct = total ? Math.round(count / total * 100) : 0;
+  const corePct = total && coreCount ? Math.min(100 - detailPct, Math.round(coreCount / total * 100)) : 0;
+  return '<div class="progress-track" role="progressbar" aria-label="进度" aria-valuenow="' + (count + coreCount) +
+    '" aria-valuemax="' + total + '"><span style="width:' + detailPct + '%"></span>' +
+    (corePct ? '<span class="core" style="width:' + corePct + '%"></span>' : "") + "</div>";
 }
 
 function renderChapterList(active) {
@@ -1136,11 +1192,16 @@ function renderChapterList(active) {
     const count = isQuiz
       ? items.filter(q => quizRecord.done[q.id]).length
       : items.filter(topic => record.mastered.has(topic.id)).length;
-    const label = isQuiz ? "已做 " + count + " 题，共 " + items.length + " 题" : "已掌握 " + count + " 个，共 " + items.length + " 个";
+    const coreCount = isQuiz ? 0 : items.filter(topic => record.coreMastered.has(topic.id)).length;
+    const label = isQuiz
+      ? "已做 " + count + " 题，共 " + items.length + " 题"
+      : "知道详细内容 " + count + " 个，知道核心 " + coreCount + " 个，共 " + items.length + " 个";
     return '<button type="button" class="chapter-item" data-chapter="' + chapter.id + '"' +
       (chapter.id === active.id ? ' aria-current="true"' : "") + '><span class="chapter-no">' +
       chapter.id + '</span><span class="chapter-name">' + escapeHTML(chapter.name) +
-      '</span><span class="chapter-progress" aria-label="' + label + '">' + count + "/" + items.length + "</span></button>";
+      '</span><span class="chapter-progress" aria-label="' + label + '">' +
+      (coreCount ? '<span class="chapter-core" title="知道核心">' + coreCount + '核</span>' : "") +
+      count + "/" + items.length + "</span></button>";
   }).join("");
   mobileChapter.value = active.id;
   if (isQuiz) {
@@ -1172,12 +1233,15 @@ function renderProgress(chapter) {
       "</span><span>错题 " + wrongCount + " · 收藏 " + savedQuizCount + "</span></div></div>";
     return;
   }
-  const count = record.mastered.size;
-  const chapterCount = chapter.topics.filter(topic => record.mastered.has(topic.id)).length;
+  const detailCount = record.mastered.size;
+  const coreCount = record.coreMastered.size;
+  const chapterDetail = chapter.topics.filter(topic => record.mastered.has(topic.id)).length;
+  const chapterCore = chapter.topics.filter(topic => record.coreMastered.has(topic.id)).length;
   progress.innerHTML = '<div class="pane-head"><h2>复习进度</h2></div><div class="progress-body">' +
-    '<p class="progress-numbers"><strong>' + count + '</strong><span> / ' + topics.length +
-    ' 已掌握</span></p>' + progressBar(count, topics.length) +
-    '<div class="progress-details"><span>本章 ' + chapterCount + "/" + chapter.topics.length +
+    '<p class="progress-numbers"><strong>' + detailCount + '</strong><span> / ' + topics.length +
+    ' 知道详细内容</span></p>' + progressBar(detailCount, topics.length, coreCount) +
+    '<div class="progress-details"><span>知道核心 ' + coreCount +
+    '</span><span>本章 核' + chapterCore + " · 详" + chapterDetail + "/" + chapter.topics.length +
     "</span><span>已收藏 " + record.saved.size + "</span></div></div>";
 }
 
@@ -1229,12 +1293,20 @@ function renderOutline(chapter) {
   }
   outline.innerHTML = '<div class="pane-head"><h2>本章知识点</h2><span class="muted">' +
     chapter.topics.length + '</span></div><div class="outline-list">' +
-    chapter.topics.map((topic, index) => '<a data-route href="' +
-      route(state.mode === "practice" ? "practice" : "topic", topic.id) + '"' +
-      (topic.id === state.topic.id ? ' aria-current="page"' : "") + '><span class="outline-no">' +
-      (index + 1) + '</span><span>' + escapeHTML(topic.title) + "</span>" +
-      (topicNotesCount(topic.id) ? '<span class="outline-note-mark" aria-label="有笔记或高亮">✎</span>' : "") +
-      (record.mastered.has(topic.id) ? '<span class="check" aria-label="已掌握">✓</span>' : "") + "</a>").join("") + "</div>";
+    chapter.topics.map((topic, index) => {
+      const stage = getMasteryStage(topic.id);
+      const stageMark = stage === "detail"
+        ? '<span class="check" aria-label="知道详细内容" title="知道详细内容">✓</span>'
+        : stage === "core"
+          ? '<span class="check core" aria-label="知道核心" title="知道核心（加粗部分）">核心</span>'
+          : "";
+      return '<a data-route href="' +
+        route(state.mode === "practice" ? "practice" : "topic", topic.id) + '"' +
+        (topic.id === state.topic.id ? ' aria-current="page"' : "") + '><span class="outline-no">' +
+        (index + 1) + '</span><span>' + escapeHTML(topic.title) + "</span>" +
+        (topicNotesCount(topic.id) ? '<span class="outline-note-mark" aria-label="有笔记或高亮">✎</span>' : "") +
+        stageMark + "</a>";
+    }).join("") + "</div>";
 }
 
 function computeLeadCount(el) {
@@ -1497,7 +1569,7 @@ function renderTopic() {
   const topic = state.topic;
   const chapter = currentChapter();
   const studying = state.mode === "practice";
-  const mastered = record.mastered.has(topic.id);
+  const stage = getMasteryStage(topic.id);
   const saved = record.saved.has(topic.id);
   const sequence = reviewSequence();
   const index = sequence.indexOf(topic);
@@ -1512,11 +1584,18 @@ function renderTopic() {
       for (let i = 0; i < built.total; i++) state.revealedItems.add(i);
     }
   }
+  const masteryControl = '<div class="mastery-group" role="group" aria-label="掌握程度" data-stage="' + stage + '">' +
+    '<button type="button" class="button" data-action="master-core" aria-pressed="' + (stage === "core") + '"' +
+    (stage === "detail" ? ' data-passed="true"' : "") +
+    ' title="第一阶段：知道核心（即加粗部分）">' + (stage ? "✓ " : "") + "知道核心</button>" +
+    '<button type="button" class="button" data-action="master-detail" aria-pressed="' + (stage === "detail") + '"' +
+    ' title="第二阶段：知道详细内容">' + (stage === "detail" ? "✓ " : "") + "知道详细内容</button>" +
+    "</div>";
   const heading = '<div class="reader-head"><p class="chapter-kicker">' +
     escapeHTML(chapter.label + " " + chapter.name) + '</p><h1>' + escapeHTML(topic.title) +
     '</h1><div class="reader-actions">' +
     button(saved ? "已收藏" : "收藏", "save", { pressed: saved }) +
-    button(mastered ? "已掌握" : "标为已掌握", "master", { pressed: mastered }) +
+    masteryControl +
     (studying
       ? button(state.revealed ? "重新遮罩" : "全部显示", "reveal", { style: "primary" })
       : button(notesCount ? "笔记 " + notesCount : "记笔记", "toggle-notes", { style: "quiet", pressed: state.noteEditorOpen })) +
@@ -1764,25 +1843,50 @@ function selectChapter(id, moveFocus = true) {
     return;
   }
   const practicing = state.mode === "practice";
-  const firstUnmastered = chapter.topics.find(topic => !record.mastered.has(topic.id));
+  const firstUnmastered = chapter.topics.find(topic => getMasteryStage(topic.id) === "")
+    ?? chapter.topics.find(topic => getMasteryStage(topic.id) === "core");
   const topic = practicing ? firstUnmastered ?? chapter.topics[0] : chapter.topics[0];
   openRoute(route(practicing ? "practice" : "topic", topic.id), moveFocus);
 }
 
 function updateTopicStatus(action) {
-  const collection = action === "save" ? record.saved : record.mastered;
   const id = state.topic.id;
-  const removed = collection.delete(id);
-  if (!removed) collection.add(id);
+  let removed = false;
+  let msg = "";
+
+  if (action === "save") {
+    removed = record.saved.delete(id);
+    if (!removed) record.saved.add(id);
+    msg = removed ? "已取消收藏" : "已收藏";
+  } else if (action === "master-core") {
+    const prev = getMasteryStage(id);
+    record.mastered.delete(id);
+    if (prev === "core") {
+      record.coreMastered.delete(id);
+      msg = "已取消掌握标记";
+    } else {
+      record.coreMastered.add(id);
+      msg = prev === "detail" ? "已调整为知道核心" : "已标为知道核心";
+    }
+  } else if (action === "master-detail") {
+    const prev = getMasteryStage(id);
+    record.coreMastered.delete(id);
+    if (prev === "detail") {
+      record.mastered.delete(id);
+      msg = "已取消掌握标记";
+    } else {
+      record.mastered.add(id);
+      msg = "已标为知道详细内容";
+    }
+  }
+
   saveProgress();
   if (removed && action === "save" && state.savedOpen) openRoute("#saved");
   else {
     render();
-    reader.querySelector('[data-action="' + action + '"]').focus({ preventScroll: true });
+    reader.querySelector('[data-action="' + action + '"]')?.focus({ preventScroll: true });
   }
-  announcement.textContent = action === "save"
-    ? (removed ? "已取消收藏" : "已收藏")
-    : (removed ? "已取消掌握" : "已标为掌握");
+  announcement.textContent = msg;
 }
 
 function handleQuizAction(action) {
@@ -2024,6 +2128,15 @@ function refreshTopicViewAfterNote() {
   if (!state.savedOpen) renderOutline(currentChapter());
 }
 
+function stepTopic(delta) {
+  const sequence = reviewSequence();
+  const index = sequence.indexOf(state.topic);
+  const candidate = sequence[index + delta];
+  if (!candidate) return false;
+  openTopic(candidate, state.mode);
+  return true;
+}
+
 function handleAction(action, controlEl = null) {
   if (action.startsWith("quiz-")) {
     handleQuizAction(action);
@@ -2066,7 +2179,7 @@ function handleAction(action, controlEl = null) {
     }
     return;
   }
-  if (action === "save" || action === "master") {
+  if (action === "save" || action === "master-core" || action === "master-detail") {
     updateTopicStatus(action);
     return;
   }
@@ -2086,16 +2199,14 @@ function handleAction(action, controlEl = null) {
     announcement.textContent = state.revealed ? "已全部显示知识点" : "已全部重新遮罩";
     return;
   }
-  const sequence = reviewSequence();
-  const index = sequence.indexOf(state.topic);
   if (action === "random") {
+    const sequence = reviewSequence();
     const rest = sequence.filter(topic => topic !== state.topic);
-    const unfinished = rest.filter(topic => !record.mastered.has(topic.id));
+    const unfinished = rest.filter(topic => getMasteryStage(topic.id) !== "detail");
     const choice = unfinished.length ? unfinished : rest;
     if (choice.length) openTopic(choice[Math.floor(Math.random() * choice.length)], state.mode);
-  } else {
-    const candidate = sequence[index + (action === "prev" ? -1 : 1)];
-    if (candidate) openTopic(candidate, state.mode);
+  } else if (action === "prev" || action === "next") {
+    stepTopic(action === "prev" ? -1 : 1);
   }
 }
 
@@ -2186,6 +2297,19 @@ reader.addEventListener("keydown", event => {
       toggleMaskItem(maskItem);
     }
   }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const target = event.target;
+  if (target instanceof Element && target.closest('input, textarea, select, [contenteditable], [role="dialog"], dialog')) return;
+  const modalOpen = [...document.querySelectorAll('[role="dialog"], dialog')].some(
+    el => !el.hidden && !el.closest("[hidden]") && (el.tagName !== "DIALOG" || el.open)
+  );
+  if (search.value.trim() || modalOpen) return;
+  if (state.mode !== "topic" && state.mode !== "practice" && !(state.mode === "saved" && state.savedOpen)) return;
+  if (stepTopic(event.key === "ArrowLeft" ? -1 : 1)) event.preventDefault();
 });
 
 reader.addEventListener("change", event => {
@@ -2371,6 +2495,7 @@ function validateSyncData(remoteMap) {
     const rev = remoteMap[storageKey];
     if (!isPlainObj(rev)) return "复习进度格式无效。";
     if ("saved" in rev && !Array.isArray(rev.saved)) return "复习收藏字段格式无效。";
+    if ("coreMastered" in rev && !Array.isArray(rev.coreMastered)) return "知道核心字段格式无效。";
     if ("mastered" in rev && !Array.isArray(rev.mastered)) return "已掌握字段格式无效。";
   }
   if (quizStorageKey in remoteMap) {
@@ -2404,9 +2529,19 @@ function appendDistinctLines(baseText, extraText) {
 function mergeSyncData(localMap, remoteMap) {
   const lRev = localMap[storageKey] ?? {};
   const rRev = remoteMap[storageKey] ?? {};
+  const mergedMastered = [...new Set([
+    ...(Array.isArray(lRev.mastered) ? lRev.mastered : []),
+    ...(Array.isArray(rRev.mastered) ? rRev.mastered : []),
+  ])];
+  const masteredSet = new Set(mergedMastered);
+  const mergedCore = [...new Set([
+    ...(Array.isArray(lRev.coreMastered) ? lRev.coreMastered : []),
+    ...(Array.isArray(rRev.coreMastered) ? rRev.coreMastered : []),
+  ])].filter(id => !masteredSet.has(id));
   const mergedReview = {
     saved: [...new Set([...(Array.isArray(lRev.saved) ? lRev.saved : []), ...(Array.isArray(rRev.saved) ? rRev.saved : [])])],
-    mastered: [...new Set([...(Array.isArray(lRev.mastered) ? lRev.mastered : []), ...(Array.isArray(rRev.mastered) ? rRev.mastered : [])])],
+    coreMastered: mergedCore,
+    mastered: mergedMastered,
     last: lRev.last || rRev.last || "",
   };
 
