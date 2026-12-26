@@ -7,7 +7,10 @@
       "description": "输入 IPv4 或 IPv6，查询公网地址的大致归属地。常见私有、回环和链路本地地址会直接标出用途与地址段。",
       "url": "./ip-lookup/",
       "accent": "cyan",
-      "highlights": ["IPv4 / IPv6", "私有地址识别"]
+      "highlights": [
+        "IPv4 / IPv6",
+        "私有地址识别"
+      ]
     },
     {
       "id": "cidr",
@@ -16,7 +19,10 @@
       "description": "输入 IPv4 或 IPv6 CIDR，查看网络前缀、地址范围和总量。IPv4 还可查看子网掩码及可用主机范围。",
       "url": "./tools/cidr/",
       "accent": "cyan",
-      "highlights": ["IPv4 / IPv6", "CIDR 范围"]
+      "highlights": [
+        "IPv4 / IPv6",
+        "CIDR 范围"
+      ]
     },
     {
       "id": "timestamp",
@@ -25,7 +31,10 @@
       "description": "在 Unix 秒、毫秒和日期时间之间转换，对照 UTC 与东八区时间，也可直接读取当前时间。",
       "url": "./tools/timestamp/",
       "accent": "amber",
-      "highlights": ["秒 / 毫秒", "UTC / 东八区"]
+      "highlights": [
+        "秒 / 毫秒",
+        "UTC / 东八区"
+      ]
     },
     {
       "id": "json-format",
@@ -34,7 +43,10 @@
       "description": "粘贴 JSON 后选择缩进或压缩，检查语法并复制结果。数字、字符串和键的原始写法会保留。",
       "url": "./tools/json-format/",
       "accent": "emerald",
-      "highlights": ["格式化 / 压缩", "语法校验"]
+      "highlights": [
+        "格式化 / 压缩",
+        "语法校验"
+      ]
     }
   ],
   "projects": [
@@ -48,7 +60,11 @@
       "year": "2026",
       "featured": false,
       "accent": "emerald",
-      "highlights": ["自定义 B/S 规则", "经典图案库", "活细胞曲线"]
+      "highlights": [
+        "自定义 B/S 规则",
+        "经典图案库",
+        "活细胞曲线"
+      ]
     },
     {
       "id": "city-traffic",
@@ -60,7 +76,11 @@
       "year": "2026",
       "featured": false,
       "accent": "amber",
-      "highlights": ["NaSch 交通流", "路网与信号编辑", "三种挑战"]
+      "highlights": [
+        "NaSch 交通流",
+        "路网与信号编辑",
+        "三种挑战"
+      ]
     },
     {
       "id": "pocket-universe",
@@ -72,7 +92,11 @@
       "year": "2026",
       "featured": false,
       "accent": "cyan",
-      "highlights": ["实时 N 体积分", "三种预设", "物理诊断"]
+      "highlights": [
+        "实时 N 体积分",
+        "三种预设",
+        "物理诊断"
+      ]
     },
     {
       "id": "c-ppt",
@@ -84,7 +108,11 @@
       "year": "2026",
       "featured": true,
       "accent": "emerald",
-      "highlights": ["55 页 Slide", "内置刷题自测", "键盘翻页 / 讲稿"]
+      "highlights": [
+        "55 页 Slide",
+        "内置刷题自测",
+        "键盘翻页 / 讲稿"
+      ]
     },
     {
       "id": "china-modern-history",
@@ -96,7 +124,11 @@
       "year": "2026",
       "featured": false,
       "accent": "cyan",
-      "highlights": ["章节梳理", "全文检索", "进度记录"]
+      "highlights": [
+        "章节梳理",
+        "全文检索",
+        "进度记录"
+      ]
     },
     {
       "id": "party-study",
@@ -108,7 +140,27 @@
       "year": "2026",
       "featured": false,
       "accent": "amber",
-      "highlights": ["题库练习", "错题本 / 收藏", "速背笔记"]
+      "highlights": [
+        "题库练习",
+        "错题本 / 收藏",
+        "速背笔记"
+      ]
+    },
+    {
+      "id": "british-american-study",
+      "title": "英美概况复习台",
+      "subtitle": "中英双语 · 随机刷题",
+      "description": "按专题练习英美概况，题目和选项随机排列，支持节日专项、错题强化及本地进度记录。题库扩充中。",
+      "url": "./knowledge/british-american-study.html",
+      "tag": "复习台",
+      "year": "2026",
+      "featured": false,
+      "accent": "cyan",
+      "highlights": [
+        "选项乱序",
+        "节日专项",
+        "错题强化"
+      ]
     },
     {
       "id": "personality-lab",
@@ -120,7 +172,10 @@
       "year": "2026",
       "featured": false,
       "accent": "emerald",
-      "highlights": ["原创力学插图", "PNG 报告"]
+      "highlights": [
+        "原创力学插图",
+        "PNG 报告"
+      ]
     }
   ],
   "notes": [
