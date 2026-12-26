@@ -1,0 +1,10 @@
+// Stable IDs and topic/concept tags; answer is option text, never a letter.
+export const questions = [
+{id:"b01-001",topic:"B01",concept:"tabloids",zh:"英国小报的英文名称是什么？",en:"What are small-format popular British newspapers called?",options:["Tabloids","Broadsheets","Precedents","Constituencies"],answer:"Tabloids",explanation:"Tabloids：小报；通常使用醒目标题、简单语言和大量图片。"},
+{id:"b02-001",topic:"B02",concept:"religion-clauses",zh:"禁止政府设立国教的条款是什么？",en:"Which clause prevents the government from establishing an official religion?",options:["Establishment Clause","Free Exercise Clause","Free Speech Clause","Free Press Clause"],answer:"Establishment Clause",explanation:"Establishment Clause 禁止设立国教或偏袒宗教。"},
+{id:"b06-001",topic:"B06",concept:"mlk",zh:"马丁·路德·金纪念日是什么时候？",en:"When is Martin Luther King Jr. Day celebrated?",options:["Third Monday in January","Third Monday in February","First Monday in January","Last Monday in May"],answer:"Third Monday in January",explanation:"一月金，二月华，都是第三个星期一。"},
+{id:"b06-002",topic:"B06",concept:"washington",zh:"华盛顿生日纪念日是什么时候？",en:"When is Washington's Birthday observed?",options:["Third Monday in February","Third Monday in January","February 22","First Monday in September"],answer:"Third Monday in February",explanation:"实际生日为2月22日，节日为二月第三个星期一。"},
+{id:"b12-001",topic:"B12",concept:"hogmanay",zh:"苏格兰 Hogmanay 在哪一天庆祝？",en:"When is Hogmanay celebrated in Scotland?",options:["December 31","January 1","January 2","December 26"],answer:"December 31",explanation:"Hogmanay 是苏格兰除夕庆祝活动。"},
+{id:"b12-002",topic:"B12",concept:"st-patrick",zh:"圣帕特里克节的日期是什么？",en:"When is St. Patrick's Day?",options:["March 17","November 5","December 26","January 2"],answer:"March 17",explanation:"3月17日，与北爱尔兰守护圣人有关。"},
+{id:"b13-001",topic:"B13",concept:"precedents",zh:"美国最高法院的判决为下级法院确立什么？",en:"What do US Supreme Court decisions establish for lower courts?",options:["Precedents","Amendments","Constituencies","Regulations"],answer:"Precedents",explanation:"Precedents 是司法先例。"}
+];
